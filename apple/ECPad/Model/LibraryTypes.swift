@@ -265,8 +265,9 @@ enum ASCIIBytes {
     /// The C library folds ASCII letters plainly in this process's locale (a Turkish one folds
     /// `I` to `ı`); the case-blind byte search is used only then.
     static var foldsPlainly: Bool {
-        (UInt8(ascii: "A")...UInt8(ascii: "Z")).allSatisfy {
-            tolower(Int32($0)) == Int32($0 | 0x20) && tolower(Int32($0 | 0x20)) == Int32($0 | 0x20)
+        (UInt8(ascii: "A")...UInt8(ascii: "Z")).allSatisfy { (upper: UInt8) -> Bool in
+            let lower: Int32 = Int32(upper | 0x20)
+            return tolower(Int32(upper)) == lower && tolower(lower) == lower
         }
     }
 
