@@ -656,7 +656,10 @@ final class DraftTests: XCTestCase {
         let prompt = try XCTUnwrap(model.prompt)
         XCTAssertEqual(prompt.title, "New Project")
         prompt.action("Launch")
-        for _ in 0..<200 where model.project("Projects/Launch") == nil { try await Task.sleep(for: .milliseconds(10)) }
+        // The project can appear (a rescan) a moment before `openProject` runs: wait for both.
+        for _ in 0..<300 where model.project("Projects/Launch") == nil || model.scope != .project("Projects/Launch") {
+            try await Task.sleep(for: .milliseconds(10))
+        }
         XCTAssertEqual(model.scope, .project("Projects/Launch"))
         XCTAssertEqual(model.projects.map(\.name), ["Deal", "Launch"])
         XCTAssertEqual(AppShortcut.newProject.display, "⌥⌘N")

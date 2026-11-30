@@ -134,12 +134,27 @@ jobs:
           set -o pipefail
           xcodebuild test -project ECPad.xcodeproj -scheme ECPad -destination 'platform=macOS' \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
-            > "$RUNNER_TEMP/test.log" 2>&1 || { grep -vE 'linkd|Process Instance Registry|synchronousRemoteObjectProxy' "$RUNNER_TEMP/test.log" | grep -E -A 12 'error:|✘|Testing failed|recorded an issue|crashed|Early unexpected exit' | head -150; exit 1; }
+            -resultBundlePath "$RUNNER_TEMP/Tests.xcresult" \
+            > "$RUNNER_TEMP/test.log" 2>&1 || {
+              echo "Every failing test:"
+              grep -E 'error: -\[|: error: |crashed|Early unexpected exit|Restarting after unexpected exit' "$RUNNER_TEMP/test.log" | grep -vE 'linkd|Process Instance Registry' | head -200
+              echo; grep -E 'Executed [0-9]+ tests|\*\* TEST' "$RUNNER_TEMP/test.log" | tail -3
+              exit 1; }
           grep -E 'Test run with|Executed [0-9]+ tests' "$RUNNER_TEMP/test.log" | tail -2
           # The project rule is zero compiler warnings.
           if grep -E '^/.*: warning: ' "$RUNNER_TEMP/test.log" | grep -v '/SourcePackages/' | sort -u | head -40 | tee "$RUNNER_TEMP/warnings.txt" | grep -q .; then
             echo "Compiler warnings (the project allows none):" >&2; cat "$RUNNER_TEMP/warnings.txt" >&2; exit 1
           fi
+      # The full log and the result bundle (snapshots included) for reading a failure.
+      - name: Keep the test log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-tests
+          path: |
+            ${{ runner.temp }}/test.log
+            ${{ runner.temp }}/Tests.xcresult
+          retention-days: 7
       # The iPhone app has to compile for a device too; the Mac tests above don't prove that.
       - name: Build (iPhone)
         if: env.SHIPPING != 'true'

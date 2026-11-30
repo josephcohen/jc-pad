@@ -100,8 +100,8 @@ final class ClaudeVocabularyTests: XCTestCase {
         XCTAssertEqual(LiveVersionPane.statusLine(status: "Ready", lastUpdated: nil, now: now), "Ready")
     }
 
-    /// Insights: an empty page hides "Not written yet" and Refresh (the setup or the hint says why);
-    /// a sent open loop is a state, not a button.
+    /// Insights: an empty page hides "Not written yet" and Refresh (the setup or the hint says why).
+    /// (EC Pad's Send to Personal OS under an open loop is not in JC Pad.)
     func testInsightsStates() throws {
         XCTAssertFalse(InsightsPage.showsUpdatedRow(written: false, working: false), "nothing written: no row")
         XCTAssertTrue(InsightsPage.showsUpdatedRow(written: false, working: true), "the first insights being written")
@@ -109,8 +109,7 @@ final class ClaudeVocabularyTests: XCTestCase {
         XCTAssertFalse(InsightsPage.notWrittenHint(working: false).contains("Refresh"), "the hint never points at a hidden button")
         let page = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("ECPad/Views/InsightsPage.swift")
-        XCTAssertTrue(try String(contentsOf: page, encoding: .utf8).contains(#"Text("\(Image(systemName: "checkmark")) Sent to Personal OS")"#),
-                      "✓ Sent to Personal OS")
+        XCTAssertFalse(try String(contentsOf: page, encoding: .utf8).contains("Send to Personal OS"), "no open-loop send in JC Pad")
     }
 
     /// The pane's text buttons (Send, Stop, Ask Again, Write It Up, Try Again, Note Settings) keep
