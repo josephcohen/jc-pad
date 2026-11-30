@@ -23,6 +23,8 @@ final class FooterColumnTests: XCTestCase {
     }
 
     func testTheFooterStartsOnTheTextColumnWithEitherScroller() async throws {
+        // Measured on macOS 27 (scroller widths); macOS 26 lays it out differently (JC Pad NOTES.md, Toolchain).
+        if ProcessInfo.processInfo.operatingSystemVersion.majorVersion < 27 { throw XCTSkip("macOS 27 layout") }
         let fm = FileManager.default
         let root = fm.temporaryDirectory.appendingPathComponent("ec-footer-column-\(UUID().uuidString)")
         defer { try? fm.removeItem(at: root) }

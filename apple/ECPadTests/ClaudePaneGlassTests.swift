@@ -24,6 +24,8 @@ final class ClaudePaneGlassTests: XCTestCase {
     private var support: URL { root.deletingLastPathComponent().appendingPathComponent(root.lastPathComponent + "-support") }
 
     func testTheClaudePaneIsOnTheSidebarsGlass() async throws {
+        // Measured on macOS 27 (Liquid Glass pixels of the sidebar); macOS 26 lays it out differently (JC Pad NOTES.md, Toolchain).
+        if ProcessInfo.processInfo.operatingSystemVersion.majorVersion < 27 { throw XCTSkip("macOS 27 layout") }
         let library = root.appendingPathComponent("library")
         try FileManager.default.createDirectory(at: library, withIntermediateDirectories: true)
         try Data("# Bulk Sales\n\nRetailers want case packs of twelve; we ship sixes.\n".utf8)

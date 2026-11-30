@@ -185,7 +185,8 @@ final class ProjectPageTests: XCTestCase {
         // A new project: opening it creates My Doc as a real note, but nothing in the Folders list.
         model.newProject()
         model.prompt?.action("Big Plan")
-        try await until { model.project("Projects/Big Plan") != nil }
+        // The project can appear (a rescan) a moment before it is opened, which writes My Doc: wait for both.
+        try await until { model.project("Projects/Big Plan") != nil && model.showsProject == "Projects/Big Plan" }
         XCTAssertEqual(try read("Projects/Big Plan/project.md"), "# Big Plan\n")
         XCTAssertTrue(try read("Projects/Big Plan/CLAUDE.md").contains(ProjectClaudeFile.startMarker + "\n# Big Plan"))
         XCTAssertEqual(try read("Projects/Big Plan/My Doc.md"), "# Big Plan\n")

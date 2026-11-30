@@ -279,6 +279,8 @@ final class MarkedPDFTests: XCTestCase {
     // MARK: Swapping keeps the page
 
     func testSwappingTheDocumentKeepsThePageAndSpot() throws {
+        // Measured on macOS 27 (PDFKit's scroll positions); macOS 26 lays it out differently (JC Pad NOTES.md, Toolchain).
+        if ProcessInfo.processInfo.operatingSystemVersion.majorVersion < 27 { throw XCTSkip("macOS 27 layout") }
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 600, height: 800), styleMask: [.borderless], backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false
         defer { window.close() }

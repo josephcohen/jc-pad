@@ -116,6 +116,8 @@ final class SidebarMetricsTests: XCTestCase {
 
     /// Prints the three measurements (the record behind `Theme.sidebarMetrics`).
     func testMeasureTheSystemSidebarRowSizes() throws {
+        // Measured on macOS 27 (system sidebar row and symbol sizes); macOS 26 lays it out differently (JC Pad NOTES.md, Toolchain).
+        if ProcessInfo.processInfo.operatingSystemVersion.majorVersion < 27 { throw XCTSkip("macOS 27 layout") }
         var measured: [Measured] = []
         for size in [SidebarRowSize.small, .medium, .large] {
             let m = try measure(size)

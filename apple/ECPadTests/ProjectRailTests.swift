@@ -340,6 +340,8 @@ final class ProjectRailTests: XCTestCase {
     }
 
     func testAWideTableStartsRightOfTheRailAndCentresWithoutIt() async throws {
+        // Measured on macOS 27 (the split view's column layout); macOS 26 lays it out differently (JC Pad NOTES.md, Toolchain).
+        if ProcessInfo.processInfo.operatingSystemVersion.majorVersion < 27 { throw XCTSkip("macOS 27 layout") }
         let model = try await makeModel(numbers: Self.wideTable)
         let typography = model.typography
         defer { model.typography = typography }
@@ -420,6 +422,8 @@ final class ProjectRailTests: XCTestCase {
     /// `window-table-rail-{light,dark}`: 1280 × 800, columns hidden, 27 pt, the rail beside a wide
     /// table with bold row labels: the table starts right of the rail.
     func testWideTableBesideTheRailSnapshots() async throws {
+        // Measured on macOS 27 (the split view's column layout); macOS 26 lays it out differently (JC Pad NOTES.md, Toolchain).
+        if ProcessInfo.processInfo.operatingSystemVersion.majorVersion < 27 { throw XCTSkip("macOS 27 layout") }
         let model = try await makeModel(numbers: Self.wideTable)
         let typography = model.typography
         defer { model.typography = typography }

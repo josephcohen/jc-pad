@@ -65,6 +65,10 @@ agent reads this file at the start of every wake.
   `apple/project.yml` sets only when the SDK is 27. Without it, documents open in the Pencil
   annotator (what iOS 26 devices get anyway) and the Mac has no Mark Up button. CI switches to
   an `Xcode_27*.app` automatically once the runner image has one.
+- CI's runner is macOS 26; Eddie developed on macOS 27. Six Mac tests that measure macOS 27
+  layout skip below 27 (sidebar glass pixels, footer vs scroller width, PDF swap position,
+  the project rail beside a wide table (two tests), system sidebar row sizes). On a macOS 26
+  Mac those layouts are unverified; report anything off through feedback.
 - The iPhone test targets (`ECPadPhoneTests`, scheme `ECPadPhoneUITests`) are not run in CI.
   Their markup bar tests are behind `SDK27` too.
 
