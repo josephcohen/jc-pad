@@ -50,6 +50,7 @@ final class PhoneAllFilesTests: XCTestCase {
         XCTAssertEqual(model.scope, .all, "Back returns to All, not to a project")
     }
 
+    #if SDK27 // the markup bar is only built with the 27 SDK
     /// The pen on a PDF opened from All opens the markup bar's annotator (iOS 27, build 169) on
     /// the file's own markup, and Done leaves the PDF showing it.
     func testThePenOnAFileFromAllOpensTheMarkupBar() async throws {
@@ -83,4 +84,5 @@ final class PhoneAllFilesTests: XCTestCase {
         try await shell.settle(1.0)
         XCTAssertEqual(model.projectPreview?.target, "Price list.pdf", "back on the file")
     }
+    #endif
 }

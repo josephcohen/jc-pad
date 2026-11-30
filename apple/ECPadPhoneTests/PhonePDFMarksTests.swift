@@ -61,6 +61,7 @@ final class PhonePDFMarksTests: XCTestCase {
     /// of the page's height): on iOS 27 the markup bar's page (build 169) gets a Line shape, no
     /// strokes, as PaperKit reports a change; before it the Pencil canvas gets a pen stroke.
     private func drawLine(_ shell: PhoneScreenShell, y: CGFloat, _ what: String) async throws {
+        #if SDK27 // the markup bar is only built with the 27 SDK
         if #available(iOS 27, *) {
             let hosts = {
                 shell.views(PaperPageHost.self).filter { $0.window != nil && PhoneScreenShell.drawn($0) }
@@ -78,6 +79,7 @@ final class PhonePDFMarksTests: XCTestCase {
             host.controller.delegate?.paperMarkupViewControllerDidChangeMarkup(host.controller)
             return
         }
+        #endif
         for _ in 0..<300 where pageCanvases(shell).isEmpty { try await shell.settle(0.05) }
         try await shell.settle(0.8)
         let canvas = try XCTUnwrap(pageCanvases(shell).first, "\(what): the first page's canvas")
