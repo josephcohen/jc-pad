@@ -5,6 +5,7 @@ import UIKit
 import XCTest
 @testable import EC_Pad
 
+#if SDK27 // the markup bar's PaperKit code is only built with the 27 SDK
 /// The markup bar on iPhone and the Duo (2026-11-18, Eddie: “for marking up documents, i want them
 /// to be like clean shot”): a PDF opens on PaperKit pages fitted to their width with the bar at
 /// the bottom, Undo and Redo at the top; marks (ink and shapes) save on a pause, when the document
@@ -294,3 +295,4 @@ final class PhonePaperAnnotatorTests: XCTestCase {
         try await shell.settle(0.5)
     }
 }
+#endif // SDK27

@@ -28,6 +28,7 @@ final class PlacedTouch: UITouch {
     override var majorRadius: CGFloat { 8 }
 }
 
+#if SDK27 // the markup bar's PaperKit code is only built with the 27 SDK
 /// “pad markup doesnt work after the first item on a pdf” (Eddie, 2026-11-19, build 170, the
 /// iPhone Duo with the Pencil). The first Pencil stroke on a page makes it Pencil-only (a finger
 /// scrolls from then on), and the page then took only touches that UIKit had already listed on
@@ -198,3 +199,4 @@ final class PhoneMarkupAfterFirstMarkTests: XCTestCase {
         _ = shell.attach(self, name: "ios-markup-after-first-mark-duo-outer")
     }
 }
+#endif // SDK27

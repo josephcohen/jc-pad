@@ -5,6 +5,7 @@ import PencilKit
 import SwiftUI
 import XCTest
 
+#if SDK27 // the markup bar's PaperKit code is only built with the 27 SDK
 /// Mark Up draws a document's pages as they are shown (2026-11-24; Eddie could not annotate a PDF
 /// longer than 150 pages): opening one learns only its pages' sizes, each page's picture is drawn
 /// when it is asked for (as before: white paper, the page at its Pencil size), a few are kept, and
@@ -329,3 +330,4 @@ final class MarkupLazyPagesTests: XCTestCase {
         XCTAssertFalse(canvas.hasPicture, "out of the window, the picture goes")
     }
 }
+#endif // SDK27

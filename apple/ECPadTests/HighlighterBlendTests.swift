@@ -4,6 +4,7 @@ import PDFKit
 import PencilKit
 import XCTest
 
+#if SDK27 // the markup bar's PaperKit code is only built with the 27 SDK
 /// The highlighter on saved pages (2026-11-20; Eddie, build 172 on the Duo: “mark up on a pdf
 /// worked great but when i saved it”: the words under each highlight were washed out to pale
 /// yellow). PencilKit and PaperKit make a highlighter stroke solid yellow and multiply it with
@@ -325,3 +326,4 @@ final class HighlighterBlendTests: XCTestCase {
         XCTAssertTrue(MarkupPaper.ids(highlights).isDisjoint(with: MarkupPaper.ids(marks)))
     }
 }
+#endif // SDK27

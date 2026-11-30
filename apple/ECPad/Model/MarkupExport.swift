@@ -158,10 +158,12 @@ enum MarkupExport {
         let dark = package.page?.dark ?? false
         // Each page's marks drawn as that page is written, never all at once.
         return try await flattenedPDF(document, dark: dark) { index, pixels in
+            #if SDK27
             if #available(macOS 27, iOS 27, *), let data = papers[index],
                let markup = try? PaperMarkup(dataRepresentation: data), !MarkupPaper.isEmpty(markup) {
                 return await MarkupPaper.layers(markup, size: pixels, dark: dark)
             }
+            #endif
             guard let drawing = drawings[index], !drawing.strokes.isEmpty else { return nil }
             return MarkupInkLayers.ink(drawing, size: pixels, dark: dark)
         }

@@ -3,6 +3,7 @@ import PaperKit
 import SwiftUI
 import XCTest
 
+#if SDK27 // the markup bar's PaperKit code is only built with the 27 SDK
 /// “pad markup doesnt work after the first item on a pdf” (2026-11-19, build 170), on the Mac:
 /// the real window (`ContentView`) with a project's PDF in the detail (its marked preview under the
 /// sheet), Mark Up, the sheet's own page canvas, then marks before and after the pause's save and a
@@ -118,3 +119,4 @@ final class MarkupAfterFirstMarkTests: XCTestCase {
         XCTAssertEqual(try savedMarks(model, package, page: 0), 4, "kept after Done")
     }
 }
+#endif // SDK27

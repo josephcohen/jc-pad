@@ -6,6 +6,7 @@ import PencilKit
 import SwiftUI
 import XCTest
 
+#if SDK27 // the markup bar's PaperKit code is only built with the 27 SDK
 /// The Mac's markup mode (2026-11-18): the bar across the top of a document's pages, every tool
 /// driven with the mouse on the page's canvas (in-process events to an offscreen window, never the
 /// desktop), Undo/Redo, Delete, and the ways in (Mark Up on a file, Open in the inbox). Snapshots
@@ -280,3 +281,4 @@ final class MacMarkupViewTests: XCTestCase {
         XCTAssertTrue(MacMarkUpButton.isAvailable)
     }
 }
+#endif // SDK27

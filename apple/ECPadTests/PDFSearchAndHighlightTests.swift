@@ -308,6 +308,7 @@ final class PDFSearchAndHighlightTests: XCTestCase {
         XCTAssertEqual(model.pendingPDFNavigation?.page, 0)
     }
 
+    #if SDK27
     @available(macOS 27, *)
     func testDirectPencilHighlightPreservesExistingPaperKitShapes() async throws {
         if ProcessInfo.processInfo.operatingSystemVersion.majorVersion < 27 { throw XCTSkip("macOS 27") }
@@ -347,7 +348,9 @@ final class PDFSearchAndHighlightTests: XCTestCase {
         XCTAssertTrue(MarkupPaper.hasShapes(paper), "existing PaperKit shape must survive direct Pencil highlight")
         XCTAssertEqual(paper.subelements.strokes.count, 1)
     }
+    #endif
 
+    #if SDK27
     @available(macOS 27, *)
     func testMarkupPaperSessionAutosaveExtractsHighlighterStrokesImmediately() async throws {
         if ProcessInfo.processInfo.operatingSystemVersion.majorVersion < 27 { throw XCTSkip("macOS 27") }
@@ -377,6 +380,7 @@ final class PDFSearchAndHighlightTests: XCTestCase {
         try await until { model.projectHighlightCount(projectFolder) == 1 }
         XCTAssertTrue(model.highlights.items.contains { $0.quote.contains("Instant extraction") })
     }
+    #endif
 
     func testScannedImageOnlyPDFExtractsHighlightViaVisionOCR() throws {
         let pdfData = try Self.scannedPDF(text: "SOLAR CAPACITY DOUBLED")

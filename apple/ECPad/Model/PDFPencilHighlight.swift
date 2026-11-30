@@ -118,7 +118,17 @@ extension AppModel {
             var allDrawings: [Int: PKDrawing] = existingDrawings.compactMapValues { try? PKDrawing(data: $0) }
             let saved: MarkupPackage
 
-            if #available(macOS 27, iOS 27, *), package.paperFiles?.isEmpty == false {
+            // The markup bar's pages (PaperKit shapes) exist only in builds made with the 27 SDK (SDK27).
+            #if SDK27
+            let paperPages: Bool
+            if #available(macOS 27, iOS 27, *) { paperPages = package.paperFiles?.isEmpty == false } else { paperPages = false }
+            #else
+            // Always false here (no shapes schema without SDK27), but not a literal: no dead-code warning.
+            let paperPages = MarkupPackage.supportedSchemas.contains(MarkupPackage.shapesSchema) && package.paperFiles?.isEmpty == false
+            #endif
+            if paperPages {
+                #if SDK27
+                guard #available(macOS 27, iOS 27, *) else { preconditionFailure("paperPages needs macOS/iOS 27") }
                 let existingPapers = markup.savedPapers(package)
                 let dark = package.page?.dark ?? false
                 let pageData = try await Task.detached(priority: .userInitiated) { () throws -> [Int: (data: MarkupPaperPageData, drawing: PKDrawing)] in
@@ -143,6 +153,9 @@ extension AppModel {
                 }.value
                 for (index, entry) in pageData { allDrawings[index] = entry.drawing }
                 saved = try await markup.savePaperPages(pageData.mapValues(\.data), hasShapes: true, for: package, select: false)
+                #else
+                preconditionFailure("paperPages is false without the 27 SDK")
+                #endif
             } else {
                 let dark = package.page?.dark ?? false
                 let pagesToSave = try await Task.detached(priority: .userInitiated) { () throws -> [Int: (drawing: Data, png: Data, merged: PKDrawing)] in

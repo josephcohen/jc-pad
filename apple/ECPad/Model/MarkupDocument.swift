@@ -98,7 +98,9 @@ struct MarkupPackage: Codable, Equatable, Sendable, Identifiable {
     /// build has only the Pencil pages, which would save a document's strokes over its shapes,
     /// so there it skips a schema-2 package exactly as a build before the bar does.
     static var supportedSchemas: ClosedRange<Int> {
+        #if SDK27
         if #available(macOS 27, iOS 27, *) { return schema...shapesSchema }
+        #endif
         return schema...schema
     }
     enum Kind: String, Codable, Sendable { case document, overlay }

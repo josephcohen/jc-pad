@@ -5,6 +5,7 @@ import PDFKit
 import PencilKit
 import XCTest
 
+#if SDK27 // the markup bar's PaperKit code is only built with the 27 SDK
 /// The markup bar's storage and model (2026-11-18, Eddie: “for marking up documents, i want them
 /// to be like clean shot”): a page's PaperKit marks round-trip, old `.drawing` ink comes in as
 /// strokes, a document with shapes is schema 2 (older builds skip it), pure ink stays schema 1,
@@ -406,3 +407,4 @@ final class MarkupPaperTests: XCTestCase {
         XCTAssertEqual(MarkupGeometry.nextNumber(after: [3, 1, 7]), 8)
     }
 }
+#endif // SDK27

@@ -105,14 +105,12 @@ jobs:
       build: ${{ steps.build.outputs.build }}
     steps:
       - uses: actions/checkout@v5
-      # The app uses iOS 27 / macOS 27 SDK APIs behind availability checks (PaperKit markup), so
-      # it needs Xcode 27; the image's default is older. Pick the newest Xcode 27 installed.
+      # The image's default Xcode (26.x). Built with the 27 SDK the app also compiles the markup bar
+      # (the SDK27 flag in apple/project.yml); when an Xcode 27 is on the image, it is used instead.
       - name: Tools
         run: |
-          ls -d /Applications/Xcode*.app
           XCODE=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -1)
-          [ -n "$XCODE" ] || { echo "No Xcode 27 on this runner image" >&2; exit 1; }
-          sudo xcode-select -s "$XCODE/Contents/Developer"
+          [ -z "$XCODE" ] || sudo xcode-select -s "$XCODE/Contents/Developer"
           xcodebuild -version
           xcodebuild -showsdks | grep -E 'iphoneos|macosx'
           which xcodegen || brew install xcodegen

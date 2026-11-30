@@ -11,6 +11,8 @@ import AppKit
 import UIKit
 #endif
 
+// SDK27: set only when building with the iOS 27 / macOS 27 SDK (apple/project.yml, OTHER_SWIFT_FLAGS).
+#if SDK27
 /// One page's marks as PaperKit holds them (`PaperMarkup`, 2026-11-18): the shapes, text, Number
 /// badges and Pencil strokes of a PDF's or a picture's page, in that page's Pencil space (pixels,
 /// y down, longest side 1,600: `MarkupExport`), the same space its `.drawing` ink always used.
@@ -439,3 +441,4 @@ enum MarkupPaper {
         return CGImageDestinationFinalize(destination) ? data as Data : nil
     }
 }
+#endif // SDK27

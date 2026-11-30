@@ -4,6 +4,8 @@ import PaperKit
 import PencilKit
 import SwiftUI
 
+// SDK27: set only when building with the iOS 27 / macOS 27 SDK (apple/project.yml, OTHER_SWIFT_FLAGS).
+#if SDK27
 /// The Mac's markup mode (2026-11-18, Eddie: “for marking up documents, i want them to be like
 /// clean shot”): a project's or folder's PDF or picture, or an imported document from the Markup
 /// inbox, with the same bar as iPhone and iPad across the top, its pages below (the scroll wheel
@@ -204,6 +206,8 @@ struct MacMarkupView: View {
     }
 }
 
+#endif // SDK27
+
 /// The Mac's page width: the window's width less the margins, at most `markupMacPageMax`, times the
 /// pinch's zoom. Pure.
 enum MacMarkupLayout {
@@ -216,6 +220,7 @@ enum MacMarkupLayout {
     }
 }
 
+#if SDK27
 /// One page on the Mac (`MacMarkupCanvas`).
 @available(macOS 27, *)
 struct MacMarkupPage: NSViewRepresentable {
@@ -629,14 +634,18 @@ extension MacMarkupCanvas: NSUserInterfaceValidations {
     }
 }
 
+#endif // SDK27
+
 /// The markup sheet on the Mac (a document `markup.selected`; macOS 27).
 struct MacMarkupSheet: View {
     let package: MarkupPackage
 
     var body: some View {
+        #if SDK27
         if #available(macOS 27, *) {
             MacMarkupView(package: package)
         }
+        #endif
     }
 }
 
@@ -678,7 +687,9 @@ struct MacMarkUpButton: View {
 
     /// The Mac has the markup mode (macOS 27).
     static var isAvailable: Bool {
+        #if SDK27
         if #available(macOS 27, *) { return true }
+        #endif
         return false
     }
 }

@@ -447,11 +447,15 @@ struct MarkupAnnotatorView: View {
     let package: MarkupPackage
 
     var body: some View {
+        #if SDK27
         if #available(iOS 27, *), package.isDocument {
             PaperAnnotatorView(package: package)
         } else {
             PencilAnnotatorView(package: package)
         }
+        #else
+        PencilAnnotatorView(package: package)
+        #endif
     }
 }
 

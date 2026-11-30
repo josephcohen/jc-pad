@@ -58,9 +58,16 @@ agent reads this file at the start of every wake.
 
 ## Toolchain
 
-- The app builds with Xcode 27: it targets iOS 26 / macOS 26 but uses iOS 27 / macOS 27 APIs
-  (PaperKit markup types such as `ShapeMarkup`) behind `@available` checks. CI selects the newest
-  `Xcode_27*.app` on the macos-26 runner image.
+- Eddie builds with Xcode 27. The app targets iOS 26 / macOS 26, and one feature, the markup bar
+  for PDFs and pictures (PaperKit shapes: `MarkupPaper`, `MarkupPaperSession`,
+  `PaperAnnotatorView`, `MacMarkupView`), uses iOS 27 / macOS 27 APIs. GitHub's macOS runners
+  only have Xcode 26.x, so that code is behind the Swift condition `SDK27`, which
+  `apple/project.yml` sets only when the SDK is 27. Without it, documents open in the Pencil
+  annotator (what iOS 26 devices get anyway) and the Mac has no Mark Up button. CI switches to
+  an `Xcode_27*.app` automatically once the runner image has one.
+- The iPhone test targets (`ECPadPhoneTests`, scheme `ECPadPhoneUITests`) are not run in CI and
+  still reference the markup bar in `PhonePDFMarksTests` and `PhoneAllFilesTests`; build them
+  with Xcode 27.
 
 ## Not verified yet
 

@@ -1,4 +1,5 @@
-#if os(iOS)
+#if os(iOS) && SDK27
+// SDK27: set only when building with the iOS 27 / macOS 27 SDK (apple/project.yml, OTHER_SWIFT_FLAGS).
 import PaperKit
 import PencilKit
 import SwiftUI

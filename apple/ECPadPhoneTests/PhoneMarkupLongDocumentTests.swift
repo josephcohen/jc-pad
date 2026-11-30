@@ -5,6 +5,7 @@ import UIKit
 import XCTest
 @testable import EC_Pad
 
+#if SDK27 // the markup bar's PaperKit code is only built with the 27 SDK
 /// Opening a long PDF in Mark Up on the iPhone (2026-11-24): the real app shell on the Simulator,
 /// the time until the first page shows its picture and the process's peak footprint while it opens
 /// and while the pages are scrolled to the end. Prints `PERF ios-markup-<pages>-… <value>` lines
@@ -197,3 +198,4 @@ final class PhoneMarkupLongDocumentTests: XCTestCase {
         try await measureOpen(pages: 5_000, scrollSteps: 100)
     }
 }
+#endif // SDK27

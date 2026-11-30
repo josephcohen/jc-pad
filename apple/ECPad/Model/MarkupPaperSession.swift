@@ -42,6 +42,8 @@ enum MarkupPageImages {
     }
 }
 
+// SDK27: set only when building with the iOS 27 / macOS 27 SDK (apple/project.yml, OTHER_SWIFT_FLAGS).
+#if SDK27
 /// A selection of marks on one page.
 @available(macOS 27, iOS 27, *)
 struct MarkupSelection: Equatable {
@@ -438,3 +440,4 @@ final class MarkupPaperSession {
         return try await MarkupExport.annotatedPDF(for: item.package, in: item.folder)
     }
 }
+#endif // SDK27

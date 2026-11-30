@@ -4,6 +4,7 @@ import PDFKit
 import PencilKit
 import XCTest
 
+#if SDK27 // the markup bar's PaperKit code is only built with the 27 SDK
 /// A PDF shows its saved marks (`MarkedPDF`) with the markup bar's marks too (build 169): a page
 /// may hold only shapes, text or Number badges (`page-N.paper`, schema 2) and no strokes; the
 /// preview draws them, builds again when a `.paper` file changes or arrives from another device,
@@ -121,3 +122,4 @@ final class MarkedPaperTests: XCTestCase {
         XCTAssertEqual(model.markup.marks(forFile: MarkedPDFTests.file)?.package.id, package.id)
     }
 }
+#endif // SDK27
