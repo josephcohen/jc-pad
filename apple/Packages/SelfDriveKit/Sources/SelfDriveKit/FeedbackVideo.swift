@@ -53,20 +53,23 @@ enum FeedbackVideo {
             let scale = min(1, longSide / max(upright.width, upright.height))
             let render = CGSize(width: even(upright.width * scale), height: even(upright.height * scale))
 
-            let layer = AVMutableVideoCompositionLayerInstruction(assetTrack: track)
+            // The iOS 26 / macOS 26 value-type builders (the AVMutable… classes are deprecated there).
+            var layerConfiguration = AVVideoCompositionLayerInstruction.Configuration(assetTrack: track)
             let moved = transform.concatenating(CGAffineTransform(translationX: -box.minX, y: -box.minY))
-            layer.setTransform(moved.concatenating(CGAffineTransform(scaleX: scale, y: scale)), at: .zero)
-            let instruction = AVMutableVideoCompositionInstruction()
-            instruction.timeRange = CMTimeRange(start: .zero, duration: duration)
-            instruction.layerInstructions = [layer]
-            let composition = AVMutableVideoComposition()
-            composition.renderSize = render
-            composition.frameDuration = CMTime(value: 1, timescale: 30)
-            composition.instructions = [instruction]
+            layerConfiguration.setTransform(moved.concatenating(CGAffineTransform(scaleX: scale, y: scale)), at: .zero)
+            let instruction = AVVideoCompositionInstruction(configuration: AVVideoCompositionInstruction.Configuration(
+                layerInstructions: [AVVideoCompositionLayerInstruction(configuration: layerConfiguration)],
+                timeRange: CMTimeRange(start: .zero, duration: duration)))
+            var animationTool: AVVideoCompositionCoreAnimationTool?
             if !marks.isEmpty, marks.canvas.width > 0, marks.canvas.height > 0 {
                 let (parent, video) = layers(marks, render: render, seconds: duration.seconds)
-                composition.animationTool = AVVideoCompositionCoreAnimationTool(postProcessingAsVideoLayer: video, in: parent)
+                animationTool = AVVideoCompositionCoreAnimationTool(postProcessingAsVideoLayer: video, in: parent)
             }
+            let composition = AVVideoComposition(configuration: AVVideoComposition.Configuration(
+                animationTool: animationTool, colorPrimaries: nil, colorTransferFunction: nil, colorYCbCrMatrix: nil,
+                customVideoCompositorClass: nil, frameDuration: CMTime(value: 1, timescale: 30), instructions: [instruction],
+                outputBufferDescription: nil, renderScale: 1, renderSize: render, sourceSampleDataTrackIDs: [],
+                sourceTrackIDForFrameTiming: kCMPersistentTrackID_Invalid, spatialVideoConfigurations: []))
             guard let session = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetHighestQuality) else { return false }
             session.videoComposition = composition
             try await session.export(to: output, as: .mp4)
