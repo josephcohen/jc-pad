@@ -118,7 +118,11 @@ jobs:
         working-directory: apple/Packages/SelfDriveKit
         run: |
           set -o pipefail
-          swift test 2>&1 | tail -20
+          swift test 2>&1 | tee "$RUNNER_TEMP/selfdrivekit.log" | tail -20
+          # The project rule is zero compiler warnings, in the package too.
+          if grep -E '^/.*: warning: ' "$RUNNER_TEMP/selfdrivekit.log" | sort -u | tee "$RUNNER_TEMP/kit-warnings.txt" | grep -q .; then
+            echo "Compiler warnings in SelfDriveKit:" >&2; cat "$RUNNER_TEMP/kit-warnings.txt" >&2; exit 1
+          fi
       - name: Project
         working-directory: apple
         run: xcodegen generate -q
