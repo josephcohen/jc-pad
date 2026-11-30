@@ -9,7 +9,7 @@ import PDFKit
 /// text files) and combines the selected items off the main actor into a single print-ready PDF
 /// where each file starts on a fresh page. Pure rendering & packet assembly; tested in `ProjectPrintTests`.
 enum ProjectPrint {
-    static let log = Logger(subsystem: "com.eddie.ecpad", category: "project-print")
+    static let log = Logger(subsystem: "com.jmc.jcpad", category: "project-print")
 
     enum Kind: String, Equatable, Sendable {
         case doc, note, claudeCode, meeting, voice, passage, pdf, picture, textFile
@@ -83,9 +83,9 @@ enum ProjectPrint {
                 "Select at least one printable file to print."
             case .allFailed(let names):
                 if names.count == 1, let first = names.first {
-                    "EC Pad couldn't prepare “\(first)” for printing."
+                    "JC Pad couldn't prepare “\(first)” for printing."
                 } else {
-                    "EC Pad couldn't prepare any of the selected files for printing."
+                    "JC Pad couldn't prepare any of the selected files for printing."
                 }
             }
         }

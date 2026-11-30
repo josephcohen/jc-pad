@@ -40,7 +40,7 @@ final class HandwritingController {
     /// Bumped by every load of the open note's ink: a slower read for a note left since is dropped.
     @ObservationIgnored var loadGeneration = 0
 
-    static let log = Logger(subsystem: "com.eddie.ecpad", category: "handwriting")
+    static let log = Logger(subsystem: "com.jmc.jcpad", category: "handwriting")
     /// How long after the last stroke the ink is saved (the note's autosave pause).
     static let saveDelay: Duration = .milliseconds(600)
 

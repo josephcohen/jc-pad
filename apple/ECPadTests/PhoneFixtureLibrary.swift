@@ -198,7 +198,7 @@ final class PhoneFixtureLibrary {
         try write(launch, ProjectFile.describing(target: "https://example.com/launch-checklist",
                                                  detail: "A checklist for small software launches: press, pricing page, support inbox.", in: try read(launch), path: launch), days: 1)
         let pdf = library.appendingPathComponent("Projects/Pad Launch/press-kit.pdf")
-        try ProjectPageTests.writePDF("Press kit. EC Pad is a calm Markdown notepad for Mac and iPhone.", to: pdf)
+        try ProjectPageTests.writePDF("Press kit. JC Pad is a calm Markdown notepad for Mac and iPhone.", to: pdf)
         try write("Projects/Pad Launch/AI Doc.md", "# AI Doc\n\n## Where it stands\n\nThe launch is set for November: TestFlight first, the press kit is written, the copy is calm and plain.\n\n## Sources\n- [Launch plan](../../Work/launch-plan.md)", days: 1)
         try write("Projects/Reading List/CLAUDE.md", ProjectClaudeFile.generated(name: "Reading List", description: "") + "\n", days: 2)
     }

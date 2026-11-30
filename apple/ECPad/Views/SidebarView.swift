@@ -403,7 +403,7 @@ private struct SidebarSettingsRow: View {
             .buttonStyle(.plain)
             .padding(.horizontal, theme.drawerInset)
             .padding(.vertical, theme.space2)
-            .accessibilityHint("Opens EC Pad settings")
+            .accessibilityHint("Opens JC Pad settings")
             .accessibilityIdentifier(Self.identifier)
         #endif
     }

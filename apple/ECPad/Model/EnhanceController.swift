@@ -8,7 +8,7 @@ import OSLog
 @MainActor
 @Observable
 final class EnhanceController {
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "ai-enhance")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "ai-enhance")
 
     private(set) var isWorking = false
     /// The rewrite so far, while it streams.

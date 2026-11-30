@@ -25,14 +25,14 @@ HOST_PATH="$INSTALL_DIR/host/ecpad_send_host.py"
 [[ -f "$HOST_PATH" ]] || fail "missing host"
 [[ -x "$HOST_PATH" ]] || fail "host is not executable"
 
-MANIFEST="$HOSTS_DIR/com.eddie.ecpad.send.json"
+MANIFEST="$HOSTS_DIR/com.jmc.jcpad.send.json"
 [[ -f "$MANIFEST" ]] || fail "missing native host manifest"
 /usr/bin/python3 - "$MANIFEST" "$HOST_PATH" <<'PY' || fail "native host manifest is wrong"
 import json, sys
 manifest_path, host_path = sys.argv[1:3]
 with open(manifest_path) as handle:
     data = json.load(handle)
-assert data["name"] == "com.eddie.ecpad.send", data["name"]
+assert data["name"] == "com.jmc.jcpad.send", data["name"]
 assert data["path"] == host_path, data["path"]
 assert data["type"] == "stdio", data["type"]
 assert data["allowed_origins"] == ["chrome-extension://plilljcbamjcbbhlijceggehmgfbkolp/"], data["allowed_origins"]

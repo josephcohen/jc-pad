@@ -19,7 +19,7 @@ struct VoiceprintSettingsSection: View {
 
     /// The switch's line: what it does, that it needs his voice, and what Remember Voices off means.
     static func automaticFooter(remembersVoices: Bool) -> String {
-        let line = "After you stop recording, EC Pad tells the voices apart on this device. Once it knows your voice it labels them, rewriting the note in the same format; until then, or when it isn't sure, it asks."
+        let line = "After you stop recording, JC Pad tells the voices apart on this device. Once it knows your voice it labels them, rewriting the note in the same format; until then, or when it isn't sure, it asks."
         return remembersVoices ? line : line + " Remember Voices is off, so it can't recognize you and will always ask."
     }
 
@@ -46,7 +46,7 @@ struct VoiceprintSettingsSection: View {
                             Spacer()
                             Button("Forget", role: .destructive) {
                                 model.forgetVoice(voice.id)
-                                forgotten = voice.isMe ? "EC Pad forgot your voice on this device." : "EC Pad forgot \(voice.name)'s voice on this device."
+                                forgotten = voice.isMe ? "JC Pad forgot your voice on this device." : "JC Pad forgot \(voice.name)'s voice on this device."
                             }
                             // Destructive actions read red (HIG), the theme's one danger color.
                             .foregroundStyle(theme.menuDanger.color)
@@ -73,7 +73,7 @@ struct VoiceprintSettingsSection: View {
                 .alert("Forget All Voices?", isPresented: $confirmsForgetAll) {
                     Button("Forget All") {
                         model.forgetAllVoices()
-                        forgotten = "EC Pad forgot every remembered voice on this device."
+                        forgotten = "JC Pad forgot every remembered voice on this device."
                     }
                     Button("Cancel", role: .cancel) {}
                 } message: {

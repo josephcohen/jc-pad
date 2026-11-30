@@ -5,7 +5,7 @@ import UniformTypeIdentifiers
 import AppKit
 #endif
 
-private let dropLog = Logger(subsystem: "com.eddie.ecpad", category: "drop")
+private let dropLog = Logger(subsystem: "com.jmc.jcpad", category: "drop")
 
 /// Every visible project destination uses the same handler; the surface value keeps source/target
 /// coverage explicit without giving any one view its own acceptance rules.

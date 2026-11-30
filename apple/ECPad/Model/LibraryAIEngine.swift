@@ -105,7 +105,7 @@ extension AIIndexState {
 /// grouping and retrieval; no prefix of the library stands in for the whole.
 @MainActor
 struct LibraryAIEngine {
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "ai-analysis")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "ai-analysis")
     let request: AIStructuredRequest
     /// Summary requests stay well inside the output limit: a character budget and a passage cap.
     static let summaryBudget = 18_000

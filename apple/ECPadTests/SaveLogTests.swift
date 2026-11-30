@@ -31,7 +31,7 @@ final class SaveLogTests: XCTestCase {
         let store = try OSLogStore(scope: .currentProcessIdentifier)
         let lines = try store.getEntries(at: store.position(date: since.addingTimeInterval(-1)))
             .compactMap { $0 as? OSLogEntryLog }
-            .filter { $0.subsystem == "com.eddie.ecpad" && $0.category == "library" && $0.composedMessage.hasPrefix("save note:") }
+            .filter { $0.subsystem == "com.jmc.jcpad" && $0.category == "library" && $0.composedMessage.hasPrefix("save note:") }
             .map(\.composedMessage)
         let line = try XCTUnwrap(lines.last, "one line per save")
         let numbers = #"^save note: check \d+\.\d ms, write \d+\.\d ms, history-enqueue \d+\.\d ms, other \d+\.\d ms, upsert \d+\.\d ms, total \d+\.\d ms, \d+ chars$"#

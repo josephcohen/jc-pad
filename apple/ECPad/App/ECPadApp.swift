@@ -14,7 +14,7 @@ struct ECPadApp: App {
 
     var body: some Scene {
         #if os(macOS)
-        Window("EC Pad", id: "main") { root }
+        Window("JC Pad", id: "main") { root }
             .windowStyle(.hiddenTitleBar)
             .windowToolbarStyle(.unifiedCompact)
             .defaultSize(width: Theme.standard.windowDefaultWidth, height: Theme.standard.windowDefaultHeight)
@@ -312,7 +312,7 @@ struct AppCommands: Commands {
         TextEditingCommands()
         #if os(macOS)
         CommandGroup(replacing: .help) {
-            Button("EC Pad Keyboard Shortcuts") { openWindow(id: KeyboardShortcutsView.windowID) }
+            Button("JC Pad Keyboard Shortcuts") { openWindow(id: KeyboardShortcutsView.windowID) }
             Button("Copy Version") { AppVersion.copy() }
             Divider()
             Button("Send Feedback…") {

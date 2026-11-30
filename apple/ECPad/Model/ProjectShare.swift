@@ -33,7 +33,7 @@ extension UTType {
 /// the main actor. Tested in `ProjectShareTests`.
 enum ProjectShare {
     static let fileExtension = "ecpadproject"
-    static let typeIdentifier = "com.eddie.ecpad.project"
+    static let typeIdentifier = "com.jmc.jcpad.project"
     /// The package format this build writes and the newest it reads.
     static let format = 1
     static let projectName = ProjectFile.fileName
@@ -43,7 +43,7 @@ enum ProjectShare {
     static let filesFolder = "files"
     static let claudeFolder = ClaudeCodeNotes.folderName
     static let chartsFolder = "charts"
-    static let log = Logger(subsystem: "com.eddie.ecpad", category: "share")
+    static let log = Logger(subsystem: "com.jmc.jcpad", category: "share")
 
     /// A shared project's file, by its extension (the unit-test bundle can't resolve the app's types).
     static func isPackage(_ name: String) -> Bool {

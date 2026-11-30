@@ -14,7 +14,7 @@ import OSLog
 @MainActor
 @Observable
 final class MarginNotesController {
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "ai-margins")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "ai-margins")
 
     /// What the request says about the library around a note (summaries and names only).
     struct Context: Equatable {

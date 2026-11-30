@@ -54,8 +54,8 @@ final class DatingExportController {
 
     init(location: @escaping (URL) -> URL = DatingExportState.location,
          client: @escaping (String) throws -> any DatingIntakeTransport = { try DatingIntakeClient(origin: $0) },
-         readToken: @escaping (String) -> String? = { KeychainItem(service: "com.eddie.ecpad.dating-intake", account: $0).read() },
-         saveToken: @escaping (String, String) -> Bool = { KeychainItem(service: "com.eddie.ecpad.dating-intake", account: $0).save($1) },
+         readToken: @escaping (String) -> String? = { KeychainItem(service: "com.jmc.jcpad.dating-intake", account: $0).read() },
+         saveToken: @escaping (String, String) -> Bool = { KeychainItem(service: "com.jmc.jcpad.dating-intake", account: $0).save($1) },
          debounce: Duration = .seconds(3), heal: Duration = .seconds(3600)) {
         self.location = location; self.client = client; self.readToken = readToken; self.saveToken = saveToken; self.debounce = debounce
         self.heal = heal

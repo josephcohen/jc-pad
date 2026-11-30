@@ -32,7 +32,7 @@ protocol VoiceAudioSession: AnyObject {
 
 @MainActor
 final class SystemVoiceAudioSession: VoiceAudioSession {
-    nonisolated private static let log = Logger(subsystem: "com.eddie.ecpad", category: "voice")
+    nonisolated private static let log = Logger(subsystem: "com.jmc.jcpad", category: "voice")
     private var observers: [NSObjectProtocol] = []
 
     func activate(events: VoiceRecordingEvents) async throws {
@@ -188,14 +188,14 @@ enum VoiceMemoError: LocalizedError {
     var errorDescription: String? {
         switch self {
         #if os(macOS)
-        case .microphoneDenied: "EC Pad needs the microphone. Allow it in System Settings › Privacy & Security › Microphone."
+        case .microphoneDenied: "JC Pad needs the microphone. Allow it in System Settings › Privacy & Security › Microphone."
         case .speechUnavailable: "On-device transcription isn't available for your language on this Mac."
         #else
-        case .microphoneDenied: "EC Pad needs the microphone. Allow it in Settings › Privacy & Security › Microphone."
+        case .microphoneDenied: "JC Pad needs the microphone. Allow it in Settings › Privacy & Security › Microphone."
         case .speechUnavailable: "On-device transcription isn't available for your language on this device."
         #endif
         case .nothingHeard: "Nothing was heard in the recording."
-        case .couldNotStart(let step, let code): "The recording couldn't start (\(step), error \(code)). Try again; if it keeps happening, restart EC Pad."
+        case .couldNotStart(let step, let code): "The recording couldn't start (\(step), error \(code)). Try again; if it keeps happening, restart JC Pad."
         case .noJournal: "Choose a journal first: open the note and turn on “Use this note as my journal” in Note Settings."
         }
     }
@@ -246,7 +246,7 @@ enum VoiceMemoStore {
 /// (`stoppedBySystem`) until Resume. Logs seconds, counts and codes (category `voice`).
 @MainActor
 final class EngineVoiceRecorder: VoiceRecording {
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "voice")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "voice")
     private var engine: AVAudioEngine?
     private var writer: VoiceFileWriter?
     private var speech: LiveSpeech?
@@ -479,7 +479,7 @@ final class SpeechGate: @unchecked Sendable {
 /// A start that fails both ways names the step and the code (`VoiceMemoError.couldNotStart`).
 @MainActor
 final class FallbackVoiceRecorder: VoiceRecording {
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "voice")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "voice")
     private let primary: VoiceRecording
     private let fallback: VoiceRecording
     private var active: VoiceRecording?
@@ -601,7 +601,7 @@ final class FileVoiceRecorder: VoiceRecording {
 /// audio thread, one buffer at a time. Counts what it wrote and what it could not (the first
 /// failure of a recording is logged with its code; the counts at each step of the lifecycle).
 final class VoiceFileWriter: @unchecked Sendable {
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "voice")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "voice")
     /// Mono Float32 at the file's rate: what is written, measured and transcribed.
     let format: AVAudioFormat
     private let file: AVAudioFile
@@ -690,7 +690,7 @@ final class VoiceFileWriter: @unchecked Sendable {
 /// Apple's on-device speech (`SpeechAnalyzer`, macOS 26 and iOS 26): nothing leaves the device.
 /// The language model for the user's locale is downloaded by the system the first time.
 struct SpeechVoiceTranscriber: VoiceTranscribing {
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "voice")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "voice")
 
     func transcribe(_ url: URL) async throws -> String {
         let locale = await SpeechTranscriber.supportedLocale(equivalentTo: Locale.current) ?? Locale(identifier: "en_US")
@@ -728,7 +728,7 @@ struct SpeechVoiceTranscriber: VoiceTranscribing {
 @MainActor
 @Observable
 final class VoiceMemoController {
-    static let log = Logger(subsystem: "com.eddie.ecpad", category: "voice")
+    static let log = Logger(subsystem: "com.jmc.jcpad", category: "voice")
 
     enum Stage: Equatable {
         case idle, recording, transcribing, writing, done, failed(String)

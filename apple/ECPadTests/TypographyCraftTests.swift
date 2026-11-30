@@ -190,7 +190,7 @@ final class TypographyCraftTests: XCTestCase {
         // Opening single quote vs apostrophe / closing quote.
         XCTAssertEqual(apply("He said ", typing: "'")?.replacement, "\u{2018}")
         XCTAssertEqual(apply("don", typing: "'")?.replacement, "\u{2019}")
-        XCTAssertEqual(apply("Eddie", typing: "'")?.replacement, "\u{2019}")
+        XCTAssertEqual(apply("Joe", typing: "'")?.replacement, "\u{2019}")
 
         // Em dash in prose, never at line start (`---` horizontal rule) or inside pipe tables.
         let dash = apply("Wait -", typing: "-")

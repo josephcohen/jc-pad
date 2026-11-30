@@ -71,7 +71,7 @@ extension EditorController {
 
 extension EditorController {
     /// The pasteboard type that carries the copied note's folder (a file path).
-    static let sourceFolderType = "com.eddie.ecpad.source-folder"
+    static let sourceFolderType = "com.jmc.jcpad.source-folder"
 
     /// What Copy puts on the pasteboard for the selection: whole Markdown blocks when it touches a
     /// table or a picture (`SelectionPieces`); nil for prose alone (the text view copies it).

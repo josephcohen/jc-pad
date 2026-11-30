@@ -156,8 +156,8 @@ struct LabelSpeakersSheet: View {
                 .labelsHidden()
                 .accessibilityLabel("Speakers")
                 Text(session.keepVoicesApart
-                     ? "This time EC Pad keeps apart every voice it finds, even voices that sound alike."
-                     : "Saying how many voices there are works better than letting EC Pad guess.")
+                     ? "This time JC Pad keeps apart every voice it finds, even voices that sound alike."
+                     : "Saying how many voices there are works better than letting JC Pad guess.")
                     .font(theme.ui(theme.uiSizeSm))
                     .foregroundStyle(theme.textMuted.color)
                     .fixedSize(horizontal: false, vertical: true)
@@ -165,7 +165,7 @@ struct LabelSpeakersSheet: View {
             }
             Text(model.speakerLabelEngine.diarizer.isModelPresent()
                  ? "The recording never leaves this device."
-                 : "The first time, EC Pad downloads its voice model (about 21 MB). The recording never leaves this device.")
+                 : "The first time, JC Pad downloads its voice model (about 21 MB). The recording never leaves this device.")
                 .font(theme.ui(theme.uiSizeSm))
                 .foregroundStyle(theme.textMuted.color)
                 .fixedSize(horizontal: false, vertical: true)
@@ -213,7 +213,7 @@ struct LabelSpeakersSheet: View {
 
     private func stepHint(_ step: SpeakerLabelEngine.Step) -> String {
         #if os(iOS)
-        let stay = " Keep EC Pad open until it finishes."
+        let stay = " Keep JC Pad open until it finishes."
         #else
         let stay = ""
         #endif
@@ -250,7 +250,7 @@ struct LabelSpeakersSheet: View {
                 Toggle("Remember Voices on This Device", isOn: $session.rememberVoice)
                     .padding(.top, theme.space2)
                     .accessibilityIdentifier("label-speakers-remember-voice")
-                Text("EC Pad keeps a numeric fingerprint of your voice and of each voice you name on this device so it can pick them next time. Nothing is sent anywhere.")
+                Text("JC Pad keeps a numeric fingerprint of your voice and of each voice you name on this device so it can pick them next time. Nothing is sent anywhere.")
                     .font(theme.ui(theme.uiSizeSm))
                     .foregroundStyle(theme.textMuted.color)
                     .fixedSize(horizontal: false, vertical: true)
@@ -374,7 +374,7 @@ struct LabelSpeakersSheet: View {
             }
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityIdentifier("label-speakers-one-voice")
-            Text("Nothing was written to the note. If someone else is speaking too, go back and run it again: EC Pad then keeps apart every voice it finds.")
+            Text("Nothing was written to the note. If someone else is speaking too, go back and run it again: JC Pad then keeps apart every voice it finds.")
                 .font(theme.ui(theme.uiSizeSm))
                 .foregroundStyle(theme.textMuted.color)
                 .fixedSize(horizontal: false, vertical: true)

@@ -1051,6 +1051,8 @@ final class AppModel {
     /// The shared Read Later ledger's project and articles (`readLaterLedgerView`): looked at
     /// once per snapshot, read again only when its file changed.
     @ObservationIgnored var readLaterLedgerMemo: (version: Int, stamp: String, view: ReadLaterLedgerView)?
+    /// Backend captures → `Captures/` notes (Mac sync; `CaptureInboxAppModel.swift`).
+    let captureInbox: CaptureInboxController
     @ObservationIgnored private let aiActivation: LibraryAIActivation?
 
     /// Granola-connected notes and Granola imports stay out of the dating export, except its
@@ -1075,13 +1077,9 @@ final class AppModel {
         return paths.filter { DatingExportState.eligible($0) && !$0.hasPrefix(GroupID.trash + "/") }
     }
 
-    private func updateDatingExport() {
-        let excluded = aiExcludedPaths.union(readLaterPaths)
-        datingExport.update(snapshot: snapshot, library: libraryURL,
-            unlocked: backgroundWorkAllowed && noteConnectionError == nil, excluded: datingExcludedPaths, automatic: datingAutomaticPaths,
-            neverExported: excluded)
-        personalOSActivities.update(snapshot: snapshot, library: libraryURL, unlocked: backgroundWorkAllowed, excluded: excluded)
-    }
+    /// JC Pad: the dating export and note activities (EC Pad's own Personal OS workflows) never
+    /// start, so nothing hands them the library or schedules a pass.
+    private func updateDatingExport() {}
 
     /// Library AI reads the owner's notes only: Claude-written ones and highlights notes never
     /// reach the index (nor Insights, which reads it).
@@ -2744,7 +2742,7 @@ final class AppModel {
         }
         return .library(LibraryContext(insights: insights, sources: sources.map { ($0.path, $0.writtenDay, $0.text) }))
     }
-    private static let chatLog = Logger(subsystem: "com.eddie.ecpad", category: "ai-chat")
+    private static let chatLog = Logger(subsystem: "com.jmc.jcpad", category: "ai-chat")
     /// The Note Settings… sheet for the open note (journal, Granola, date tools).
     var showNoteSettings = false
 
@@ -3055,6 +3053,7 @@ final class AppModel {
         #endif
         syncGranolaUnlessRecent()
         syncReadLaterUnlessRecent()
+        syncCaptureInboxUnlessRecent()
         startPendingVoiceShortcut()
         retryAutoLabelJobs()
         // A new day while the app stayed open: today's Insights picks (Mac; once a day).
@@ -3203,6 +3202,7 @@ final class AppModel {
         syncGranola()
         granola.startTimer { [weak self] in self?.syncGranola() }
         readLater.startTimer { [weak self] in self?.syncReadLater() }
+        captureInbox.startTimer { [weak self] in self?.syncCaptureInbox() }
     }
 
     #endif
@@ -3929,7 +3929,7 @@ final class AppModel {
     @ObservationIgnored var webTitleTask: Task<Void, Never>?
     /// Add › Note…: picks a note from elsewhere in the library for the shown project.
     var showNotePicker = false
-    nonisolated private static let projectLog = Logger(subsystem: "com.eddie.ecpad", category: "projects")
+    nonisolated private static let projectLog = Logger(subsystem: "com.jmc.jcpad", category: "projects")
 
     /// The note (or meeting) at `path` is listed by `folder`.
     func isInProject(_ path: String, _ folder: String) -> Bool { project(folder)?.contains(path) ?? false }
@@ -6179,7 +6179,7 @@ final class AppModel {
     @ObservationIgnored var claudeCodeScript: URL? = Bundle.main.url(forResource: ClaudeCodeHandoff.scriptName, withExtension: "command")
     /// The private named pasteboard carrying the request to the script (tests replace it with a
     /// unique name). It must stay `<bundle id>.claude-code`: the script computes that from `Info.plist`.
-    @ObservationIgnored var claudeCodePasteboardName = ClaudeCodeHandoff.pasteboardName(bundleID: Bundle.main.bundleIdentifier ?? "com.eddie.ecpad")
+    @ObservationIgnored var claudeCodePasteboardName = ClaudeCodeHandoff.pasteboardName(bundleID: Bundle.main.bundleIdentifier ?? "com.jmc.jcpad")
     /// Puts text on the clipboard (a fake in tests: they never touch the real one).
     @ObservationIgnored var copyToClipboard: (String) -> Void = { text in
         NSPasteboard.general.clearContents()
@@ -7419,6 +7419,7 @@ final class AppModel {
          personalOSCapture: PersonalOSCaptureController? = nil,
          personalOSActivities: PersonalOSActivitiesController? = nil,
          readLater: ReadLaterController? = nil,
+         captureInbox: CaptureInboxController? = nil,
          pinsURL: @escaping (URL) -> URL = NotePins.url,
          journalURL: @escaping (URL) -> URL = JournalNote.url,
          sharedSettingsURL: @escaping (URL) -> URL = SharedLibrarySettings.url,
@@ -7491,6 +7492,7 @@ final class AppModel {
         self.personalOSCapture = personalOSCapture ?? PersonalOSCaptureController()
         self.personalOSActivities = personalOSActivities ?? PersonalOSActivitiesController()
         self.readLater = readLater ?? ReadLaterController()
+        self.captureInbox = captureInbox ?? CaptureInboxController()
         self.aiActivation = aiActivation
         self.pinsURL = pinsURL
         self.journalURL = journalURL
@@ -7545,15 +7547,16 @@ final class AppModel {
         scopeDefaults?.removeObject(forKey: Self.retiredSidebarSpaceKey)
         self.connectionURL = connectionURL
         self.loadConnectionRecords = loadConnectionRecords
-        let dating = self.datingExport
-        self.personalOSCapture.fallbackOrigin = { dating.connected ? dating.state.origin : "" }
         let capture = self.personalOSCapture, ai = self.libraryAI
         self.personalOSActivities.origin = { capture.origin }
         let activitiesController = self.personalOSActivities, readLaterController = self.readLater
+        let inboxController = self.captureInbox
         readLaterController.origin = { capture.origin }
-        capture.onSettingsChange = { [weak activitiesController, weak readLaterController] in
+        inboxController.origin = { capture.origin }
+        capture.onSettingsChange = { [weak activitiesController, weak readLaterController, weak inboxController] in
             activitiesController?.settingsChanged()
             readLaterController?.settingsChanged()
+            inboxController?.settingsChanged()
         }
         #if os(macOS)
         // The iPhone's copy of Insights carries each person's Personal OS name and link.
@@ -8043,7 +8046,7 @@ final class AppModel {
         if documents == nil {
             cloudLibraryUnavailable = true
             errorTitle = "iCloud Drive Is Off"
-            errorMessage = "Turn on iCloud Drive to sync EC Pad."
+            errorMessage = "Turn on iCloud Drive to sync JC Pad."
         }
         return documents
     }
@@ -8192,8 +8195,6 @@ final class AppModel {
         #endif
         libraryAccessURL = accessURL.standardizedFileURL
         librarySubpath = subpath
-        datingExport.update(snapshot: .empty, library: url, unlocked: false, excluded: [])
-        personalOSActivities.update(snapshot: .empty, library: url, unlocked: false)
         libraryAI.update(sheets: [], library: url, unlocked: false)
         let store = makeLibraryStore(url, accessURL)
         self.store = store
@@ -8373,9 +8374,9 @@ final class AppModel {
 
     /// Settings › General: where the library lives.
     var libraryLocationLabel: String {
-        if libraryLocationKind == .iCloud { return "iCloud Drive › EC Pad" }
+        if libraryLocationKind == .iCloud { return "iCloud Drive › JC Pad" }
         #if os(iOS)
-        if isUsingAppDocuments { return "On My iPhone › EC Pad" }
+        if isUsingAppDocuments { return "On My iPhone › JC Pad" }
         #endif
         return libraryURL.map { ($0.path as NSString).abbreviatingWithTildeInPath } ?? "No library"
     }
@@ -8404,7 +8405,7 @@ final class AppModel {
             cloudLibraryUnavailable = resolved == nil
             guard let destination = resolved else {
                 errorTitle = "iCloud Drive Is Off"
-                errorMessage = "Turn on iCloud Drive to sync EC Pad."
+                errorMessage = "Turn on iCloud Drive to sync JC Pad."
                 return
             }
             moveLibraryDestinationHasLibrary = await CloudLibrary.holdsLibraryDetached(destination)
@@ -8588,7 +8589,7 @@ final class AppModel {
             if !scanFailureReported {
                 scanFailureReported = true
                 errorTitle = "Couldn't Read Library"
-                errorMessage = "EC Pad can't read the library folder (\(error.localizedDescription)). Choose it again with File > Change Library Folder…"
+                errorMessage = "JC Pad can't read the library folder (\(error.localizedDescription)). Choose it again with File > Change Library Folder…"
             }
             return true
         }
@@ -8668,6 +8669,7 @@ final class AppModel {
         foldReturnedContainers()
         runJournalMaintenanceIfNeeded()
         if readLater.libraryScanned(store.root) { syncReadLater() }
+        if captureInbox.libraryScanned(store.root) { syncCaptureInbox() }
         #endif
         linkTherapyImportsToProject()
         syncProjectGranolaFolders()

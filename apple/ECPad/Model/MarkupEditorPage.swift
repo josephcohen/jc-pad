@@ -76,7 +76,7 @@ enum MarkupEditorPage {
                     context.restoreGState()
                     drawLabels(placed.labels[index] ?? [], gutter: gutter, theme: theme)
                 }
-                drawFooter("EC Pad markup · \(package.id) · page \(index + 1)/\(pageCount)",
+                drawFooter("JC Pad markup · \(package.id) · page \(index + 1)/\(pageCount)",
                            at: CGPoint(x: gutter, y: height - theme.markupPageBottom / 2 - 5), theme: theme)
                 popContext()
                 context.restoreGState()

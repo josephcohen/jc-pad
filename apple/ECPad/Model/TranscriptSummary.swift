@@ -153,7 +153,7 @@ enum TranscriptSections {
 
 @MainActor
 struct TranscriptSummaryEngine {
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "summary-validation")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "summary-validation")
     /// Ends every rendered summary. Connected notes store summaries without a
     /// heading, so this line also marks a dated section as already summarized.
     nonisolated static let excerptsHeading = MarkdownHighlighter.excerptsLabel

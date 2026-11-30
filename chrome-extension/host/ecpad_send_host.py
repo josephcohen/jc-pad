@@ -18,7 +18,7 @@ import sys
 
 MAX_MESSAGE_BYTES = 1024 * 1024
 MAX_PDF_BYTES = 200 * 1024 * 1024  # EC Pad's own limit for an added file
-DEFAULT_OPENER = ["/usr/bin/open", "-b", "com.eddie.ecpad"]
+DEFAULT_OPENER = ["/usr/bin/open", "-b", "com.jmc.jcpad"]
 OPEN_TIMEOUT_SECONDS = 30
 
 

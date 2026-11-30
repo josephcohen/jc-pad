@@ -544,7 +544,7 @@ struct ChooseLibraryView: View {
 
     var body: some View {
         VStack(spacing: theme.space5) {
-            Text("EC Pad")
+            Text("JC Pad")
                 .font(theme.ui(22, .medium))
                 .foregroundStyle(theme.textPrimary.color)
             Text("Choose the folder that holds your notes.\nEvery note is a Markdown file; every folder is a folder.")
@@ -559,7 +559,7 @@ struct ChooseLibraryView: View {
                 .primaryAction(theme, large: true)
             #endif
             if model.cloudLibraryUnavailable {
-                Text("Turn on iCloud Drive to sync EC Pad")
+                Text("Turn on iCloud Drive to sync JC Pad")
                     .font(theme.ui(theme.uiSizeSm))
                     .foregroundStyle(theme.textMuted.color)
             }

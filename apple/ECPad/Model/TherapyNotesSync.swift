@@ -5,7 +5,7 @@ enum TherapyNotesError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .changedFile: "This note changed outside EC Pad. Reopen it before syncing again."
+        case .changedFile: "This note changed outside JC Pad. Reopen it before syncing again."
         case .existingFile: "A Therapy Notes file already exists. Rename it before starting the collection."
         case .missingFile: "The connected note was moved or deleted. Reconnect it in Note Settings to resume."
         case .recoveryConflict: "The connected note changed during an interrupted sync. Your writing was preserved; the collection needs recovery before it can continue."

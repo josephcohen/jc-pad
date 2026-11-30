@@ -134,7 +134,7 @@ final class MacLinkImportTests: XCTestCase {
         let error = await importError(model, docLink)
         XCTAssertEqual(error, .docNotShared)
         XCTAssertEqual(error?.errorDescription,
-                       "EC Pad can't open that Doc. In Google Docs, set Share to “Anyone with the link”, then paste the link again.",
+                       "JC Pad can't open that Doc. In Google Docs, set Share to “Anyone with the link”, then paste the link again.",
                        "the iPhone sheet's words")
         XCTAssertEqual(try noteFiles(), before, "nothing imported")
     }

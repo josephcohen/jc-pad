@@ -63,7 +63,7 @@ enum NotePrint {
 
     /// Creator metadata for clean note PDFs (distinct from `MarkupExport.creator`, which marks
     /// annotated markup copies that Claude's project readers skip).
-    static let creator = "EC Pad"
+    static let creator = "JC Pad"
 
     /// The note as a PDF on `job.paper`: vector text, pictures and ink at `printResolution`.
     static func pdf(_ job: Job) throws -> Data {

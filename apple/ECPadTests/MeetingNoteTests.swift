@@ -78,8 +78,8 @@ final class MeetingNoteTests: XCTestCase {
         let detail = GranolaNoteDetail(
             id: "private-granola-id", title: "Weekly Sync", createdAt: nil, updatedAt: nil,
             webURL: "https://notes.granola.ai/d/private-granola-id",
-            attendees: [.init(name: "Dana Lee", email: nil), .init(name: "Eddie Cohen", email: nil), .init(name: "Sam", email: nil)],
-            owner: .init(name: "Eddie Cohen", email: nil), folderMembership: nil, summaryText: nil,
+            attendees: [.init(name: "Dana Lee", email: nil), .init(name: "Joe Cohen", email: nil), .init(name: "Sam", email: nil)],
+            owner: .init(name: "Joe Cohen", email: nil), folderMembership: nil, summaryText: nil,
             summaryMarkdown: "We agreed to ship on Friday."
         )
         let raw = [

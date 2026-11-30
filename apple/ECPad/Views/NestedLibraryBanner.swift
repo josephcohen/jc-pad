@@ -41,7 +41,7 @@ struct CloudLibraryBanner: View {
     @ViewBuilder var body: some View {
         if visible {
             HStack(spacing: theme.space3) {
-                Text("Your EC Pad library is in iCloud.")
+                Text("Your JC Pad library is in iCloud.")
                     .lineLimit(1)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Button("Use It", action: use)

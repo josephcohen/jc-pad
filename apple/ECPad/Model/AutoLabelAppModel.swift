@@ -388,9 +388,9 @@ protocol AutoLabelKeepingAlive: AnyObject {
 #if os(iOS)
 @MainActor
 final class ContinuedLabelling: AutoLabelKeepingAlive {
-    /// `BGTaskSchedulerPermittedIdentifiers` lists `com.eddie.ecpad.labelSpeakers.*`.
-    static let prefix = "com.eddie.ecpad.labelSpeakers."
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "voice")
+    /// `BGTaskSchedulerPermittedIdentifiers` lists `com.jmc.jcpad.labelSpeakers.*`.
+    static let prefix = "com.jmc.jcpad.labelSpeakers."
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "voice")
     private var task: BGContinuedProcessingTask?
     private var identifier: String?
     var onExpire: (() -> Void)?

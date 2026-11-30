@@ -7,7 +7,7 @@ import OSLog
 /// Month counts are local (`Insights`); sections whose inputs did not change keep their result.
 @MainActor
 struct InsightsEngine {
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "ai-insights")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "ai-insights")
     let request: AIStructuredRequest
     /// The thinking model's transport: patterns (cross-library synthesis) and From Claude.
     let thinking: AIStructuredRequest

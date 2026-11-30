@@ -68,7 +68,7 @@ struct URLSessionWebFetcher: WebFetching {
 
     func page(_ url: URL) async throws -> WebPage {
         var request = URLRequest(url: url, timeoutInterval: WebSource.timeout)
-        request.setValue("EC Pad", forHTTPHeaderField: "User-Agent")
+        request.setValue("JC Pad", forHTTPHeaderField: "User-Agent")
         let (data, response) = try await session.data(for: request)
         if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) { throw LibraryAIError.http(http.statusCode) }
         let body = String(decoding: data.prefix(4_000_000), as: UTF8.self)

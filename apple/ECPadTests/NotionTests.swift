@@ -370,7 +370,7 @@ final class NotionImportFlowTests: XCTestCase {
         XCTAssertEqual(AnnotateImportError.from(URLError(.notConnectedToInternet)), .offline)
         XCTAssertEqual(AnnotateImportError.from(NotionError.http(500)), .failed("Notion couldn't complete the request. Try again."))
         XCTAssertEqual(AnnotateImportError.notShared.errorDescription,
-                       "Share this page with your EC Pad integration in Notion (••• › Connections).")
+                       "Share this page with your JC Pad integration in Notion (••• › Connections).")
         XCTAssertEqual(AnnotateImportError.noNotionToken.errorDescription,
                        "Add your Notion integration token in Settings › Notion first.")
         XCTAssertEqual(AnnotateImportError.notNotionLink.errorDescription,

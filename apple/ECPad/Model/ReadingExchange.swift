@@ -18,7 +18,7 @@ import OSLog
 @MainActor
 @Observable
 final class ReadingExchange {
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "reading")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "reading")
 
     /// What a margin note seeded: its paragraph as it read then, and Claude's comment.
     struct Seed: Equatable {

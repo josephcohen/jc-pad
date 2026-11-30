@@ -16,18 +16,18 @@ struct KeychainItem: Sendable {
         self.synchronizable = synchronizable
     }
 
-    static let libraryAIKey = KeychainItem(service: "com.eddie.ecpad.library-ai", account: "api-key", synchronizable: true)
+    static let libraryAIKey = KeychainItem(service: "com.jmc.jcpad.library-ai", account: "api-key", synchronizable: true)
 
-    static let googleAIKey = KeychainItem(service: "com.eddie.ecpad.google-ai", account: "api-key", synchronizable: true)
+    static let googleAIKey = KeychainItem(service: "com.jmc.jcpad.google-ai", account: "api-key", synchronizable: true)
 
-    static let granolaKey = KeychainItem(service: "com.eddie.ecpad.granola", account: "api-key", synchronizable: true)
+    static let granolaKey = KeychainItem(service: "com.jmc.jcpad.granola", account: "api-key", synchronizable: true)
 
-    static let personalOSCaptureToken = KeychainItem(service: "com.eddie.ecpad.personal-os", account: "capture-token", synchronizable: true)
+    static let personalOSCaptureToken = KeychainItem(service: "com.jmc.jcpad.personal-os", account: "capture-token", synchronizable: true)
 
-    static let notionToken = KeychainItem(service: "com.eddie.ecpad.notion", account: "integration-token", synchronizable: true)
+    static let notionToken = KeychainItem(service: "com.jmc.jcpad.notion", account: "integration-token", synchronizable: true)
 
     /// The encoded EC Pad lock password (`LockPassword`), never the password itself.
-    static let lockPassword = KeychainItem(service: "com.eddie.ecpad.lock", account: "password")
+    static let lockPassword = KeychainItem(service: "com.jmc.jcpad.lock", account: "password")
 
     private var baseQuery: [String: Any] {
         [kSecClass as String: kSecClassGenericPassword,
@@ -57,7 +57,7 @@ struct KeychainItem: Sendable {
         return query
     }
 
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "keychain")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "keychain")
 
     /// The unit tests run inside EC Pad itself, beside the owner's real credentials. There the app's
     /// own items read as missing and are never overwritten, so no test can reach Claude, Granola or

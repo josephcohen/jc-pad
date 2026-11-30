@@ -16,7 +16,7 @@
 	<true/>
 	<key>com.apple.developer.icloud-container-identifiers</key>
 	<array>
-		<string>iCloud.com.eddie.ecpad</string>
+		<string>iCloud.com.jmc.jcpad</string>
 	</array>
 	<key>com.apple.developer.icloud-services</key>
 	<array>
@@ -24,13 +24,13 @@
 	</array>
 	<key>com.apple.developer.ubiquity-container-identifiers</key>
 	<array>
-		<string>iCloud.com.eddie.ecpad</string>
+		<string>iCloud.com.jmc.jcpad</string>
 	</array>
 	<key>com.apple.developer.ubiquity-kvstore-identifier</key>
-	<string>$(TeamIdentifierPrefix)com.eddie.ecpad</string>
+	<string>$(TeamIdentifierPrefix)com.jmc.jcpad</string>
 	<key>keychain-access-groups</key>
 	<array>
-		<string>$(AppIdentifierPrefix)com.eddie.ecpad</string>
+		<string>$(AppIdentifierPrefix)com.jmc.jcpad</string>
 	</array>
 </dict>
 </plist>

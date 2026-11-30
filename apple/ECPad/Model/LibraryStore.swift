@@ -85,7 +85,7 @@ struct LibraryStore: Sendable {
     static let welcome = """
     # Welcome
 
-    EC Pad is a quiet place to write.
+    JC Pad is a quiet place to write.
     Every note is a plain Markdown file, and every folder is a real folder.
 
     """
@@ -219,7 +219,7 @@ struct LibraryStore: Sendable {
     }
 
     /// Library diagnostics: counts, timings and error codes only, never names or content.
-    static let log = Logger(subsystem: "com.eddie.ecpad", category: "library")
+    static let log = Logger(subsystem: "com.jmc.jcpad", category: "library")
 
     /// What one scan saw, for the log, and the notes it may reuse from the scan before.
     private struct ScanTally {

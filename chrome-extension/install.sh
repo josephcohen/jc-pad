@@ -7,7 +7,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 INSTALL_DIR="${ECPAD_SEND_INSTALL_DIR:-$HOME/Library/Application Support/EC Pad Send}"
 HOSTS_DIR="${ECPAD_SEND_CHROME_HOSTS_DIR:-$HOME/Library/Application Support/Google/Chrome/NativeMessagingHosts}"
-HOST_NAME="com.eddie.ecpad.send"
+HOST_NAME="com.jmc.jcpad.send"
 EXTENSION_ID="plilljcbamjcbbhlijceggehmgfbkolp"
 
 mkdir -p "$INSTALL_DIR/extension" "$INSTALL_DIR/host" "$HOSTS_DIR"

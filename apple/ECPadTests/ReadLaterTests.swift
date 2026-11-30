@@ -453,7 +453,7 @@ final class ReadLaterTests: XCTestCase {
         let listed = await fixture.listCalls
         XCTAssertEqual(listed, 0)
         XCTAssertEqual(ReadLaterSettingsSection.status(needsToken: true, error: nil, lastSync: nil, imported: 0)?.text,
-                       "Save a capture token above to bring in Read Later.")
+                       "Save an app key above to bring in Read Later.")
         controller.settingsChanged()
         XCTAssertFalse(controller.needsToken)
     }

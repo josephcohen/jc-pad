@@ -7,7 +7,7 @@ import OSLog
 final class LibraryAIActivation {
     static let argument = "--enable-library-ai"
     static let environmentKey = "EC_PAD_AI_SETUP_KEY"
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "ai-activation")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "ai-activation")
     private var pending: Bool
     private var key: String?
 

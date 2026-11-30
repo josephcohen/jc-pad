@@ -79,7 +79,7 @@ final class MarkupTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(pdf.pageCount, 1)
         let text = (0..<pdf.pageCount).compactMap { pdf.page(at: $0)?.string }.joined(separator: "\n")
         XCTAssertTrue(text.contains("¶1"))
-        XCTAssertTrue(text.contains("EC Pad markup · roundtrip-42 · page 1/"))
+        XCTAssertTrue(text.contains("JC Pad markup · roundtrip-42 · page 1/"))
 
         let page = try XCTUnwrap(pdf.page(at: 0))
         let rep = try render(page)

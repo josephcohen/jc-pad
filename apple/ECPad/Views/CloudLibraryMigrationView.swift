@@ -16,7 +16,7 @@ struct CloudLibraryMigrationView: View {
                     .foregroundStyle(theme.textMuted.color)
                 HStack { Spacer(); Button("Done") { dismiss() }.primaryAction(theme) }
             } else if model.moveLibraryDestinationHasLibrary {
-                Text("iCloud Drive › EC Pad already contains a library. Nothing was copied.")
+                Text("iCloud Drive › JC Pad already contains a library. Nothing was copied.")
                     .foregroundStyle(theme.textMuted.color)
                 HStack {
                     Button("Cancel") { dismiss() }.buttonStyle(.plain)
@@ -26,7 +26,7 @@ struct CloudLibraryMigrationView: View {
                 }
             } else {
                 let summary = model.moveLibrarySummary
-                Text("Copy \(summary?.fileCount ?? 0) files (\(bytes(summary?.byteCount ?? 0))) to iCloud Drive › EC Pad. The current folder will not be moved or deleted.")
+                Text("Copy \(summary?.fileCount ?? 0) files (\(bytes(summary?.byteCount ?? 0))) to iCloud Drive › JC Pad. The current folder will not be moved or deleted.")
                     .foregroundStyle(theme.textMuted.color)
                 if model.isMovingLibrary {
                     ProgressView(value: Double(model.moveLibraryProgress?.copiedFiles ?? 0),

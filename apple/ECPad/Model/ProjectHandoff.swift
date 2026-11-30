@@ -102,7 +102,7 @@ protocol ClaudeCodeLaunching {
 #if os(macOS)
 /// The real one: Launch Services hands the script to Knife Terminal, or the link to Claude Code's URL handler.
 struct SystemClaudeCodeLauncher: ClaudeCodeLaunching {
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "projects")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "projects")
 
     private var knife: URL? { NSWorkspace.shared.urlForApplication(withBundleIdentifier: ClaudeCodeHandoff.knifeBundleID) }
 
@@ -143,7 +143,7 @@ enum ProjectExport {
 
     static func markdown(name: String, claude: String, synthesis: String?, myDoc: String? = nil, items: [Item]) -> String {
         var out = ["# \(name) for Claude", "",
-                   "Everything in the EC Pad project “\(name)”: its instructions, the writer's My Doc, EC Pad's AI Doc, then every item with its source.", ""]
+                   "Everything in the JC Pad project “\(name)”: its instructions, the writer's My Doc, JC Pad's AI Doc, then every item with its source.", ""]
         let instructions = claude.replacingOccurrences(of: ProjectClaudeFile.startMarker + "\n", with: "")
             .replacingOccurrences(of: "\n" + ProjectClaudeFile.endMarker, with: "")
             .replacingOccurrences(of: ProjectClaudeFile.startMarker, with: "").replacingOccurrences(of: ProjectClaudeFile.endMarker, with: "")

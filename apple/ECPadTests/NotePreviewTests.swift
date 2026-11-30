@@ -13,8 +13,8 @@ final class NotePreviewTests: XCTestCase {
     }
 
     func testLongDateAndBylineLineIsSkipped() {
-        XCTAssertEqual(preview("# Business pivot thoughts\n\nSunday, October 18, 2026 · 10:47 AM · Eddie Cohen\n\nJoe reached out."),
-                       "Joe reached out.")
+        XCTAssertEqual(preview("# Business pivot thoughts\n\nSunday, October 18, 2026 · 10:47 AM · Joe Cohen\n\nSam reached out."),
+                       "Sam reached out.")
         XCTAssertEqual(preview("# Standup\n\nOctober 14, 2026 · Ana Ruiz, Ben Ode\n\nNotes went well."), "Notes went well.")
     }
 

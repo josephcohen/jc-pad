@@ -6,7 +6,7 @@ import OSLog
 @MainActor
 @Observable
 final class ProjectGranolaFolderSync {
-    private static let apiLog = Logger(subsystem: "com.eddie.ecpad", category: "granola-api")
+    private static let apiLog = Logger(subsystem: "com.jmc.jcpad", category: "granola-api")
     private(set) var statuses: [String: String] = [:]
     @ObservationIgnored private var jobs: [String: Job] = [:]
     @ObservationIgnored private var attempts: [String: (root: URL, revision: String, at: Date)] = [:]

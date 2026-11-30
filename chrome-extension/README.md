@@ -40,7 +40,7 @@ The helper only opens PDFs inside your home folder, up to 200 MB.
 1. Remove the extension on `chrome://extensions`.
 2. Delete these two:
    - `~/Library/Application Support/EC Pad Send/`
-   - `~/Library/Application Support/Google/Chrome/NativeMessagingHosts/com.eddie.ecpad.send.json`
+   - `~/Library/Application Support/Google/Chrome/NativeMessagingHosts/com.jmc.jcpad.send.json`
 
 ## Tests
 

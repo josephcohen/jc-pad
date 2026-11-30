@@ -16,8 +16,8 @@ final class PersonalOSCaptureController {
     @ObservationIgnored private let readToken: () -> String?
     @ObservationIgnored private let writeToken: (String) -> Bool
     @ObservationIgnored private let defaults: UserDefaults
-    /// The paired Dating export origin, used until a capture origin is saved.
-    @ObservationIgnored var fallbackOrigin: () -> String = { "" }
+    /// The build's default origin (Info.plist `JCPadAPIBase`), used until an origin is saved.
+    @ObservationIgnored var fallbackOrigin: () -> String = { PersonalOSOrigin.bundled() }
     /// Every status of a send (sending, result, error), for the editor's footer.
     @ObservationIgnored var onSendStatus: (String) -> Void = { _ in }
     /// The origin or token was saved (activities that kept failing are tried again).
@@ -30,7 +30,7 @@ final class PersonalOSCaptureController {
         self.client = client; self.readToken = readToken; self.writeToken = saveToken; self.defaults = defaults
     }
 
-    /// The saved capture origin, else the paired Dating export origin.
+    /// The saved origin, else the build's default.
     var origin: String {
         let saved = defaults.string(forKey: Self.originKey) ?? ""
         return saved.isEmpty ? fallbackOrigin() : saved
@@ -40,7 +40,7 @@ final class PersonalOSCaptureController {
     @discardableResult
     func setOrigin(_ value: String) -> String? {
         do {
-            let normalized = try DatingIntakeClient.validatedOrigin(value).absoluteString
+            let normalized = try PersonalOSOrigin.validated(value).absoluteString
             defaults.set(normalized, forKey: Self.originKey)
             onSettingsChange()
             return normalized

@@ -589,7 +589,7 @@ final class MarkupController {
         reload()
     }
 
-    static let log = Logger(subsystem: "com.eddie.ecpad", category: "markup")
+    static let log = Logger(subsystem: "com.jmc.jcpad", category: "markup")
 
     /// Revise with Claude's page images of a live-editor markup, drawn now from its stored text
     /// and ink (off the main actor).
@@ -806,10 +806,10 @@ enum MarkupError: LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .copyNotFound: "The QR code did not match a markup copy. Choose the note it belongs to."
-        case .unreadablePDF: "That file isn't a PDF EC Pad can open."
+        case .unreadablePDF: "That file isn't a PDF JC Pad can open."
         case .lockedPDF: "That PDF is password-protected. Unlock it in another app, then import it again."
         case .emptyPDF: "That PDF has no pages."
-        case .unreadablePicture: "That picture isn't one EC Pad can open."
+        case .unreadablePicture: "That picture isn't one JC Pad can open."
         }
     }
 }

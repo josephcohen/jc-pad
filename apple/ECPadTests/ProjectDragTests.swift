@@ -121,7 +121,7 @@ final class ProjectDragTests: XCTestCase {
         }
         let older = try JSONDecoder().decode(NoteDragItem.self, from: Data(#"{"path":"idea.md","title":"Idea"}"#.utf8))
         XCTAssertEqual(older, plain, "a drag without a project still reads")
-        XCTAssertEqual(UTType.ecPadNote.identifier, "com.eddie.ecpad.note")
+        XCTAssertEqual(UTType.ecPadNote.identifier, "com.jmc.jcpad.note")
     }
 
     func testNoteDragTypeIsExportedByAppInfoPlist() throws {

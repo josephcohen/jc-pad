@@ -129,33 +129,6 @@ final class OpenLoopSendsTests: XCTestCase {
         XCTAssertNil(model.openLoopError(item))
     }
 
-    func testOpenLoopSnapshots() async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("ec-open-loop-snap-\(UUID().uuidString)")
-        let library = root.appendingPathComponent("library")
-        try FileManager.default.createDirectory(at: library.appendingPathComponent("Daily"), withIntermediateDirectories: true)
-        defer { try? FileManager.default.removeItem(at: root) }
-        let model = try await seededModel(root: root, library: library)
-        defer { model.libraryAI.cancel(); model.libraryAI.insights.cancel() }
-        let transport = OpenLoopTransport()
-        model.personalOSCapture.fallbackOrigin = { "https://personal.example" }
-        captureClient = { _ in transport }
-        model.selectedSheet = "Daily/journal.md"
-        let item = try XCTUnwrap(model.openLoops(in: "Daily/journal.md").first)
-        // Open loops live on the Insights page only (the note panel's AI tab went away 2026-10-15).
-        for dark in [false, true] {
-            _ = try EditorSnapshotTests.write(XCTUnwrap(render(InsightItemView(item: item).padding(24).background(Theme.standard.mainBg.color).environment(model), size: NSSize(width: 560, height: 220), dark: dark)),
-                                              name: "open-loop-send-\(dark ? "dark" : "light")")
-        }
-        model.sendOpenLoop(item)
-        try await eventually { await transport.pending == 1 }
-        await transport.finish()
-        try await eventually { !model.personalOSCapture.isWorking }
-        for dark in [false, true] {
-            _ = try EditorSnapshotTests.write(XCTUnwrap(render(InsightItemView(item: item).padding(24).background(Theme.standard.mainBg.color).environment(model), size: NSSize(width: 560, height: 220), dark: dark)),
-                                              name: "open-loop-sent-\(dark ? "dark" : "light")")
-        }
-    }
-
     // MARK: Fixture
 
     /// The capture transport the seeded model's controller uses (swapped once paired).
@@ -187,29 +160,10 @@ final class OpenLoopSendsTests: XCTestCase {
                              pinsURL: { _ in support.appendingPathComponent("pins.json") },
                              journalURL: { _ in support.appendingPathComponent("journal.json") },
                              openLoopsURL: { _ in support.appendingPathComponent("open-loops.json") })
-        capture.fallbackOrigin = { "" } // unpaired until a test pairs it (not the Dating pairing of this Mac)
+        capture.fallbackOrigin = { "" } // unpaired until a test pairs it (not the build's default origin)
         await model.openLibrary(library, persist: false)
         for _ in 0..<50 where model.snapshot.sheets.isEmpty { spin(0.05) }
         for _ in 0..<100 where model.libraryAI.insights.state.recent.isEmpty { spin(0.05) }
         return model
-    }
-
-    private func render<V: View>(_ view: V, size: NSSize, dark: Bool) -> Data? {
-        let host = NSHostingView(rootView: view.environment(\.theme, .standard).environment(\.solidGlass, true))
-        host.frame = NSRect(origin: .zero, size: size)
-        let window = NSWindow(contentRect: host.frame, styleMask: [.borderless], backing: .buffered, defer: false)
-        window.isReleasedWhenClosed = false
-        let appearance = NSAppearance(named: dark ? .darkAqua : .aqua)!
-        window.appearance = appearance
-        window.contentView = host
-        spin(0.4)
-        var data: Data?
-        appearance.performAsCurrentDrawingAppearance {
-            guard let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) else { return }
-            host.cacheDisplay(in: host.bounds, to: rep)
-            data = rep.representation(using: .png, properties: [:])
-        }
-        window.close()
-        return data
     }
 }

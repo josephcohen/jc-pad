@@ -467,7 +467,7 @@ final class ProjectShareTests: XCTestCase {
         try await assertRefused(try craft(files, manifest: #"{"app":"1","claudeMade":[],"exported":"2026-11-17T12:00:00Z","format":0}"#), receiver, root)
         try await assertRefused(try craft([("notes/a.md", "# A\n")]), receiver, root)
         try await assertRefused(try craft(files, manifest: #"{"app":"999","claudeMade":[],"exported":"2026-11-17T12:00:00Z","format":2}"#),
-                                receiver, root, message: "This project was shared from a newer EC Pad. Update EC Pad, then open it again.")
+                                receiver, root, message: "This project was shared from a newer JC Pad. Update JC Pad, then open it again.")
         let notAZip = root.deletingLastPathComponent().appendingPathComponent("\(UUID().uuidString).ecpadproject")
         roots.append(notAZip)
         try Data("not a zip".utf8).write(to: notAZip)

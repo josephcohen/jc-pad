@@ -476,7 +476,8 @@ final class DatingExportTests: XCTestCase {
         XCTAssertEqual(model.datingAutomaticPaths, ["journal.md", "ledger-therapy.md", "named-therapy.md"])
         XCTAssertTrue(model.datingExcludedPaths.contains("work.md"))
         XCTAssertTrue(model.datingExcludedPaths.isDisjoint(with: model.datingAutomaticPaths))
-        XCTAssertEqual(model.datingExport.automatic, model.datingAutomaticPaths, "designating the journal updates the export")
+        // JC Pad never hands the library to the dating export (it never starts).
+        XCTAssertEqual(model.datingExport.automatic, [])
         XCTAssertFalse(model.datingExport.isSelected("Granola/meeting.md"))
         model.setCurrentNoteAsJournal(false)
         XCTAssertEqual(model.datingAutomaticPaths, ["ledger-therapy.md", "named-therapy.md"])

@@ -2,7 +2,7 @@ import Foundation
 import OSLog
 
 extension AIClient {
-    private static let streamLog = Logger(subsystem: "com.eddie.ecpad", category: "ai-request")
+    private static let streamLog = Logger(subsystem: "com.jmc.jcpad", category: "ai-request")
     /// Stop reasons that leave a streamed reply unusable; any other reason is a normal ending.
     static let failingStopReasons: Set<String> = ["max_tokens", "refusal"]
 

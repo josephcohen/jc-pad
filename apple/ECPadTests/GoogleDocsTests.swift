@@ -269,7 +269,7 @@ final class GoogleDocsTests: XCTestCase {
             XCTAssertEqual(try notes(), [], "nothing imported")
         }
         XCTAssertEqual(AnnotateImportError.docNotShared.errorDescription,
-                       "EC Pad can't open that Doc. In Google Docs, set Share to “Anyone with the link”, then paste the link again.")
+                       "JC Pad can't open that Doc. In Google Docs, set Share to “Anyone with the link”, then paste the link again.")
     }
 
     func testOfflinePublishedEmptyAndFailedExportsSayWhatHappened() async throws {

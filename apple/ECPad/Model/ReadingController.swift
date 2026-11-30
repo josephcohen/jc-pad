@@ -15,7 +15,7 @@ import OSLog
 @MainActor
 @Observable
 final class ReadingController {
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "reading")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "reading")
 
     /// What the request reads: the note's title and text (without transcripts) and its candidates.
     struct Context: Equatable {

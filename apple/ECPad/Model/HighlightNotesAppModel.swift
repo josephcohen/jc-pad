@@ -82,7 +82,7 @@ extension AppModel {
         if outcome.written > 0 {
             return "Saved \(outcome.written) highlight\(outcome.written == 1 ? "" : "s") to the Highlights folder."
         }
-        if outcome.waiting > 0 { return "Some notes are still downloading from iCloud. EC Pad will try again." }
+        if outcome.waiting > 0 { return "Some notes are still downloading from iCloud. JC Pad will try again." }
         if outcome.failed > 0 { return "Some highlights couldn't be saved." }
         return "Every highlight is already in the Highlights folder."
     }

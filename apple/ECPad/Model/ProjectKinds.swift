@@ -148,7 +148,7 @@ struct ProjectKindState: Codable, Equatable {
 @MainActor
 @Observable
 final class ProjectKindController {
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "project-kinds")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "project-kinds")
 
     /// Claude's kind per item target.
     private(set) var kinds: [String: ProjectKind] = [:]

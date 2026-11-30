@@ -5,7 +5,7 @@ import os
 /// record (`ProjectOrderRecord`, `.ecpad/project-order.json`) read after each scan, filled in for
 /// items the project lists for the first time and kept with notes that move.
 extension AppModel {
-    private static let orderLog = Logger(subsystem: "com.eddie.ecpad", category: "project-order")
+    private static let orderLog = Logger(subsystem: "com.jmc.jcpad", category: "project-order")
 
     /// The project's sort: its choice, else Date Added.
     func projectSort(_ folder: String) -> ProjectItemSort { projectOrder.sort(folder) }

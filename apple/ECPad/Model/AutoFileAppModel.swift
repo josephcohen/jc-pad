@@ -64,7 +64,7 @@ struct AutoFileNotice: Equatable, Sendable {
     }
 }
 
-private let autoFileLog = Logger(subsystem: "com.eddie.ecpad", category: "auto-file")
+private let autoFileLog = Logger(subsystem: "com.jmc.jcpad", category: "auto-file")
 
 extension AppModel {
     /// Library AI is on with a key: filing may ask Claude.
@@ -85,9 +85,9 @@ extension AppModel {
     // MARK: Folders (2026-11-13)
 
     /// Folders the app keeps (they hold what it writes or finds by path): Granola's sync folders,
-    /// Highlights, Read Later, projects, the journal's day folder. Never a destination.
+    /// Highlights, Read Later, Captures, projects, the journal's day folder. Never a destination.
     private var appFolders: [String] {
-        [GranolaSync.rootFolder, HighlightNotes.folder, ReadLaterNote.folder, ProjectFile.folder, GroupID.trash]
+        [GranolaSync.rootFolder, HighlightNotes.folder, ReadLaterNote.folder, CaptureNote.folder, ProjectFile.folder, GroupID.trash]
             + [journalNote?.dailyFolder].compactMap { $0 }
     }
 

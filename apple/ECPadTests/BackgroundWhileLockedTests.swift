@@ -78,11 +78,11 @@ final class BackgroundWhileLockedTests: XCTestCase {
         XCTAssertTrue(AppModel.backgroundWorkIgnoresLock)
         XCTAssertTrue(model.backgroundWorkAllowed)
         XCTAssertTrue(ai.isUnlocked, "Library AI and Insights are not held back by the lock")
-        XCTAssertEqual(model.datingExport.status, "Not connected", "The export is not waiting for unlock")
-        for _ in 0..<200 where activities.status == "Waiting for EC Pad to unlock" || activities.status == "Waiting to read notes" {
-            try await Task.sleep(for: .milliseconds(10))
-        }
-        XCTAssertEqual(activities.status, "Save a capture token to add activities from your notes.", "Activities ran while locked")
+        // JC Pad never starts EC Pad's own Personal OS workflows: no dating export, no note activities.
+        XCTAssertEqual(model.datingExport.status, "Not connected", "The dating export never starts")
+        try await Task.sleep(for: .milliseconds(100))
+        XCTAssertEqual(activities.finishedRuns, 0, "Note activities never run")
+        XCTAssertEqual(activities.state, NoteActivitiesState(), "Note activities never read their saved state")
 
         // Granola syncs at launch and on schedule, locked.
         model.startBackgroundSync()
@@ -163,7 +163,7 @@ final class BackgroundWhileLockedTests: XCTestCase {
     /// Reads never prompt (background jobs read keys while locked) and still read: a throwaway
     /// item, never one of EC Pad's keys, removed afterwards.
     func testKeychainReadIsNonInteractiveAndStillReads() {
-        let item = KeychainItem(service: "com.eddie.ecpad.tests.\(UUID().uuidString)", account: "synthetic")
+        let item = KeychainItem(service: "com.jmc.jcpad.tests.\(UUID().uuidString)", account: "synthetic")
         defer { item.save("") }
         XCTAssertNil(item.read(), "Missing reads as nil")
         XCTAssertTrue(item.save("synthetic-secret"))

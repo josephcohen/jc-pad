@@ -10,7 +10,7 @@ import OSLog
 @MainActor
 @Observable
 final class DraftController {
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "ai-draft")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "ai-draft")
 
     struct Turn: Equatable {
         /// The brief for the first draft, the revision instruction after.

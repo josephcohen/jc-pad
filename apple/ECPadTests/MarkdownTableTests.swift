@@ -28,12 +28,12 @@ final class MarkdownTableTests: XCTestCase {
     }
 
     func testMissingOuterPipesAndRaggedRowsAreAcceptedAndPadded() throws {
-        let text = "Name | Owner | State\n--- | :---: | ---:\nAlpha | Eddie\nBeta | Sam | Ready\n"
+        let text = "Name | Owner | State\n--- | :---: | ---:\nAlpha | Joe\nBeta | Sam | Ready\n"
         let table = try XCTUnwrap(MarkdownTables.blocks(in: text).first)
         XCTAssertFalse(table.hasOuterPipes)
-        XCTAssertEqual(table.rows[0].map(\.text), ["Alpha", "Eddie", ""])
+        XCTAssertEqual(table.rows[0].map(\.text), ["Alpha", "Joe", ""])
         XCTAssertEqual(table.normalizedMarkdown(),
-                       "Name | Owner | State\n--- | :---: | ---:\nAlpha | Eddie | \nBeta | Sam | Ready")
+                       "Name | Owner | State\n--- | :---: | ---:\nAlpha | Joe | \nBeta | Sam | Ready")
     }
 
     func testUnchangedCellsKeepTheirExactSpacing() throws {
@@ -104,18 +104,18 @@ final class MarkdownTablePasteTests: XCTestCase {
 
     func testSheetsHTMLCollapsesCellBreaksAndEscapesPipes() throws {
         let html = """
-        <table><tbody><tr><td>Owner</td><td>Plan</td></tr><tr><td>Eddie</td>
+        <table><tbody><tr><td>Owner</td><td>Plan</td></tr><tr><td>Joe</td>
         <td><div>One | two</div><div>Three</div></td></tr></tbody></table>
         """
         XCTAssertEqual(MarkdownTablePaste.html(html),
-                       "| Owner | Plan |\n| --- | --- |\n| Eddie | One \\| two Three |")
+                       "| Owner | Plan |\n| --- | --- |\n| Joe | One \\| two Three |")
     }
 
     func testTSVAndQuotedCSVBecomeTables() {
-        XCTAssertEqual(MarkdownTablePaste.delimited("Name\tPlan\nEddie\tOne | two"),
-                       "| Name | Plan |\n| --- | --- |\n| Eddie | One \\| two |")
-        XCTAssertEqual(MarkdownTablePaste.delimited("Name,Plan\nEddie,\"One, then two\""),
-                       "| Name | Plan |\n| --- | --- |\n| Eddie | One, then two |")
+        XCTAssertEqual(MarkdownTablePaste.delimited("Name\tPlan\nJoe\tOne | two"),
+                       "| Name | Plan |\n| --- | --- |\n| Joe | One \\| two |")
+        XCTAssertEqual(MarkdownTablePaste.delimited("Name,Plan\nJoe,\"One, then two\""),
+                       "| Name | Plan |\n| --- | --- |\n| Joe | One, then two |")
         XCTAssertNil(MarkdownTablePaste.delimited("one column\nsecond line"))
     }
 

@@ -5,7 +5,7 @@ enum PersonalOSCaptureError: LocalizedError, Equatable {
     case origin, noToken, empty, tooLong, token, transport, status(Int), response
     var errorDescription: String? {
         switch self {
-        case .origin: "Enter the HTTPS origin of Personal OS, without a path, password or query."
+        case .origin: "Enter the HTTPS address of Personal OS, without a password, query or fragment."
         case .noToken: "Save a capture token in Settings first."
         case .empty: "Select text, or put the caret in a paragraph, to send."
         case .tooLong: "That text is too long to send (12,000 characters at most)."
@@ -29,16 +29,16 @@ protocol PersonalOSCaptureTransport: Sendable {
     func check(token: String) async throws
 }
 
-/// Bearer-token smart capture. Same hardening as `DatingIntakeClient`: a validated HTTPS
-/// origin, an ephemeral session with no cookies, cache or credentials, and no redirects.
+/// Bearer-token smart capture. A validated HTTPS origin (`PersonalOSOrigin`, a path allowed), an
+/// ephemeral session with no cookies, cache or credentials, and no redirects.
 final class PersonalOSCaptureClient: PersonalOSCaptureTransport, @unchecked Sendable {
     static let maxCharacters = 12_000
-    static let log = Logger(subsystem: "com.eddie.ecpad", category: "personal-os-capture")
+    static let log = Logger(subsystem: "com.jmc.jcpad", category: "personal-os-capture")
     let origin: URL
     private let session: URLSession
 
     init(origin: String, configuration: URLSessionConfiguration = .ephemeral) throws {
-        do { self.origin = try DatingIntakeClient.validatedOrigin(origin) }
+        do { self.origin = try PersonalOSOrigin.validated(origin) }
         catch { throw PersonalOSCaptureError.origin }
         configuration.httpCookieStorage = nil
         configuration.urlCredentialStorage = nil

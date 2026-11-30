@@ -16,7 +16,7 @@ import OSLog
 @MainActor
 @Observable
 final class SessionAnalysisController {
-    nonisolated static let log = Logger(subsystem: "com.eddie.ecpad", category: "session-analysis")
+    nonisolated static let log = Logger(subsystem: "com.jmc.jcpad", category: "session-analysis")
     static let analyzingStatus = "Analyzing the session…"
     static let failedStatus = "Couldn't analyze the session · Try Again"
     static let noKeyStatus = "Add a Claude key in Settings to analyze the session"

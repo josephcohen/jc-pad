@@ -9,7 +9,7 @@ import OSLog
 @MainActor
 @Observable
 final class GranolaController {
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "granola-sync")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "granola-sync")
     private static let foldersKey = "ecpad.granola.folders"
     private static let transcriptsKey = "ecpad.granola.transcripts"
     private static let lastSyncKey = "ecpad.granola.lastSync"

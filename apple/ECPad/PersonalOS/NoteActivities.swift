@@ -191,7 +191,7 @@ struct FoundActivity: Codable, Equatable, Sendable {
 }
 
 enum NoteActivities {
-    static let log = Logger(subsystem: "com.eddie.ecpad", category: "personal-os-activities")
+    static let log = Logger(subsystem: "com.jmc.jcpad", category: "personal-os-activities")
 
     /// Live notes outside `Granola/` (individual meeting files), Trash and hidden folders.
     static func eligible(_ sheet: SheetMeta) -> Bool {

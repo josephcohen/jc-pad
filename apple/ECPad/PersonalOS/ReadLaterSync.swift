@@ -251,7 +251,7 @@ extension LibraryStore: ReadLaterFiles {
 /// outside EC Pad is followed when exactly one same-named note is ours. Nothing goes back to
 /// Personal OS. Logs counts and error kinds only (`read-later-sync`), never titles or text.
 struct ReadLaterSync: Sendable {
-    static let log = Logger(subsystem: "com.eddie.ecpad", category: "read-later-sync")
+    static let log = Logger(subsystem: "com.jmc.jcpad", category: "read-later-sync")
 
     struct Report: Equatable, Sendable {
         var listed = 0

@@ -69,7 +69,7 @@ enum EPUBError: LocalizedError, Equatable {
         case .notAnEPUB: "This file isn't an EPUB book."
         case .copyProtected: "This book is copy-protected and can't be opened."
         case .damaged: "This book is damaged and can't be opened."
-        case .unsafe: "This book holds files EC Pad won't unpack, so it can't be opened."
+        case .unsafe: "This book holds files JC Pad won't unpack, so it can't be opened."
         case .noText: "This book has no pages to read."
         case .tooLarge: "This book is too large to open."
         }

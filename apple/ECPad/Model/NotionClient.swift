@@ -18,7 +18,7 @@ enum NotionError: LocalizedError, Equatable {
     case .token: "Notion didn't accept the token"
     case .access: "Share that page with your integration first"
     case .http: "Notion couldn't complete the request. Try again."
-    case .invalid: "Notion returned a response EC Pad couldn't read."
+    case .invalid: "Notion returned a response JC Pad couldn't read."
     case .file: "Notion wouldn't take this file."
     case .tooLarge(let size, let limit):
         "This file is \(Self.size(size)). Your Notion workspace takes files up to \(Self.size(limit))."
@@ -250,7 +250,7 @@ struct NotionClient: Sendable {
         _ = try await perform(request)
     }
 
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "notion")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "notion")
 
     /// A file upload's requests: Notion refusing the file (400, 413) reads as `NotionError.file`.
     private func fileStep<T>(_ step: () async throws -> T) async throws -> T {

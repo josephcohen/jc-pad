@@ -6,7 +6,7 @@
 
 import { classify, titleFromTab, downloadName, isPDFDownload, isClaudeDownload } from './lib.js';
 
-const HOST = 'com.eddie.ecpad.send';
+const HOST = 'com.jmc.jcpad.send';
 const DEFAULT_TITLE = 'Send to EC Pad';
 // Long enough for the deck to draw a large PDF and for him to answer Claude's Save file question.
 const ARM_MS = 180_000;

@@ -21,7 +21,7 @@ struct PhoneShell: View {
     @Namespace private var voiceTransition
 
     /// The root's title (the list's back button reads it).
-    static let rootTitle = "EC Pad"
+    static let rootTitle = "JC Pad"
 
     var body: some View {
         @Bindable var model = model

@@ -6,24 +6,24 @@
 	<string>Fonts</string>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
-		<string>com.eddie.ecpad.labelSpeakers.*</string>
+		<string>com.jmc.jcpad.labelSpeakers.*</string>
 	</array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>EC Pad</string>
+	<string>JC Pad</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>EC Pad Project</string>
+			<string>JC Pad Project</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>LSHandlerRank</key>
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>com.eddie.ecpad.project</string>
+				<string>com.jmc.jcpad.project</string>
 			</array>
 		</dict>
 		<dict>
@@ -78,14 +78,16 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>JCPadAPIBase</key>
+	<string>$(JCPAD_API_BASE)</string>
 	<key>NSUbiquitousContainers</key>
 	<dict>
-		<key>iCloud.com.eddie.ecpad</key>
+		<key>iCloud.com.jmc.jcpad</key>
 		<dict>
 			<key>NSUbiquitousContainerIsDocumentScopePublic</key>
 			<true/>
 			<key>NSUbiquitousContainerName</key>
-			<string>EC Pad</string>
+			<string>JC Pad</string>
 			<key>NSUbiquitousContainerSupportedFolderLevels</key>
 			<string>Any</string>
 		</dict>
@@ -112,9 +114,9 @@
 				<string>public.data</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>EC Pad Note</string>
+			<string>JC Pad Note</string>
 			<key>UTTypeIdentifier</key>
-			<string>com.eddie.ecpad.note</string>
+			<string>com.jmc.jcpad.note</string>
 		</dict>
 		<dict>
 			<key>UTTypeConformsTo</key>
@@ -122,9 +124,9 @@
 				<string>public.data</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>EC Pad Project</string>
+			<string>JC Pad Project</string>
 			<key>UTTypeIdentifier</key>
-			<string>com.eddie.ecpad.project</string>
+			<string>com.jmc.jcpad.project</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>

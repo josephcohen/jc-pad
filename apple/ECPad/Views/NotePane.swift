@@ -151,7 +151,7 @@ struct NotePane: View {
     #endif
 
     private var windowTitle: String {
-        guard let meta = model.openSheetMeta ?? model.openClaudeCodeNote else { return "EC Pad" }
+        guard let meta = model.openSheetMeta ?? model.openClaudeCodeNote else { return "JC Pad" }
         return meta.title.isEmpty ? "Untitled" : meta.title
     }
 

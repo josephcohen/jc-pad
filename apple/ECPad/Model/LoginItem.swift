@@ -25,7 +25,7 @@ extension SMAppService: LoginItemService {
 @Observable
 final class LoginItem {
     static let preferenceKey = "ecpad.openAtLogin"
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "login-item")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "login-item")
 
     enum Status: Equatable {
         /// Registered and allowed.
@@ -77,7 +77,7 @@ final class LoginItem {
             if !on && current != .notRegistered && current != .notFound { try service.unregister() }
         } catch {
             Self.log.error("Login item \(on ? "register" : "unregister", privacy: .public) failed: code \((error as NSError).code, privacy: .public).")
-            self.error = on ? "EC Pad couldn't be added to your login items." : "EC Pad couldn't be removed from your login items."
+            self.error = on ? "JC Pad couldn't be added to your login items." : "JC Pad couldn't be removed from your login items."
         }
         refresh()
     }
@@ -96,8 +96,8 @@ final class LoginItem {
     var note: String? {
         if let error { return error }
         switch status {
-        case .needsApproval: return "Allow EC Pad in System Settings › General › Login Items to open it at login."
-        case .unavailable: return "Open at login isn't available for this copy of EC Pad."
+        case .needsApproval: return "Allow JC Pad in System Settings › General › Login Items to open it at login."
+        case .unavailable: return "Open at login isn't available for this copy of JC Pad."
         case .on, .off: return nil
         }
     }

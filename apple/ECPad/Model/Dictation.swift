@@ -22,7 +22,7 @@ protocol DictationTranscribing: AnyObject {
 @MainActor
 @Observable
 final class DictationController {
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "voice")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "voice")
 
     /// The field: the project box, the Claude tab's, a Polish answer (question id), a margin thread's (thread id).
     enum Target: Hashable { case projectBox, claudeField, questionAnswer, polishAnswer(Int), thread(String) }
@@ -233,7 +233,7 @@ struct SpeechBuffer: @unchecked Sendable {
 /// with an error are logged (domain and code) and reported to `onFailure`.
 @MainActor
 final class LiveSpeech {
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "voice")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "voice")
     nonisolated let sink: AsyncStream<SpeechBuffer>.Continuation
     private let source: AsyncStream<SpeechBuffer>
     private let onChange: @MainActor (_ finalized: String, _ volatile: String) -> Void

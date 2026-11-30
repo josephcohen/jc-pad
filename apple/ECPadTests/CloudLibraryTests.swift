@@ -529,7 +529,7 @@ final class CloudLibraryTests: XCTestCase {
         XCTAssertEqual(model.libraryURL?.standardizedFileURL, documents.standardizedFileURL)
         XCTAssertFalse(model.showCloudLibraryBanner)
         XCTAssertTrue(cleared)
-        XCTAssertEqual(model.libraryLocationLabel, "iCloud Drive › EC Pad")
+        XCTAssertEqual(model.libraryLocationLabel, "iCloud Drive › JC Pad")
     }
 
     func testSavedFolderWinsAndOffersExistingCloudLibrary() async throws {
@@ -719,7 +719,7 @@ final class CloudLibraryTests: XCTestCase {
 
     /// A synced key is looked for first, then the pre-iCloud local item it is upgraded from.
     func testSynchronizableItemsReadSyncedThenLegacy() {
-        let item = KeychainItem(service: "com.eddie.ecpad.tests.cloud-keychain", account: "query-only", synchronizable: true)
+        let item = KeychainItem(service: "com.jmc.jcpad.tests.cloud-keychain", account: "query-only", synchronizable: true)
         let queries = item.lookupQueries
         XCTAssertEqual(queries.map { $0[kSecAttrSynchronizable as String] as? Bool }, [true, false])
         XCTAssertEqual(queries.map { $0[kSecAttrService as String] as? String }, Array(repeating: item.service, count: 2))

@@ -13,7 +13,7 @@ import OSLog
 @MainActor
 @Observable
 final class DebateController {
-    nonisolated static let log = Logger(subsystem: "com.eddie.ecpad", category: "note-debate")
+    nonisolated static let log = Logger(subsystem: "com.jmc.jcpad", category: "note-debate")
     static let checkpointInterval: Duration = .seconds(1)
     static let syncCheckpointInterval: Duration = .milliseconds(1500)
     /// A remote `isRunning == true` file older than this is treated as interrupted (e.g. other device

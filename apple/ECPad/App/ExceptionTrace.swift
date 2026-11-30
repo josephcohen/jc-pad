@@ -9,7 +9,7 @@ import OSLog
 /// during a dragging session"), so without this `log show` cannot say why. Installed once at
 /// bootstrap; the previous preprocessor (none, normally) still runs.
 enum ExceptionTrace {
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "exceptions")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "exceptions")
     nonisolated(unsafe) private static var previous: objc_exception_preprocessor?
     nonisolated(unsafe) private static var installed = false
     /// The last exception seen (tests).

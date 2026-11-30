@@ -72,7 +72,7 @@ final class PhoneNavigationSnapshotTests: XCTestCase {
             ("pinned.md", "# A decision to keep close\n\nThe smallest version is the one worth shipping.", -2 * 86_400),
             ("today-photo.md", "# Morning walk\n\n![](morning.png)\n\nThe air was cool and the city felt unusually quiet.", -3_600),
             ("today.md", "# What matters today\n\n10.16.26\n\n- [ ] Finish the thoughtful work\n- [x] Close the noisy channels", -7_200),
-            ("pivot.md", "# Business pivot thoughts\n\nSunday, October 18, 2026 · 10:47 AM · Eddie Cohen\n\n## Summary\n\nJoe reached out, which prompted this reflection on where the business goes next.", -5_400),
+            ("pivot.md", "# Business pivot thoughts\n\nSunday, October 18, 2026 · 10:47 AM · Joe Cohen\n\n## Summary\n\nSam reached out, which prompted this reflection on where the business goes next.", -5_400),
             ("yesterday.md", "# Where we are\n\nWhere we are\n\n/Users/someone/Desktop/CleanShot 2026-10-17 at 09.41.03@2x.png\n\nThe launch is two weeks out and the onboarding copy still needs a pass.", -26 * 3_600),
             ("last-week.md", "# A useful conversation\n\nWe found the decision hiding underneath the list of options.", -3 * 86_400),
             ("empty-ish.md", "# Just a title\n\nSummary\n", -12 * 86_400),

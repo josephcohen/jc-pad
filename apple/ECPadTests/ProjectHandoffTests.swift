@@ -28,7 +28,7 @@ final class ProjectHandoffTests: XCTestCase {
     }
 
     private func freshPasteboardName() -> String {
-        let name = "com.eddie.ecpad.tests.\(UUID().uuidString)"
+        let name = "com.jmc.jcpad.tests.\(UUID().uuidString)"
         testPasteboards.append(name)
         return name
     }
@@ -48,20 +48,20 @@ final class ProjectHandoffTests: XCTestCase {
     }
 
     /// The launcher script inside the built Mac app. The tests have no host app; the scheme builds
-    /// `EC Pad.app` beside this bundle.
+    /// `JC Pad.app` beside this bundle.
     private var bundledScript: URL {
         Bundle(for: Self.self).bundleURL.deletingLastPathComponent()
-            .appendingPathComponent("EC Pad.app/Contents/Resources/" + ClaudeCodeHandoff.scriptName + ".command")
+            .appendingPathComponent("JC Pad.app/Contents/Resources/" + ClaudeCodeHandoff.scriptName + ".command")
     }
 
     func testTheRequestIsTheProjectThenTheLibraryOnePerLine() {
-        let project = URL(fileURLWithPath: "/Users/me/Writing/Projects/Eddie's Deal")
+        let project = URL(fileURLWithPath: "/Users/me/Writing/Projects/Joe's Deal")
         let library = URL(fileURLWithPath: "/Users/me/Writing")
         XCTAssertEqual(ClaudeCodeHandoff.request(project: project, library: library),
-                       "/Users/me/Writing/Projects/Eddie's Deal\n/Users/me/Writing\n")
+                       "/Users/me/Writing/Projects/Joe's Deal\n/Users/me/Writing\n")
         XCTAssertNil(ClaudeCodeHandoff.request(project: URL(fileURLWithPath: "/Users/me/Writing/Projects/Two\nLines"), library: library))
         XCTAssertNil(ClaudeCodeHandoff.request(project: project, library: URL(fileURLWithPath: "/Users/me/Writ\ning")))
-        XCTAssertEqual(ClaudeCodeHandoff.pasteboardName(bundleID: "com.eddie.ecpad"), "com.eddie.ecpad.claude-code")
+        XCTAssertEqual(ClaudeCodeHandoff.pasteboardName(bundleID: "com.jmc.jcpad"), "com.jmc.jcpad.claude-code")
         XCTAssertEqual(ClaudeCodeHandoff.knifeBundleID, "com.zelig.knifeterminal")
     }
 
@@ -101,9 +101,9 @@ final class ProjectHandoffTests: XCTestCase {
     }
 
     func testTheScriptRunsClaudeInTheProjectWithTheLibrary() throws {
-        let home = root.appendingPathComponent("Ed's home"), record = root.appendingPathComponent("ran.txt")
-        let project = root.appendingPathComponent(#"Ed's Writing/Projects/Eddie's $1 \ Deal — 日記"#)
-        let library = root.appendingPathComponent("Ed's Writing")
+        let home = root.appendingPathComponent("Joe's home"), record = root.appendingPathComponent("ran.txt")
+        let project = root.appendingPathComponent(#"Joe's Writing/Projects/Joe's $1 \ Deal — 日記"#)
+        let library = root.appendingPathComponent("Joe's Writing")
         try FileManager.default.createDirectory(at: project, withIntermediateDirectories: true)
         // The fake `claude` sits only in ~/.local/bin, which a login shell's PATH often lacks.
         let fake = home.appendingPathComponent(".local/bin/claude")
@@ -155,17 +155,17 @@ final class ProjectHandoffTests: XCTestCase {
         for (label, pasteboard) in [("untouched", untouched), ("empty", empty), ("one-line", oneLine)] {
             let result = try run(bundledScript, home: home, pasteboard: pasteboard)
             XCTAssertEqual(result.status, 0, result.output)
-            XCTAssertEqual(result.output, "EC Pad: no project to open. Choose Open in Claude Code on a project in EC Pad.\n", label)
+            XCTAssertEqual(result.output, "JC Pad: no project to open. Choose Open in Claude Code on a project in JC Pad.\n", label)
             XCTAssertNil(NSPasteboard(name: .init(pasteboard)).string(forType: .string), "\(label) is cleared")
         }
     }
 
     func testTheLinkEncodesEverythingButPlainLetters() throws {
         // 日記 are letters to `CharacterSet.alphanumerics`; the link encodes them all the same.
-        let path = "/Users/me/Writing/Projects/Eddie's Deal + Co & #1 ~ 100% — 日記"
+        let path = "/Users/me/Writing/Projects/Joe's Deal + Co & #1 ~ 100% — 日記"
         let link = ClaudeCodeHandoff.link(project: URL(fileURLWithPath: path))
         XCTAssertEqual(link.absoluteString,
-                       "claude-cli://open?cwd=/Users/me/Writing/Projects/Eddie%27s%20Deal%20%2B%20Co%20%26%20%231%20~%20100%25%20%E2%80%94%20%E6%97%A5%E8%A8%98")
+                       "claude-cli://open?cwd=/Users/me/Writing/Projects/Joe%27s%20Deal%20%2B%20Co%20%26%20%231%20~%20100%25%20%E2%80%94%20%E6%97%A5%E8%A8%98")
         XCTAssertTrue(link.absoluteString.contains("%2B"), "the handler reads a bare + as a space")
         XCTAssertFalse(link.absoluteString.contains("+"))
         XCTAssertEqual(link.scheme, "claude-cli")
@@ -175,10 +175,10 @@ final class ProjectHandoffTests: XCTestCase {
     }
 
     func testTheCommandForTheClipboard() {
-        let project = URL(fileURLWithPath: "/Users/me/Writing/Projects/Eddie's Deal")
+        let project = URL(fileURLWithPath: "/Users/me/Writing/Projects/Joe's Deal")
         let library = URL(fileURLWithPath: "/Users/me/Writing")
         XCTAssertEqual(ClaudeCodeHandoff.command(project: project, library: library),
-                       #"cd '/Users/me/Writing/Projects/Eddie'\''s Deal' && claude --add-dir '/Users/me/Writing'"#)
+                       #"cd '/Users/me/Writing/Projects/Joe'\''s Deal' && claude --add-dir '/Users/me/Writing'"#)
     }
 
     private let writing = URL(fileURLWithPath: "/Users/me/Writing")
@@ -396,7 +396,7 @@ final class ProjectHandoffTests: XCTestCase {
         let text = try String(contentsOf: destination.appendingPathComponent("Deal for Claude.md"), encoding: .utf8)
         XCTAssertTrue(text.hasPrefix("# Deal for Claude\n"))
         XCTAssertTrue(text.contains("## About this project"))
-        XCTAssertTrue(text.contains("This folder is the EC Pad project “Deal”"), "CLAUDE.md's text")
+        XCTAssertTrue(text.contains("This folder is the JC Pad project “Deal”"), "CLAUDE.md's text")
         XCTAssertFalse(text.contains(ProjectClaudeFile.startMarker))
         let myDoc = try XCTUnwrap(text.range(of: "## My Doc\n\nWe should close by Friday."))
         let aiDoc = try XCTUnwrap(text.range(of: "## AI Doc\n\n#### Where it stands"))

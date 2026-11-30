@@ -177,7 +177,7 @@ enum NoteSplitError: LocalizedError {
         switch self {
         case .sourceChanged: "The note changed after the preview. Open Split into Notes again."
         case .noEntries: "Select at least one entry to split."
-        case .verificationFailed(let name): "EC Pad could not verify \(name). The master note was kept."
+        case .verificationFailed(let name): "JC Pad could not verify \(name). The master note was kept."
         case .undoConflict(let name): "Undo kept \(name) because it changed after the split."
         }
     }

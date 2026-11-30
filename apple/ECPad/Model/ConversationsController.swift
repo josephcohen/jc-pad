@@ -11,7 +11,7 @@ import OSLog
 @MainActor
 @Observable
 final class ConversationsController {
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "ai-chat")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "ai-chat")
     /// A seed continues the latest conversation when that conversation's last
     /// message is newer than this; otherwise a new one starts.
     static let reuseWindow: TimeInterval = 60 * 60

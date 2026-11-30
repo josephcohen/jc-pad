@@ -5,7 +5,7 @@ import Foundation
 /// lookup is deliberately detached: `url(forUbiquityContainerIdentifier:)` may block while the
 /// account or daemon becomes ready.
 struct CloudLibrary: Sendable {
-    static let identifier = "iCloud.com.eddie.ecpad"
+    static let identifier = "iCloud.com.jmc.jcpad"
 
     enum LaunchChoice: Equatable {
         case iCloud(URL)
@@ -101,7 +101,7 @@ struct CloudLibraryMigration: Sendable {
 
         var errorDescription: String? {
             switch self {
-            case .destinationHasLibrary: "The iCloud library already contains notes or EC Pad settings."
+            case .destinationHasLibrary: "The iCloud library already contains notes or JC Pad settings."
             case .destinationItemExists(let path): "The iCloud destination already contains \(path)."
             case .symbolicLink(let path): "The library contains a symbolic link that cannot be copied safely: \(path)."
             case .notDownloaded(let path): "A file in the library is not downloaded yet: \(path). Download it in Finder and try again."

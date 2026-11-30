@@ -141,7 +141,7 @@ final class MarkupPaperSession {
         for (index, size) in opened.sizes.enumerated() {
             do { loaded.append(try MarkupPaper.page(paper: papers[index], drawing: drawings[index], size: size)) }
             catch {
-                loadError = "These marks were made by a newer version of EC Pad. Update EC Pad to open them."
+                loadError = "These marks were made by a newer version of JC Pad. Update JC Pad to open them."
                 return
             }
         }

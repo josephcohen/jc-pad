@@ -180,7 +180,7 @@ final class BookPage: NSObject, BookPageDriver, WKNavigationDelegate, WKScriptMe
 
     // MARK: WKNavigationDelegate
 
-    static let log = Logger(subsystem: "com.eddie.ecpad", category: "books")
+    static let log = Logger(subsystem: "com.jmc.jcpad", category: "books")
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         guard navigation === self.navigation else { return }

@@ -11,7 +11,7 @@ import OSLog
 @MainActor
 @Observable
 final class MarginThreadsController {
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "margin-threads")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "margin-threads")
 
     /// The note whose threads these are.
     private(set) var path: String?

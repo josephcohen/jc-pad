@@ -9,7 +9,7 @@ import OSLog
 /// runs it once per library (`AppModel.migrateProjectFolders`, Mac), logs counts only, and never
 /// deletes anything else.
 enum ProjectMigration {
-    static let log = Logger(subsystem: "com.eddie.ecpad", category: "projects")
+    static let log = Logger(subsystem: "com.jmc.jcpad", category: "projects")
     /// The marker beside the library's other EC Pad files (Application Support), written once done.
     static let markerName = "projects-migration.json"
 

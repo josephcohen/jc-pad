@@ -149,14 +149,14 @@ final class LiveVersionTests: XCTestCase {
     }
 
     func testGoogleProductionKeyIsShieldedInsideTests() {
-        XCTAssertEqual(KeychainItem.googleAIKey.service, "com.eddie.ecpad.google-ai")
+        XCTAssertEqual(KeychainItem.googleAIKey.service, "com.jmc.jcpad.google-ai")
         XCTAssertEqual(KeychainItem.googleAIKey.account, "api-key")
         XCTAssertNil(KeychainItem.googleAIKey.read())
         XCTAssertFalse(KeychainItem.googleAIKey.save("synthetic-do-not-store"))
     }
 
     func testModelChoiceDefaultsToOpusAndIsRemembered() throws {
-        let suite = "com.eddie.ecpad.tests.live-model.\(UUID().uuidString)"
+        let suite = "com.jmc.jcpad.tests.live-model.\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         XCTAssertEqual(LiveModel.load(defaults: defaults), .opus)

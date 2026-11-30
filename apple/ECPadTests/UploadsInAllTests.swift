@@ -352,7 +352,7 @@ final class UploadsInAllTests: XCTestCase {
         XCTAssertTrue(FileManager.default.fileExists(atPath: library.appendingPathComponent("Quote.pdf").path))
         XCTAssertEqual(try String(contentsOf: library.appendingPathComponent("ideas.md"), encoding: .utf8), "# Ideas\n\nOne.")
         XCTAssertFalse(FileManager.default.fileExists(atPath: library.appendingPathComponent("Budget.xlsx").path))
-        XCTAssertEqual(model.errorMessage, "EC Pad can't show Budget.xlsx.")
+        XCTAssertEqual(model.errorMessage, "JC Pad can't show Budget.xlsx.")
         for url in [pdf, text, other] { XCTAssertTrue(FileManager.default.fileExists(atPath: url.path), "the dragged files stay") }
         try await until { model.listedFiles.contains { $0.path == "Quote.pdf" } && model.snapshot.contains("ideas.md") }
     }

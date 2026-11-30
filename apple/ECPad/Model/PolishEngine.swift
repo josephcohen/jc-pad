@@ -32,7 +32,7 @@ struct PolishSession: Codable, Equatable, Sendable {
 /// polished document as Draft with Claude writes one (`DraftController`). Persona voice.
 @MainActor
 enum PolishEngine {
-    static let log = Logger(subsystem: "com.eddie.ecpad", category: "ai-draft")
+    static let log = Logger(subsystem: "com.jmc.jcpad", category: "ai-draft")
     static let maxRead = 500
     static let maxQuestion = 160
     static let minQuestions = 3

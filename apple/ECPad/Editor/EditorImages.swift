@@ -98,7 +98,7 @@ final class EditorImages: @unchecked Sendable {
     private var measured: [String: Measured] = [:]
     private let thumbnails = NSCache<NSString, ThumbnailBox>()
     private var decoding: Set<String> = []
-    private static let queue = DispatchQueue(label: "com.eddie.ecpad.images", qos: .userInitiated, attributes: .concurrent)
+    private static let queue = DispatchQueue(label: "com.jmc.jcpad.images", qos: .userInitiated, attributes: .concurrent)
 
     private enum Remote { case loading, loaded(Data, CGSize), failed }
     /// Remote pictures fetched this session (all editors share them).

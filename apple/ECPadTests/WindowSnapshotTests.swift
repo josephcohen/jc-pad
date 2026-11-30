@@ -462,7 +462,7 @@ final class WindowSnapshotTests: XCTestCase {
     /// The lock screen and Settings › Privacy with an EC Pad password in force:
     /// `window-locked-password-*.png`, `settings-privacy-password-*.png`.
     func testPasswordLockSnapshots() throws {
-        let suite = "com.eddie.ecpad.tests.lock-snapshots.\(UUID().uuidString)"
+        let suite = "com.jmc.jcpad.tests.lock-snapshots.\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         defaults.set(LockMethod.password.rawValue, forKey: AppLock.methodKey)

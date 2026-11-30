@@ -1,7 +1,7 @@
 import Foundation
 import OSLog
 
-private let projectDocLog = Logger(subsystem: "com.eddie.ecpad", category: "link-import")
+private let projectDocLog = Logger(subsystem: "com.jmc.jcpad", category: "link-import")
 
 /// A link a project imports as a note instead of listing it: a Google Doc (2026-11-12) or a Notion
 /// page (2026-11-13). Its page is never read as a web page (Google's “enable JavaScript” notice,

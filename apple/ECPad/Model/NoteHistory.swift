@@ -134,7 +134,7 @@ enum NoteHistoryRetention {
 final class NoteHistoryQueue: @unchecked Sendable {
     static let shared = NoteHistoryQueue()
 
-    private let queue = DispatchQueue(label: "com.eddie.ecpad.note-history", qos: .utility)
+    private let queue = DispatchQueue(label: "com.jmc.jcpad.note-history", qos: .utility)
 
     private init() {
         #if os(macOS)

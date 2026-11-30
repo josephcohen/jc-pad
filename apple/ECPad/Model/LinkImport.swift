@@ -2,7 +2,7 @@ import Foundation
 import OSLog
 import UniformTypeIdentifiers
 
-private let linkLog = Logger(subsystem: "com.eddie.ecpad", category: "link-import")
+private let linkLog = Logger(subsystem: "com.jmc.jcpad", category: "link-import")
 
 /// The Mac's way in for build 134's link import (2026-11-12): File › Import from Link… and a
 /// Google Docs or Notion link dragged from a browser onto the sidebar or the note list. Both use

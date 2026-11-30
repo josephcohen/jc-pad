@@ -28,7 +28,7 @@ struct HighlightNoteOutcome: Equatable, Sendable {
 @MainActor
 @Observable
 final class HighlightNotesController {
-    nonisolated static let log = Logger(subsystem: "com.eddie.ecpad", category: "highlight-notes")
+    nonisolated static let log = Logger(subsystem: "com.jmc.jcpad", category: "highlight-notes")
     nonisolated static let autoSaveKey = "ecpad.highlightNotes.autoSave"
     /// A pass that has to wait runs again this often, at most `maxAttempts` times; Save All on
     /// the Highlights page catches up anything given up on.

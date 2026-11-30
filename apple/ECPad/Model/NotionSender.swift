@@ -76,7 +76,7 @@ enum NotionSender {
 
     // MARK: Logging (counts, timing and error codes only: never titles, names, tokens or content)
 
-    private nonisolated static let log = Logger(subsystem: "com.eddie.ecpad", category: "notion")
+    private nonisolated static let log = Logger(subsystem: "com.jmc.jcpad", category: "notion")
 
     private nonisolated static func milliseconds(since start: Date) -> Int { Int(Date().timeIntervalSince(start) * 1_000) }
 

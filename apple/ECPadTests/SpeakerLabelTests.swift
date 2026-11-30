@@ -254,7 +254,7 @@ final class SpeakerLabelTests: XCTestCase {
         var session = try XCTUnwrap(model.speakerLabels)
         model.labelSpeakers(session)
         try await until { if case .failed = session.stage { true } else { false } }
-        XCTAssertEqual(session.stage, .failed("Couldn't label the speakers (error 7). Try again; if it keeps failing, restart EC Pad."))
+        XCTAssertEqual(session.stage, .failed("Couldn't label the speakers (error 7). Try again; if it keeps failing, restart JC Pad."))
         model.closeLabelSpeakers()
 
         model.speakerLabelEngine = SpeakerLabelEngine(diarizer: FakeDiarizer(segments: [SpeakerSegment(speaker: "A", start: 0, end: 20)]),
@@ -279,7 +279,7 @@ final class SpeakerLabelTests: XCTestCase {
         model.labelSpeakers(session)
         XCTAssertTrue(session.isWorking)
         session.stopForBackground()
-        XCTAssertEqual(session.stage, .failed("Labelling stopped because EC Pad left the screen. Keep EC Pad open until it finishes, then try again."))
+        XCTAssertEqual(session.stage, .failed("Labelling stopped because JC Pad left the screen. Keep JC Pad open until it finishes, then try again."))
         model.closeLabelSpeakers()
         XCTAssertNil(model.speakerLabels)
         XCTAssertEqual(model.editor.text, original)
@@ -628,7 +628,7 @@ final class SpeakerLabelTests: XCTestCase {
         let logs = try OSLogStore(scope: .currentProcessIdentifier)
         let messages = try logs.getEntries(at: logs.position(date: began.addingTimeInterval(-1)))
             .compactMap { $0 as? OSLogEntryLog }
-            .filter { $0.subsystem == "com.eddie.ecpad" && $0.category == "voice" }
+            .filter { $0.subsystem == "com.jmc.jcpad" && $0.category == "voice" }
             .map(\.composedMessage)
         XCTAssertTrue(messages.contains("Voice: recognized his voice; 0 named voices recognized."), "the log was read: \(messages)")
         XCTAssertTrue(messages.contains("Voice: 3 voices remembered; his covers 3 recordings."))

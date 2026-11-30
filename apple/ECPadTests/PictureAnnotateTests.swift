@@ -162,7 +162,7 @@ final class PictureAnnotateTests: XCTestCase {
     func testSomethingThatIsNotAPictureSaysSo() {
         XCTAssertThrowsError(try PicturePDF.pdfData(fromPicture: Data("not a picture".utf8))) {
             XCTAssertEqual($0 as? MarkupError, .unreadablePicture)
-            XCTAssertEqual(($0 as? LocalizedError)?.errorDescription, "That picture isn't one EC Pad can open.")
+            XCTAssertEqual(($0 as? LocalizedError)?.errorDescription, "That picture isn't one JC Pad can open.")
         }
     }
 

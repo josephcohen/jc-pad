@@ -598,7 +598,7 @@ final class AutoLabelTests: XCTestCase {
         let logs = try OSLogStore(scope: .currentProcessIdentifier)
         let messages = try logs.getEntries(at: logs.position(date: began.addingTimeInterval(-1)))
             .compactMap { $0 as? OSLogEntryLog }
-            .filter { $0.subsystem == "com.eddie.ecpad" && $0.category == "voice" }
+            .filter { $0.subsystem == "com.jmc.jcpad" && $0.category == "voice" }
             .map(\.composedMessage)
         XCTAssertTrue(messages.contains("Voice: labeled 2 speakers automatically (6 turns)."), "the log was read: \(messages)")
         let numbers = (voiceA + voiceB + voiceAAgain).map { String(format: "%.4f", $0) }

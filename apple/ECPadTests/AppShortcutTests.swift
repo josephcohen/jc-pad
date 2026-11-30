@@ -51,7 +51,7 @@ final class AppShortcutTests: XCTestCase {
         XCTAssertFalse(AppShortcut.marginNotes.macOnly, "iPad and the unfolded Duo show the margin column too")
         XCTAssertTrue(AppShortcut.reserved.contains { $0.key == "m" && $0.modifiers == [.command, .option] },
                       "⌥⌘M is Window › Minimize All")
-        let suite = "com.eddie.ecpad.tests.margins.\(UUID().uuidString)"
+        let suite = "com.jmc.jcpad.tests.margins.\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         XCTAssertTrue(AppModel.storedMarginsVisible(defaults), "On by default")

@@ -18,27 +18,27 @@ enum SpreadsheetPasteFixtures {
     /// Header row, an empty cell, currency / percent / thousands / negative-in-parentheses
     /// numbers, a cell with a pipe and one with a comma; the trailing newline Numbers ends with.
     static let numbersTSV = "Item\tOwner\tCost\tShare\n"
-        + "Rent & utilities\tEddie\t$1,234.50\t12.5%\n"
+        + "Rent & utilities\tJoe\t$1,234.50\t12.5%\n"
         + "Software\t\t$89.00\t0.9%\n"
         + "Fees, misc.\tA | B\t(1,000.00)\t-3%\n"
 
     static let numbersTSVTable = """
     | Item | Owner | Cost | Share |
     | --- | --- | ---: | ---: |
-    | Rent & utilities | Eddie | $1,234.50 | 12.5% |
+    | Rent & utilities | Joe | $1,234.50 | 12.5% |
     | Software |  | $89.00 | 0.9% |
     | Fees, misc. | A \\| B | (1,000.00) | -3% |
     """
 
     /// A cell with a line break (quoted, as Numbers writes it) and one with quotes inside.
     static let numbersLineBreakTSV = "Name\tNotes\n"
-        + "Eddie\t\"First line\nSecond line\"\n"
+        + "Joe\t\"First line\nSecond line\"\n"
         + "Alex\t\"Said \"\"hi\"\"\nthen left\"\n"
 
     static let numbersLineBreakTable = """
     | Name | Notes |
     | --- | --- |
-    | Eddie | First line Second line |
+    | Joe | First line Second line |
     | Alex | Said "hi" then left |
     """
 
@@ -196,23 +196,23 @@ enum SpreadsheetPasteFixtures {
     static let articleHTML = "<p>Our plan for the quarter.</p><table><tr><td>A</td><td>B</td></tr><tr><td>1</td><td>2</td></tr></table><p>More after the table.</p>"
 
     static let prose: [String] = [
-        "Hi Eddie,\nThanks for the notes, see you Tuesday.\n",
+        "Hi Joe,\nThanks for the notes, see you Tuesday.\n",
         "1 Infinite Loop, Cupertino\nCA 95014, USA",
         "\tlet a = 1\n\tlet b = 2",
         "Agenda:\tMonday\nBring the notes.",
         "Just a sentence.\nAnother one, with a comma.",
         "Milk, eggs, bread\nApples, pears, plums",
-        "Best,\nEddie",
+        "Best,\nJoe",
         "Lines\n\twith an indent\n\tand another",
     ]
 
     /// Machine-made CSV (no space after its commas, a header of names) still becomes a table.
-    static let csv = "Name,Plan,Seats\nEddie,\"One, then two\",3\nAlex,Lean,12"
+    static let csv = "Name,Plan,Seats\nJoe,\"One, then two\",3\nAlex,Lean,12"
 
     static let csvTable = """
     | Name | Plan | Seats |
     | --- | --- | ---: |
-    | Eddie | One, then two | 3 |
+    | Joe | One, then two | 3 |
     | Alex | Lean | 12 |
     """
 }

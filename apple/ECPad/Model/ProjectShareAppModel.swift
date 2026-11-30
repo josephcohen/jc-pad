@@ -152,7 +152,7 @@ extension AppModel {
             if let inboxCopy { removeInboxCopy(inboxCopy) }
             errorTitle = "Couldn't Open Shared Project"
             if case .newerFormat? = error as? ProjectShare.Failure {
-                errorMessage = "This project was shared from a newer EC Pad. Update EC Pad, then open it again."
+                errorMessage = "This project was shared from a newer JC Pad. Update JC Pad, then open it again."
             } else {
                 errorMessage = "This project couldn't be read. Ask for it to be shared again."
             }

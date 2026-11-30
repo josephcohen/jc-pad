@@ -70,12 +70,9 @@ struct InsightsPage: View {
         #endif
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Insights")
-        // iOS: the Mac's latest copy, read again each time the page opens. Mac: the Personal OS
-        // people directory for the People section (only when paired).
+        // iOS: the Mac's latest copy, read again each time the page opens. (JC Pad never reads a
+        // Personal OS people directory.)
         .task {
-            #if os(macOS)
-            model.personalOSActivities.loadDirectory()
-            #endif
             await insights.refreshFromMac()
         }
     }
@@ -399,7 +396,6 @@ struct InsightItemView: View {
             Text(verbatim: ClaudeText.displayQuotes(item.title)).font(theme.ui(theme.insightsCardTitleSize, .medium))
             Text(verbatim: ClaudeText.displayQuotes(item.body)).lineSpacing(3).textSelection(.enabled)
             ForEach(item.quotes, id: \.self) { QuoteButton(quote: $0) }
-            if item.label == AppModel.openLoopLabel { OpenLoopAction(item: item) }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -433,38 +429,6 @@ struct ClaudeNoteView: View {
             .foregroundStyle(theme.textMuted.color)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-    }
-}
-
-/// Mac, paired with Personal OS: a quiet Send to Personal OS under an open loop (its title, dated
-/// quotes and a link to the note go to smart capture, which decides what it becomes, usually a
-/// to-do), then “Sent to Personal OS” for good. Hidden otherwise (and always on iOS).
-struct OpenLoopAction: View {
-    @Environment(AppModel.self) private var model
-    @Environment(\.theme) private var theme
-    let item: InsightItem
-
-    var body: some View {
-        if model.canSendOpenLoops {
-            VStack(alignment: .leading, spacing: theme.space2) {
-                if model.openLoopSent(item) {
-                    // A state, not a button: regular weight and a check, beside the button's medium.
-                    Text("\(Image(systemName: "checkmark")) Sent to Personal OS")
-                        .fontWeight(.regular)
-                        .accessibilityLabel("Sent to Personal OS")
-                } else if model.openLoopSending(item) {
-                    Text("Sending to Personal OS…")
-                } else {
-                    Button("Send to Personal OS") { model.sendOpenLoop(item) }
-                        .buttonStyle(.plain)
-                        .disabled(model.personalOSCapture.isWorking || !model.isUsable)
-                        .help("Adds this to Personal OS with its quotes, the days they were written and a link to the note. Personal OS decides what it becomes, usually a to-do.")
-                }
-                if let error = model.openLoopError(item) { Text(verbatim: error).font(theme.ui(theme.uiSizeSm)) }
-            }
-            .font(theme.ui(theme.uiSizeSm, .medium))
-            .foregroundStyle(theme.textMuted.color)
-        }
     }
 }
 

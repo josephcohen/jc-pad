@@ -14,7 +14,7 @@ struct LockView: View {
             Image(systemName: "lock")
                 .font(.system(size: theme.lockGlyphSize, weight: .light))
                 .foregroundStyle(theme.iconFg.color)
-            Text("EC Pad")
+            Text("JC Pad")
                 .font(theme.ui(theme.uiSizeTitle + 8, .medium))
                 .foregroundStyle(theme.textPrimary.color)
             if model.lock.usesPassword {
@@ -25,7 +25,7 @@ struct LockView: View {
                     .frame(width: theme.lockFieldWidth)
                     .onSubmit(submitPassword)
                     .disabled(model.lock.isAuthenticating)
-                    .accessibilityLabel("EC Pad password")
+                    .accessibilityLabel("JC Pad password")
                 Button("Unlock", action: submitPassword)
                     .primaryAction(theme, large: true)
                     .keyboardShortcut(.defaultAction)
@@ -78,7 +78,7 @@ struct PrivacyCover: View {
         theme.mainBg.color
             .ignoresSafeArea()
             .overlay {
-                Text("EC Pad")
+                Text("JC Pad")
                     .font(theme.ui(theme.uiSizeTitle + 8, .medium))
                     .foregroundStyle(theme.textMuted.color)
             }

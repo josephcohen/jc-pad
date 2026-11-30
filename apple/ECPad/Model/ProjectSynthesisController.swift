@@ -15,7 +15,7 @@ import OSLog
 @MainActor
 @Observable
 final class ProjectSynthesisController {
-    nonisolated static let log = Logger(subsystem: "com.eddie.ecpad", category: "project-synthesis")
+    nonisolated static let log = Logger(subsystem: "com.jmc.jcpad", category: "project-synthesis")
 
     /// What one synthesis reads: the project and its items (links without their page's text), and
     /// the owner's highlights in them (2026-11-12).

@@ -121,7 +121,7 @@ enum HighlightNoteError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .newerRecord: "The Highlights folder record was written by a newer EC Pad. Update EC Pad on this device."
+        case .newerRecord: "The Highlights folder record was written by a newer JC Pad. Update JC Pad on this device."
         case .noteBusy: "The highlights note can't be changed right now."
         case .noteDownloading: "The highlights note is still downloading from iCloud."
         }

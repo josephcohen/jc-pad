@@ -10,7 +10,7 @@ import OSLog
 @MainActor
 @Observable
 final class InsightsController {
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "ai-insights")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "ai-insights")
     private(set) var state = InsightsState()
     private(set) var isWorking = false
     private(set) var status: String?

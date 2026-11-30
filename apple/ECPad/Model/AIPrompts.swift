@@ -94,7 +94,7 @@ enum AIPrompts {
 
     /// From Claude: what Claude volunteers on the Insights page (bounds also in `LibraryAIFormat.fromClaude`).
     static let fromClaudeRules = """
-    These are things you would like Eddie to see that no single passage asked for: a reading (book,
+    These are things you would like Joe to see that no single passage asked for: a reading (book,
     essay, thinker) with why it speaks to his notes; a question you want to ask him; a provocation (a
     claim he might reject, stated plainly); a parallel (historical or literary, with the resemblance
     named); a connection between notes written on different days. At most 8 items, mix the kinds,
@@ -104,7 +104,7 @@ enum AIPrompts {
 
     /// For You Today: the Insights page's daily picks (bounds also in `LibraryAIFormat.dailyPicks`).
     static let dailyPicksRules = """
-    These are today's picks for Eddie, read once a day: new things to learn, ideas to pursue, small \
+    These are today's picks for Joe, read once a day: new things to learn, ideas to pursue, small \
     things to try and things to read, each grown from what he has been writing, above all in the last \
     two weeks. Kinds: learn (a concept, skill or field worth learning, with where to start), idea (a \
     project, question or angle his notes point toward but have not reached), try (one small, concrete \

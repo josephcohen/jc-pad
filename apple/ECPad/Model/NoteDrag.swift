@@ -4,7 +4,7 @@ import UniformTypeIdentifiers
 
 extension UTType {
     /// An EC Pad note drag carries its library-relative path.
-    static let ecPadNote = UTType(exportedAs: "com.eddie.ecpad.note")
+    static let ecPadNote = UTType(exportedAs: "com.jmc.jcpad.note")
 }
 
 /// The app-private representation moves a note to a folder or lists it in a project. Its plain-text

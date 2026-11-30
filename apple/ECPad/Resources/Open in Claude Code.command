@@ -25,10 +25,10 @@ JXA
   )
 fi
 if [[ -z $project || -z $library ]]; then
-  echo "EC Pad: no project to open. Choose Open in Claude Code on a project in EC Pad."
+  echo "JC Pad: no project to open. Choose Open in Claude Code on a project in JC Pad."
   exec "$SHELL" -l
 fi
-cd "$project" || { echo "EC Pad: the project folder is missing: $project"; exec "$SHELL" -l }
+cd "$project" || { echo "JC Pad: the project folder is missing: $project"; exec "$SHELL" -l }
 claude=""
 for candidate in "$(command -v claude)" "$HOME/.local/bin/claude" "$HOME/.claude/local/claude" \
     /opt/homebrew/bin/claude /usr/local/bin/claude "$HOME/.npm-global/bin/claude" "$HOME/.bun/bin/claude" \

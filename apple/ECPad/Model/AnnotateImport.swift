@@ -20,18 +20,18 @@ enum AnnotateImportError: LocalizedError, Equatable {
         case .notNotionLink: "That isn't a link to a Notion page. In Notion, use Share › Copy link."
         case .noNotionToken: "Add your Notion integration token in Settings › Notion first."
         case .notionToken: "Notion didn't accept the saved token. Check it in Settings › Notion."
-        case .notShared: "Share this page with your EC Pad integration in Notion (••• › Connections)."
+        case .notShared: "Share this page with your JC Pad integration in Notion (••• › Connections)."
         case .emptyPage: "That Notion page has no text to annotate."
         case .noLibrary: "Open your library first."
-        case .offline: "EC Pad couldn't connect. Check your internet connection and try again."
+        case .offline: "JC Pad couldn't connect. Check your internet connection and try again."
         case .unsupportedLink: "Paste a link to a Notion page, a Google Doc or a Google Slides deck, or choose a PDF."
         case .slidesNotShared:
-            "EC Pad can't open that deck. In Google Slides, set Share to “Anyone with the link”, or use File › Download › PDF and choose the file here."
+            "JC Pad can't open that deck. In Google Slides, set Share to “Anyone with the link”, or use File › Download › PDF and choose the file here."
         case .slidesPublished:
             "That's a “Publish to the web” link. Open the deck in Google Slides and use Share › Copy link instead."
         case .slidesFailed: "Google Slides couldn't make a PDF of that deck. Try again in a moment."
         case .docNotShared:
-            "EC Pad can't open that Doc. In Google Docs, set Share to “Anyone with the link”, then paste the link again."
+            "JC Pad can't open that Doc. In Google Docs, set Share to “Anyone with the link”, then paste the link again."
         case .docPublished:
             "That's a “Publish to the web” link. Open the Doc in Google Docs and use Share › Copy link instead."
         case .docFailed: "Google Docs couldn't export that Doc. Try again in a moment."

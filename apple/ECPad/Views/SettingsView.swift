@@ -165,9 +165,9 @@ struct SettingsForm: View {
     }
 
     #if os(macOS)
-    static let privacyFooter = "Locks EC Pad at launch and after \(Int(AppSettings.relockAfter / 60)) minutes away. Sync keeps running while EC Pad is locked."
+    static let privacyFooter = "Locks JC Pad at launch and after \(Int(AppSettings.relockAfter / 60)) minutes away. Sync keeps running while JC Pad is locked."
     #else
-    static let privacyFooter = "Locks EC Pad at launch and after \(Int(AppSettings.relockAfter / 60)) minutes away."
+    static let privacyFooter = "Locks JC Pad at launch and after \(Int(AppSettings.relockAfter / 60)) minutes away."
     #endif
 
     #if os(macOS)
@@ -260,25 +260,6 @@ struct SettingsForm: View {
                 Text("Choose folders for individual meeting notes. To collect transcripts in any existing note, open its note panel and choose Options.")
                     .foregroundStyle(theme.textMuted.color)
             }
-            if !granola.therapyFolderID.isEmpty && model.noteConnections?.records.contains(where: \.usesTherapyLedger) != true {
-            Section {
-                Picker("Folder", selection: $granola.therapyFolderID) {
-                    Text("None").tag("")
-                    if !granola.therapyFolderID.isEmpty && !granola.folders.contains(where: { $0.id == granola.therapyFolderID }) {
-                        Text("Saved folder").tag(granola.therapyFolderID)
-                    }
-                    ForEach(granola.folders) { folder in Text(folder.name).tag(folder.id) }
-                }
-                if let status = granola.therapyStatus {
-                    Text(status).foregroundStyle(theme.textMuted.color)
-                }
-            } header: {
-                Text("Existing collection")
-            } footer: {
-                Text("Your existing folder connection keeps working here. For new connections, open any note’s Options in the note panel; it collects all available transcripts with date and meeting-title headings.")
-                    .foregroundStyle(theme.textMuted.color)
-            }
-            }
             Section {
                 Picker("Import style", selection: $granola.importStyle) {
                     ForEach(GranolaImportStyle.allCases) { style in Text(style.rawValue).tag(style) }
@@ -306,14 +287,14 @@ struct SettingsForm: View {
             }
             #else
             Section {
-                Text("Granola sync runs in EC Pad on your Mac. Synced meetings appear in the Granola folder.")
+                Text("Granola sync runs in JC Pad on your Mac. Synced meetings appear in the Granola folder.")
                     .foregroundStyle(theme.textMuted.color)
             } header: {
                 PaneSectionHeader("Granola")
             }
             #endif
             }
-            if panes.contains(.personalOS) { PersonalOSSettingsSection(); ReadLaterSettingsSection(); PersonalOSActivitiesSection() }
+            if panes.contains(.personalOS) { PersonalOSSettingsSection(); ReadLaterSettingsSection() }
         }
         .formStyle(.grouped)
         .environment(\.settingsPaneHeaders, panes.count > 1)
@@ -697,7 +678,7 @@ struct PrivacyRows: View {
             }
         })) {
             Text(AppLock.biometryName).tag(LockMethod.system)
-            Text("EC Pad password").tag(LockMethod.password)
+            Text("JC Pad password").tag(LockMethod.password)
         }
         if lock.usesPassword && !editingPassword {
             Button("Change Password…") { editingPassword = true }
@@ -708,12 +689,12 @@ struct PrivacyRows: View {
         if let message = lock.message, !lock.isLocked {
             Text(message).foregroundStyle(theme.textMuted.color).font(theme.ui(theme.uiSizeSm))
         }
-        Text(footer + (lock.usesPassword ? " Only the EC Pad password opens it; \(AppLock.biometryName) and your account password do not." : ""))
+        Text(footer + (lock.usesPassword ? " Only the JC Pad password opens it; \(AppLock.biometryName) and your account password do not." : ""))
             .foregroundStyle(theme.textMuted.color)
             .font(theme.ui(theme.uiSizeSm))
         .alert(confirm?.title ?? "", isPresented: Binding(get: { confirm != nil }, set: { if !$0 { confirm = nil; confirmText = "" } }),
                presenting: confirm) { which in
-            SecureField("EC Pad password", text: $confirmText)
+            SecureField("JC Pad password", text: $confirmText)
             Button(which == .turnOff ? "Turn Off" : "Switch") {
                 switch which {
                 case .turnOff: lock.setEnabled(false, password: confirmText)
@@ -723,7 +704,7 @@ struct PrivacyRows: View {
             }
             Button("Cancel", role: .cancel) { confirmText = "" }
         } message: { _ in
-            Text("Enter your EC Pad password.")
+            Text("Enter your JC Pad password.")
         }
     }
 
@@ -808,7 +789,7 @@ private struct LibraryLocationRows: View {
         }
         #endif
         if model.cloudLibraryUnavailable {
-            Text("Turn on iCloud Drive to sync EC Pad")
+            Text("Turn on iCloud Drive to sync JC Pad")
                 .foregroundStyle(theme.textMuted.color)
         }
     }

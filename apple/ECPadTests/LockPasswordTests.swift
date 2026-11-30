@@ -25,7 +25,7 @@ final class LockPasswordTests: XCTestCase {
 
     @MainActor
     func testAppLockWithAPassword() async throws {
-        let suite = "com.eddie.ecpad.tests.lock.\(UUID().uuidString)"
+        let suite = "com.jmc.jcpad.tests.lock.\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         var systemPrompts = 0

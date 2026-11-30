@@ -105,8 +105,8 @@ final class InsightsTests: XCTestCase {
 
         func reply(system: String, input: String) -> String {
             systems.append(system)
-            let kind = system.contains("today's picks for Eddie") ? "picks"
-                : system.contains("things you would like Eddie to see") ? "fromClaude"
+            let kind = system.contains("today's picks for Joe") ? "picks"
+                : system.contains("things you would like Joe to see") ? "fromClaude"
                 : system.contains("\"recent\" holds") ? "recent"
                 : system.contains("earliest and the most recent") ? "theme"
                 : system.contains("Find the people") ? "people"
@@ -363,7 +363,7 @@ final class InsightsTests: XCTestCase {
         XCTAssertNil(state.today[2].quote, "an unverifiable quote is dropped, the pick kept")
         XCTAssertEqual(state.todayDay, "2026-10-05")
         XCTAssertEqual(state.pickHistory.map(\.title), state.today.map(\.title))
-        let system = try XCTUnwrap(fake.systems.first { $0.contains("today's picks for Eddie") })
+        let system = try XCTUnwrap(fake.systems.first { $0.contains("today's picks for Joe") })
         XCTAssertTrue(system.contains("Today is 2026-10-05"))
         let firstInput = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(try XCTUnwrap(fake.inputs["picks"]).utf8)) as? [String: Any])
         XCTAssertEqual(firstInput["avoid"] as? [String], [])

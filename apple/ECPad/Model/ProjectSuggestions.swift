@@ -219,7 +219,7 @@ struct ProjectSuggestionState: Codable, Equatable {
 @MainActor
 @Observable
 final class ProjectSuggestionController {
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "project-suggest")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "project-suggest")
 
     private(set) var state = ProjectSuggestionState()
     /// What filing is done with: the library's record, with this device's changes not yet written

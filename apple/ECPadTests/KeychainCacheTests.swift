@@ -14,7 +14,7 @@ final class KeychainCacheTests: XCTestCase {
     }
 
     func testReadsComeFromMemoryUntilSavedForgottenOrOld() async throws {
-        let item = KeychainItem(service: "com.eddie.ecpad.tests.\(UUID().uuidString)", account: "synthetic")
+        let item = KeychainItem(service: "com.jmc.jcpad.tests.\(UUID().uuidString)", account: "synthetic")
         defer { item.save("") }
         XCTAssertTrue(item.save("first"))
         var queries = KeychainItem.keychainQueries
@@ -56,7 +56,7 @@ final class KeychainCacheTests: XCTestCase {
     }
 
     func testAMissingValueIsRememberedAndTheLockPasswordNeverIs() {
-        let item = KeychainItem(service: "com.eddie.ecpad.tests.\(UUID().uuidString)", account: "synthetic")
+        let item = KeychainItem(service: "com.jmc.jcpad.tests.\(UUID().uuidString)", account: "synthetic")
         defer { item.save("") }
         XCTAssertNil(item.read())
         let queries = KeychainItem.keychainQueries

@@ -82,7 +82,7 @@ final class LoginItemTests: XCTestCase {
         item.applyDefault()
         XCTAssertEqual(item.status, .needsApproval)
         XCTAssertTrue(item.isOn, "Registered: the toggle is on while approval is pending")
-        XCTAssertEqual(item.note, "Allow EC Pad in System Settings › General › Login Items to open it at login.")
+        XCTAssertEqual(item.note, "Allow JC Pad in System Settings › General › Login Items to open it at login.")
         item.openLoginItemsSettings()
         XCTAssertEqual(service.opened, 1)
         // Already registered: turning it on again does not register twice.
@@ -96,14 +96,14 @@ final class LoginItemTests: XCTestCase {
         let item = LoginItem(service: service, defaults: defaults)
         item.applyDefault()
         XCTAssertEqual(item.status, .off)
-        XCTAssertEqual(item.note, "EC Pad couldn't be added to your login items.")
+        XCTAssertEqual(item.note, "JC Pad couldn't be added to your login items.")
         service.fails = false
         service.status = .notFound
         item.refresh()
         item.setOn(false)
         XCTAssertEqual(service.unregisters, 0, "Nothing to remove")
         XCTAssertEqual(item.status, .unavailable)
-        XCTAssertEqual(item.note, "Open at login isn't available for this copy of EC Pad.")
+        XCTAssertEqual(item.note, "Open at login isn't available for this copy of JC Pad.")
         XCTAssertEqual(LoginItem.status(.enabled), .on)
         XCTAssertEqual(LoginItem.status(.notRegistered), .off)
     }

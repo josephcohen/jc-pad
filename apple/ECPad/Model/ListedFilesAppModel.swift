@@ -95,7 +95,7 @@ extension AppModel {
             do {
                 if BookStore.isBookFile(name) { openBook(try await importBook(from: file.url)) }
                 else if AllUpload(name: name) != nil { try await addFileToAll(file.url) }
-                else { failures.append("EC Pad can't show \(name).") }
+                else { failures.append("JC Pad can't show \(name).") }
             } catch { failures.append(error.localizedDescription) }
         }
         if !failures.isEmpty { report(LibraryError.io(failures.joined(separator: "\n")), title: "Couldn't Add Files") }

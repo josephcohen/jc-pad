@@ -131,7 +131,7 @@ enum ProjectTagEngine {
     }
 
     static let rules = """
-    Tag the items of one project by what their content is. Give each item one or two short Title Case tags. Reuse tags already used in the project whenever one fits. Start from: Memo, Plan, Questions, Decision, Meeting notes, Transcript, Market data, Research, Draft, Feedback. Do not tag authorship or provenance; EC Pad adds exactly one source tag separately. Add a new tag only when none fits. The project may have at most 12 distinct content tags. Copy each id exactly.
+    Tag the items of one project by what their content is. Give each item one or two short Title Case tags. Reuse tags already used in the project whenever one fits. Start from: Memo, Plan, Questions, Decision, Meeting notes, Transcript, Market data, Research, Draft, Feedback. Do not tag authorship or provenance; JC Pad adds exactly one source tag separately. Add a new tag only when none fits. The project may have at most 12 distinct content tags. Copy each id exactly.
     """
     static var system: String { [AIPrompts.safetyCore, rules + " " + AIPrompts.jsonRules].joined(separator: "\n\n") }
 
@@ -191,7 +191,7 @@ struct ProjectTagState: Codable, Equatable {
 @MainActor
 @Observable
 final class ProjectTagController {
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "project-tags")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "project-tags")
     @ObservationIgnored private(set) var requests = 0
     /// The projects a change touched, with the items to tag (`AppModel`).
     @ObservationIgnored var projects: (ProjectMaterialChange) -> [ProjectTagEngine.Project] = { _ in [] }

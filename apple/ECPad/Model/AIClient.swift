@@ -60,7 +60,7 @@ struct AIClient {
         var usesExtendedThinking: Bool { self == .streamingExtendedThinking }
     }
 
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "ai-request")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "ai-request")
     static let defaultModel = AIModels.standard.reading
     var apiKey: String
     var model: String = defaultModel

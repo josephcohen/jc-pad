@@ -150,7 +150,7 @@ final class GoogleSlidesTests: XCTestCase {
             XCTAssertTrue(model.markup.packages.isEmpty, "nothing imported")
         }
         XCTAssertEqual(AnnotateImportError.slidesNotShared.errorDescription,
-                       "EC Pad can't open that deck. In Google Slides, set Share to “Anyone with the link”, or use File › Download › PDF and choose the file here.")
+                       "JC Pad can't open that deck. In Google Slides, set Share to “Anyone with the link”, or use File › Download › PDF and choose the file here.")
     }
 
     func testOfflinePublishedAndOtherLinksSayWhatHappened() async throws {
@@ -158,7 +158,7 @@ final class GoogleSlidesTests: XCTestCase {
         let error = await importError(offline, "https://docs.google.com/presentation/d/\(id)/edit")
         XCTAssertEqual(error, .offline)
         XCTAssertEqual(AnnotateImportError.offline.errorDescription,
-                       "EC Pad couldn't connect. Check your internet connection and try again.")
+                       "JC Pad couldn't connect. Check your internet connection and try again.")
         XCTAssertFalse(AnnotateImportError.offline.errorDescription!.contains("Notion"), "right for both links")
 
         let (model, fake) = await model { _, _ in XCTFail("no request"); throw URLError(.badURL) }

@@ -100,7 +100,49 @@ final class PersonalOSCaptureTests: XCTestCase {
         XCTAssertEqual(PersonalOSCaptureError.token.localizedDescription, "Personal OS rejected the capture token.")
         XCTAssertEqual(PersonalOSCaptureError.status(502).localizedDescription, "Personal OS returned 502.")
         XCTAssertThrowsError(try PersonalOSCaptureClient(origin: "http://personal.example"))
-        XCTAssertThrowsError(try PersonalOSCaptureClient(origin: "https://personal.example/path"))
+        XCTAssertThrowsError(try PersonalOSCaptureClient(origin: "https://personal.example/path?key=1"))
+    }
+
+    /// The backend lives under a path (`https://<ref>.supabase.co/functions/v1/pos`): accepted,
+    /// trailing slashes dropped, and every endpoint lands under it.
+    func testOriginWithAPathIsAcceptedAndEndpointsLandUnderIt() async throws {
+        let base = "https://abcdefgh.supabase.co/functions/v1/pos"
+        XCTAssertEqual(try PersonalOSOrigin.validated(base).absoluteString, base)
+        XCTAssertEqual(try PersonalOSOrigin.validated(" \(base)/ ").absoluteString, base, "a trailing slash is dropped")
+        XCTAssertEqual(try PersonalOSOrigin.validated(base + "//").absoluteString, base)
+        XCTAssertEqual(try PersonalOSOrigin.validated("https://personal.example/").absoluteString, "https://personal.example")
+        XCTAssertEqual(try PersonalOSOrigin.validated("https://personal.example:8443").absoluteString, "https://personal.example:8443")
+        XCTAssertEqual(try PersonalOSOrigin.validated(base).appendingPathComponent("api/reader").absoluteString,
+                       "https://abcdefgh.supabase.co/functions/v1/pos/api/reader")
+        XCTAssertEqual(try PersonalOSOrigin.validated(base + "/").appendingPathComponent("api/reader").absoluteString,
+                       "https://abcdefgh.supabase.co/functions/v1/pos/api/reader")
+        for bad in ["http://abcdefgh.supabase.co/functions/v1/pos", "https://user:secret@abcdefgh.supabase.co/functions/v1/pos",
+                    "https://user@abcdefgh.supabase.co/pos", base + "?key=1", base + "#top", "https:///functions/v1/pos",
+                    "abcdefgh.supabase.co/functions/v1/pos", "https://abcdefgh.supabase.co/functions//pos",
+                    "https://abcdefgh.supabase.co/functions/../pos", "https://abcdefgh.supabase.co/./pos", ""] {
+            XCTAssertThrowsError(try PersonalOSOrigin.validated(bad), bad) { XCTAssertEqual($0 as? PersonalOSCaptureError, .origin, bad) }
+        }
+
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [MockGranolaProtocol.self]
+        MockGranolaProtocol.reset { _ in .init(json: #"{"ok":true,"type":"capture","id":"synthetic"}"#) }
+        let client = try PersonalOSCaptureClient(origin: base + "/", configuration: config)
+        _ = try await client.capture(text: "Synthetic", url: nil, token: "synthetic-token")
+        try await client.check(token: "synthetic-token")
+        XCTAssertEqual(MockGranolaProtocol.requests.map { $0.url?.absoluteString ?? "" },
+                       [base + "/api/capture/smart/auto", base + "/api/capture/call-sheet"])
+    }
+
+    /// The build's default origin (Info.plist `JCPadAPIBase`): used when valid, never the placeholder.
+    func testBundledDefaultOrigin() {
+        XCTAssertEqual(PersonalOSOrigin.bundled(["JCPadAPIBase": "https://abcdefgh.supabase.co/functions/v1/pos/"]),
+                       "https://abcdefgh.supabase.co/functions/v1/pos")
+        XCTAssertEqual(PersonalOSOrigin.bundled(["JCPadAPIBase": "https://REPLACE_WITH_REF.supabase.co/functions/v1/pos"]), "",
+                       "the xcconfig placeholder is no origin")
+        XCTAssertEqual(PersonalOSOrigin.bundled(["JCPadAPIBase": "http://abcdefgh.supabase.co/functions/v1/pos"]), "")
+        XCTAssertEqual(PersonalOSOrigin.bundled(["JCPadAPIBase": ""]), "")
+        XCTAssertEqual(PersonalOSOrigin.bundled([:]), "")
+        XCTAssertEqual(PersonalOSOrigin.bundled(nil), "")
     }
 
     func testRedirectIsRefused() async throws {
@@ -168,15 +210,20 @@ final class PersonalOSCaptureTests: XCTestCase {
         XCTAssertFalse(controller.isWorking)
     }
 
-    func testOriginPrefersSavedThenPairedDatingOrigin() {
+    func testOriginPrefersSavedThenTheBuildDefault() {
         let controller = PersonalOSCaptureController(client: { _ in CaptureTransportFixture() }, readToken: { nil },
                                                      saveToken: { _ in true }, defaults: defaults())
-        controller.fallbackOrigin = { "https://dating.example" }
-        XCTAssertEqual(controller.origin, "https://dating.example")
+        controller.fallbackOrigin = { "https://default.example/functions/v1/pos" }
+        XCTAssertEqual(controller.origin, "https://default.example/functions/v1/pos")
         XCTAssertNil(controller.setOrigin("http://insecure.example"))
-        XCTAssertEqual(controller.origin, "https://dating.example")
+        XCTAssertEqual(controller.origin, "https://default.example/functions/v1/pos")
         XCTAssertEqual(controller.setOrigin(" https://capture.example "), "https://capture.example")
         XCTAssertEqual(controller.origin, "https://capture.example")
+        XCTAssertEqual(controller.setOrigin("https://abcdefgh.supabase.co/functions/v1/pos/"), "https://abcdefgh.supabase.co/functions/v1/pos")
+        XCTAssertEqual(controller.origin, "https://abcdefgh.supabase.co/functions/v1/pos")
+        XCTAssertEqual(PersonalOSCaptureController(client: { _ in CaptureTransportFixture() }, readToken: { nil },
+                                                   saveToken: { _ in true }, defaults: defaults()).origin, "",
+                       "the test host's bundle has no JCPadAPIBase and no Dating pairing is asked")
     }
 
     func testPicksSelectionOrCaretParagraph() {

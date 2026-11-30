@@ -655,7 +655,7 @@ enum MarkupDocument {
     }
 
     private static func drawFooter(id: String, page index: Int, count: Int, context: CGContext) {
-        let footer = NSAttributedString(string: "EC Pad markup · \(id) · page \(index)/\(count)", attributes: [
+        let footer = NSAttributedString(string: "JC Pad markup · \(id) · page \(index)/\(count)", attributes: [
             .font: CTFontCreateWithName("Helvetica Neue" as CFString, 8.5, nil),
             .foregroundColor: CGColor(gray: 0.42, alpha: 1)
         ])

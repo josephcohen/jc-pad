@@ -263,7 +263,7 @@ final class DrawerTests: XCTestCase {
         try Data("# Plan".utf8).write(to: project.appendingPathComponent("plan.md"))
         try ProjectPageTests.writeProject(root, name: "Work", entries: [("Work/plan.md", .notes)])
         defer { try? FileManager.default.removeItem(at: root) }
-        let suite = "com.eddie.ecpad.tests.scope.\(UUID().uuidString)"
+        let suite = "com.jmc.jcpad.tests.scope.\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
 
@@ -308,7 +308,7 @@ final class DrawerTests: XCTestCase {
         try Data("# Elsewhere".utf8).write(to: root.appendingPathComponent("elsewhere.md"))
         try ProjectPageTests.writeProject(root, name: "Work", entries: [("Work/plan.md", .notes)])
         defer { try? FileManager.default.removeItem(at: root) }
-        let suite = "com.eddie.ecpad.tests.scope-new.\(UUID().uuidString)"
+        let suite = "com.jmc.jcpad.tests.scope-new.\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let model = AppModel(lock: AppLock(enabled: false), scopeDefaults: defaults)

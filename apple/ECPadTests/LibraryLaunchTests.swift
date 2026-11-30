@@ -232,7 +232,7 @@ final class LibraryLaunchTests: XCTestCase {
         let store = try OSLogStore(scope: .currentProcessIdentifier)
         let lines = try store.getEntries(at: store.position(date: LaunchClock.processStart))
             .compactMap { $0 as? OSLogEntryLog }
-            .filter { $0.subsystem == "com.eddie.ecpad" && $0.category == "library" && $0.composedMessage.hasPrefix("launch: ") }
+            .filter { $0.subsystem == "com.jmc.jcpad" && $0.category == "library" && $0.composedMessage.hasPrefix("launch: ") }
             .map(\.composedMessage)
         for milestone in LaunchClock.Milestone.allCases {
             XCTAssertEqual(lines.filter { $0.hasPrefix("launch: " + milestone.rawValue) }.count, 1, milestone.rawValue)

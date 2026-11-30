@@ -153,5 +153,5 @@ enum ProjectOrderStore {
 enum ProjectOrderError: LocalizedError, Equatable {
     case newerRecord
 
-    var errorDescription: String? { "The projects' order was saved by a newer EC Pad. Update EC Pad on this device." }
+    var errorDescription: String? { "The projects' order was saved by a newer JC Pad. Update JC Pad on this device." }
 }

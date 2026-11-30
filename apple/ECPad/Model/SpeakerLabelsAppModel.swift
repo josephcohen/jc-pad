@@ -401,7 +401,7 @@ final class SpeakerLabelSession: Identifiable {
     /// iOS: the app went to the background mid-pass. The passes need the screen (the GPU and the
     /// speech service are not ours in the background), so they stop cleanly and nothing is written.
     func stopForBackground() {
-        cancel(reason: "Labelling stopped because EC Pad left the screen. Keep EC Pad open until it finishes, then try again.")
+        cancel(reason: "Labelling stopped because JC Pad left the screen. Keep JC Pad open until it finishes, then try again.")
     }
 
     /// Try Again after a failure: back to the first step, the recording and count as they were.
@@ -430,7 +430,7 @@ final class SpeakerLabelSession: Identifiable {
         if nsError.domain == NSURLErrorDomain {
             return "The voice model couldn't be downloaded. Check the connection and try again."
         }
-        return "Couldn't label the speakers (error \(nsError.code)). Try again; if it keeps failing, restart EC Pad."
+        return "Couldn't label the speakers (error \(nsError.code)). Try again; if it keeps failing, restart JC Pad."
     }
 }
 

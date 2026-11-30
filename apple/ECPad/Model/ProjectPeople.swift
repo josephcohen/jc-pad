@@ -13,7 +13,7 @@ struct ProjectPerson: Equatable, Sendable {
 enum ProjectPeople {
     static let maxPeople = 12
     static let maxReason = 100
-    static let ownerNames = ["Eddie Cohen"]
+    static let ownerNames = ["Joe Cohen"]
 
     static func isOwner(_ name: String) -> Bool {
         ownerNames.contains { $0.caseInsensitiveCompare(name.trimmingCharacters(in: .whitespacesAndNewlines)) == .orderedSame }

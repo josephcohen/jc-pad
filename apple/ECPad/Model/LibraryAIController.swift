@@ -7,7 +7,7 @@ import OSLog
 @MainActor
 @Observable
 final class LibraryAIController {
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "ai-analysis")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "ai-analysis")
     private(set) var enabled = false { didSet { onChange?() } }
     private(set) var paused = false
     private(set) var isWorking = false

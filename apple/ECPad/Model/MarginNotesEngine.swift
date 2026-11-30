@@ -7,7 +7,7 @@ import OSLog
 /// text); the reply is checked before anything is shown (`parse`). Reading model, persona voice.
 @MainActor
 enum MarginNotesEngine {
-    static let log = Logger(subsystem: "com.eddie.ecpad", category: "ai-margins")
+    static let log = Logger(subsystem: "com.jmc.jcpad", category: "ai-margins")
     nonisolated static let maxComments = 12
     nonisolated static let maxRelated = 6
     /// The whole input, in characters: context goes first, then the note's tail paragraphs.

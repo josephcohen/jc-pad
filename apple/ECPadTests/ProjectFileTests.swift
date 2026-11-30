@@ -163,8 +163,8 @@ final class ProjectFileTests: XCTestCase {
         XCTAssertTrue(generated.contains("`project.md`") && generated.contains("`My Doc.md`") && generated.contains("`AI Doc.md`"))
         XCTAssertTrue(generated.contains("edit only when asked"))
         XCTAssertTrue(generated.contains("- Save research and findings as separate Markdown notes in `Claude Code/`: one topic per file, a `# Title` first line;"))
-        XCTAssertTrue(generated.contains("`![Title](charts/name.png)`. EC Pad lists them in the project automatically; do not edit `project.md` for this."))
-        XCTAssertTrue(generated.contains("The writer may edit these notes and apply handwritten markup in EC Pad: read a note again just before changing it and keep their edits."))
+        XCTAssertTrue(generated.contains("`![Title](charts/name.png)`. JC Pad lists them in the project automatically; do not edit `project.md` for this."))
+        XCTAssertTrue(generated.contains("The writer may edit these notes and apply handwritten markup in JC Pad: read a note again just before changing it and keep their edits."))
         let fresh = ProjectClaudeFile.merged(nil, generated: generated)
         XCTAssertEqual(fresh, generated + "\n")
         let edited = fresh + "\nMy own instructions for Claude.\n"

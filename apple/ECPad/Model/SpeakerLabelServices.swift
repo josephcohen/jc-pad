@@ -10,7 +10,7 @@ import VoiceSeparation
 /// Reads the file from disk as it goes; nothing leaves the device. Cancelling the task stops the
 /// analyzer.
 struct SpeechTimedTranscriber: TimedTranscribing {
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "voice")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "voice")
 
     func transcribe(_ url: URL, progress: @escaping @Sendable (Double) -> Void) async throws -> [TimedRun] {
         let locale = await SpeechTranscriber.supportedLocale(equivalentTo: Locale.current) ?? Locale(identifier: "en_US")
@@ -128,7 +128,7 @@ struct SpeakerLabelEngine: Sendable {
         SpeakerLabelEngine(diarizer: FluidSpeakerDiarizer(), transcriber: SpeechTimedTranscriber())
     }
 
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "voice")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "voice")
 
     /// What the passes found: the turns, and each voice's embedding (by the turns' speaker ids).
     struct Result: Equatable, Sendable {

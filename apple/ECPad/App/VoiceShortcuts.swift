@@ -7,7 +7,7 @@ import Foundation
 /// the recording waits for the unlock (`AppModel.recordVoiceMemoFromShortcut`).
 struct RecordVoiceMemoIntent: AppIntent {
     static let title: LocalizedStringResource = "Record Voice Memo"
-    static let description = IntentDescription("Opens EC Pad and starts recording a voice memo, transcribed on this device, into your journal or a new note.")
+    static let description = IntentDescription("Opens JC Pad and starts recording a voice memo, transcribed on this device, into your journal or a new note.")
     /// Always in the foreground (`openAppWhenRun`, deprecated in iOS 26 for this).
     static let supportedModes: IntentModes = .foreground(.immediate)
     /// The device must be unlocked; EC Pad's own lock is waited for in the app.

@@ -42,7 +42,7 @@ final class ProjectPeopleTests: XCTestCase {
         XCTAssertFalse(ProjectPeople.mentions("Banana bread.", person: "Ana Ruiz"))
         XCTAssertEqual(ProjectPeople.visible([
             ProjectPerson(name: "Ana Ruiz", reason: "x"),
-            ProjectPerson(name: "Eddie Cohen", reason: "owner")
+            ProjectPerson(name: "Joe Cohen", reason: "owner")
         ]).map(\.name), ["Ana Ruiz"])
     }
 

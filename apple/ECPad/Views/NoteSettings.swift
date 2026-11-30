@@ -116,7 +116,7 @@ struct NoteSettingsView: View {
                     }
                 }
                 if let connection = model.currentNoteConnection, !connection.folderID.isEmpty {
-                    Text("Starts when connected, including older meetings. Checks again every 15 minutes while EC Pad is open and unlocked.")
+                    Text("Starts when connected, including older meetings. Checks again every 15 minutes while JC Pad is open and unlocked.")
                         .font(theme.ui(theme.uiSizeSm))
                         .foregroundStyle(theme.textMuted.color)
                     VStack(alignment: .leading, spacing: theme.space3) {
@@ -181,7 +181,7 @@ struct NoteSettingsView: View {
                     }
                 }
                 #else
-                Text("Choose this note's Granola folder and import style in EC Pad on your Mac. Imported content appears here as editable text.")
+                Text("Choose this note's Granola folder and import style in JC Pad on your Mac. Imported content appears here as editable text.")
                     .foregroundStyle(theme.textMuted.color)
                 #endif
                 NoteCommentsSection()

@@ -38,7 +38,7 @@ struct SortRun: Equatable {
     }
 }
 
-private let sortLog = Logger(subsystem: "com.eddie.ecpad", category: "auto-file")
+private let sortLog = Logger(subsystem: "com.jmc.jcpad", category: "auto-file")
 
 extension AppModel {
     /// What Sort with Claude would file: the notes Not in a project shows that Claude may file.

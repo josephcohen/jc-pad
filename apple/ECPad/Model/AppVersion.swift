@@ -14,7 +14,7 @@ enum AppVersion {
     static func display(info: [String: Any]) -> String {
         let marketing = value(info["CFBundleShortVersionString"])
         let build = value(info["CFBundleVersion"])
-        return "EC Pad \(marketing) (\(build))"
+        return "JC Pad \(marketing) (\(build))"
     }
 
     private static func value(_ raw: Any?) -> String {

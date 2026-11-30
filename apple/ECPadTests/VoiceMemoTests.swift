@@ -82,7 +82,7 @@ final class VoiceMemoTests: XCTestCase {
             try await neither.start(to: url, events: VoiceRecordingEvents())
             XCTFail("both failed")
         } catch let error as VoiceMemoError {
-            XCTAssertEqual(error.errorDescription, "The recording couldn't start (engine -50, file, error -50). Try again; if it keeps happening, restart EC Pad.")
+            XCTAssertEqual(error.errorDescription, "The recording couldn't start (engine -50, file, error -50). Try again; if it keeps happening, restart JC Pad.")
         }
 
         let denied = FakeRecorder()

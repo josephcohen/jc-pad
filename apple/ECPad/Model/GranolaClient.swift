@@ -171,7 +171,7 @@ enum GranolaError: LocalizedError, Equatable {
         case .unauthorized: "Granola rejected the API key."
         case .rateLimited: "Granola is rate limiting; will retry later."
         case .http(let code): "Granola returned HTTP \(code)."
-        case .badResponse: "Granola sent a response EC Pad couldn't read."
+        case .badResponse: "Granola sent a response JC Pad couldn't read."
         case .unservableID: GranolaNoteID.unservableStatus + "."
         }
     }
@@ -180,7 +180,7 @@ enum GranolaError: LocalizedError, Equatable {
 /// Serial, polite client: one request at a time, backs off on 429.
 struct GranolaClient: Sendable {
     static let baseURL = URL(string: "https://public-api.granola.ai/v1")!
-    private static let log = Logger(subsystem: "com.eddie.ecpad", category: "granola-api")
+    private static let log = Logger(subsystem: "com.jmc.jcpad", category: "granola-api")
 
     /// What the log says about a failed request: the status, the path with every id reduced to
     /// its prefix and length (`notes/not_…(18)`, `notes/uuid(36)`), and the body's `message` or

@@ -7,7 +7,7 @@ import OSLog
 /// data; the reply is checked before anything is shown (`parse`). Persona voice.
 @MainActor
 enum ReadingEngine {
-    static let log = Logger(subsystem: "com.eddie.ecpad", category: "reading")
+    static let log = Logger(subsystem: "com.jmc.jcpad", category: "reading")
     /// The note's text, in characters (without transcripts; cut and marked past this).
     static let maxNote = 60_000
     /// Related notes the index knows, and of those, the first ones sent with their text.

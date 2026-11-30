@@ -35,7 +35,7 @@ enum NoteAnalysisMode: String, CaseIterable, Sendable {
 @MainActor
 @Observable
 final class NoteAnalysisController {
-    nonisolated static let log = Logger(subsystem: "com.eddie.ecpad", category: "session-analysis")
+    nonisolated static let log = Logger(subsystem: "com.jmc.jcpad", category: "session-analysis")
     static let unusable = messages(.analyze).unusable
     static let stopped = messages(.analyze).stopped
     /// A saved analysis that never finished (the app quit or crashed while it streamed).
