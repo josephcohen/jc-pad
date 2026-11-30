@@ -13,7 +13,7 @@ Web environment (`.env.local`, see `.env.example`):
 - `APP_PASSWORD`: shared password for the login gate (unset = gate disabled, with a startup warning)
 - `LIBRARY_DIR`: library folder, default `~/Documents/Writing` (created and seeded on first run)
 
-Native app (SwiftUI, needs Xcode 26 + XcodeGen). On first launch the Mac app asks for the library folder; the iPhone app can use a folder in iCloud Drive:
+Native app (SwiftUI, needs Xcode 27 + XcodeGen). On first launch the Mac app asks for the library folder; the iPhone app can use a folder in iCloud Drive:
 
 ```sh
 cd apple && xcodegen generate && open ECPad.xcodeproj

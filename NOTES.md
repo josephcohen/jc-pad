@@ -56,6 +56,12 @@ agent reads this file at the start of every wake.
 6. **On each device**, after installing from TestFlight: Settings → Personal OS → paste the
    app key → Save Key → Test Connection. iCloud Keychain carries the key to the other devices.
 
+## Toolchain
+
+- The app builds with Xcode 27: it targets iOS 26 / macOS 26 but uses iOS 27 / macOS 27 APIs
+  (PaperKit markup types such as `ShapeMarkup`) behind `@available` checks. CI selects the newest
+  `Xcode_27*.app` on the macos-26 runner image.
+
 ## Not verified yet
 
 - Nothing has been compiled yet: the container this was set up in has no Swift toolchain.
