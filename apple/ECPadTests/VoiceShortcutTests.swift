@@ -95,7 +95,7 @@ final class VoiceShortcutTests: XCTestCase {
 
         XCTAssertEqual(RecordVoiceMemoIntent.supportedModes, .foreground(.immediate))
         XCTAssertEqual(String(localized: RecordVoiceMemoIntent.title), "Record Voice Memo")
-        XCTAssertEqual(ECPadShortcuts.appShortcuts.count, 1)
+        XCTAssertEqual(ECPadShortcuts.appShortcuts.count, 2, "Record Voice Memo and Give Feedback")
     }
 
     func testHomeRecordPushesTheRecorderAndAlwaysTargetsUnfiled() async throws {

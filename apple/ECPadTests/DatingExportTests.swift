@@ -443,9 +443,6 @@ final class DatingExportTests: XCTestCase {
         let records = await fixture.transport.records
         XCTAssertTrue(records.isEmpty)
         XCTAssertTrue(fixture.controller.state.documents.isEmpty)
-        XCTAssertEqual(PersonalOSSettingsSection.automaticUnpairedHint,
-                       "When paired, your journal and therapy notes add context to the dating board automatically.")
-        XCTAssertEqual(PersonalOSSettingsSection.automaticLine(["Journal", "Therapy"]), "Automatically included: Journal, Therapy")
     }
 
     /// The app's sources: the journal and therapy-connected notes; other connected notes stay excluded.

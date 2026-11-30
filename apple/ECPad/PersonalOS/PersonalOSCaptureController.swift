@@ -20,7 +20,7 @@ final class PersonalOSCaptureController {
     @ObservationIgnored var fallbackOrigin: () -> String = { PersonalOSOrigin.bundled() }
     /// Every status of a send (sending, result, error), for the editor's footer.
     @ObservationIgnored var onSendStatus: (String) -> Void = { _ in }
-    /// The origin or token was saved (activities that kept failing are tried again).
+    /// The origin or token was saved (Read Later and capture inbox runs that kept failing are tried again).
     @ObservationIgnored var onSettingsChange: () -> Void = {}
 
     init(client: @escaping (String) throws -> any PersonalOSCaptureTransport = { try PersonalOSCaptureClient(origin: $0) },

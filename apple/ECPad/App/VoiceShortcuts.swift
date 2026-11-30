@@ -1,5 +1,6 @@
 import AppIntents
 import Foundation
+import SelfDriveKit
 
 /// “Record Voice Memo” for Shortcuts, Spotlight, Siri and the Action Button: opens EC Pad on the
 /// recording screen, already recording into the journal (when one is designated) or a new note in
@@ -28,6 +29,24 @@ struct ECPadShortcuts: AppShortcutsProvider {
                     phrases: ["Record a voice memo in \(.applicationName)", "Start a voice note in \(.applicationName)"],
                     shortTitle: "Record Voice Memo",
                     systemImageName: "mic.fill")
+        AppIntents.AppShortcut(intent: GiveFeedbackIntent(),
+                    phrases: ["Give \(.applicationName) feedback"],
+                    shortTitle: "Give Feedback",
+                    systemImageName: "bubble.left.and.text.bubble.right")
+    }
+}
+
+/// "Give Feedback" for Shortcuts, Spotlight and Back Tap: opens JC Pad and asks whether to record
+/// the screen or write it (SelfDriveKit). The feedback goes to the self-driving queue.
+struct GiveFeedbackIntent: AppIntent {
+    static let title: LocalizedStringResource = "Give Feedback"
+    static let description = IntentDescription("Opens JC Pad to record your screen or write feedback.")
+    static let supportedModes: IntentModes = .foreground(.immediate)
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        SelfDriveLaunch.shared.request()
+        return .result()
     }
 }
 

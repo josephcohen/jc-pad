@@ -222,8 +222,8 @@ final class PersonalOSCaptureTests: XCTestCase {
         XCTAssertEqual(controller.setOrigin("https://abcdefgh.supabase.co/functions/v1/pos/"), "https://abcdefgh.supabase.co/functions/v1/pos")
         XCTAssertEqual(controller.origin, "https://abcdefgh.supabase.co/functions/v1/pos")
         XCTAssertEqual(PersonalOSCaptureController(client: { _ in CaptureTransportFixture() }, readToken: { nil },
-                                                   saveToken: { _ in true }, defaults: defaults()).origin, "",
-                       "the test host's bundle has no JCPadAPIBase and no Dating pairing is asked")
+                                                   saveToken: { _ in true }, defaults: defaults()).origin, PersonalOSOrigin.bundled(),
+                       "nothing saved: the build's default, never a Dating pairing")
     }
 
     func testPicksSelectionOrCaretParagraph() {

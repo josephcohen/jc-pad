@@ -99,7 +99,8 @@ struct ReadLaterSettingsSection: View {
     }
 }
 
-/// Activities from notes: plain status lines and Pause. Never reads a credential.
+/// Activities from notes: plain status lines and Pause. Never reads a credential. Not shown in
+/// JC Pad (note activities never start there); kept for its snapshot test.
 struct PersonalOSActivitiesSection: View {
     @Environment(AppModel.self) private var model
     @Environment(\.theme) private var theme

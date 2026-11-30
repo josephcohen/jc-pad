@@ -226,11 +226,11 @@ struct CaptureInboxSync: Sendable {
                 case .adopt(let existing):
                     path = existing
                     report.adopted += 1
-                case .write(let free):
-                    _ = try files.writeFile(free, content: content)
-                    path = free
-                    report.written.append(free)
-                    await didWrite(free, content)
+                case .write(let newPath):
+                    _ = try files.writeFile(newPath, content: content)
+                    path = newPath
+                    report.written.append(newPath)
+                    await didWrite(newPath, content)
                 }
                 let entry = CaptureInboxLedger.Entry(path: path, createdAt: item.createdAt)
                 try files.updateCaptureInboxLedger { $0.items[item.id] = entry }

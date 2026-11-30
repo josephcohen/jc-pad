@@ -77,7 +77,7 @@ class BodyError extends Error {
   }
 }
 
-async function readBytes(req: Request, max: number): Promise<Uint8Array<ArrayBuffer>> {
+async function readBytes(req: Request, max: number): Promise<Uint8Array> {
   const declared = Number(req.headers.get('content-length') ?? '0');
   if (declared > max) throw new BodyError(413, 'too large');
   if (!req.body) return new Uint8Array();
@@ -113,7 +113,7 @@ export async function readBody(req: Request, max = MAX_BODY_BYTES): Promise<Reco
   if (type.startsWith('multipart/form-data')) {
     let form: FormData;
     try {
-      form = await new Response(bytes, { headers: { 'content-type': req.headers.get('content-type')! } }).formData();
+      form = await new Response(bytes as unknown as BodyInit, { headers: { 'content-type': req.headers.get('content-type')! } }).formData();
     } catch {
       throw new BodyError(400, 'bad form');
     }
