@@ -8,13 +8,14 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-# EC Pad: read before any work
+# JC Pad: read before any work
 
-EC Pad is a minimal Markdown editor: a native macOS + iOS SwiftUI app in `apple/` (generate the Xcode project with `cd apple && xcodegen generate`; scheme `ECPad`) plus a Next.js web version at the repo root.
+JC Pad (Joe's copy of EC Pad) is a minimal Markdown editor: a native macOS + iOS SwiftUI app in `apple/` (generate the Xcode project with `cd apple && xcodegen generate`; scheme `ECPad`) plus a Next.js web version at the repo root.
 
 Before changing anything, read:
 1. `.claude/agents/ec-pad-improver.md`: product rules (Helvetica Neue, monochrome, hidden Markdown with no caret-line reveal, ChatGPT-style drawer) and HARD SAFETY RULES. Never send synthetic keystrokes, clicks or scrolls to the Mac desktop, never screenshot the desktop, and never read note contents in `~/Documents/Writing`. Verify with tests, offscreen snapshots and the iOS Simulator.
 2. `DESIGN.md`: where every token, view and editor behavior lives.
 3. `tasks/todo.md`: history, performance baselines and open items.
+4. `NOTES.md`: what changed from EC Pad, the backend, and the self-driving loop (`selfdrive/PLAYBOOK.md`).
 
 Every change must keep `xcodegen generate`, the macOS build, the iOS Simulator build and `xcodebuild … test` green with zero compiler warnings. Commit one improvement at a time.

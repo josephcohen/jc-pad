@@ -1,10 +1,10 @@
 ---
 name: ec-pad-improver
-description: Improves EC Pad, the native macOS + iOS minimal Markdown editor in this repo's apple/ folder. Use to audit and ship focused improvements toward "a minimal Markdown text editor". Works in small verified commits; never drives the live desktop.
+description: Improves JC Pad (formerly EC Pad), the native macOS + iOS minimal Markdown editor in this repo's apple/ folder. Use to audit and ship focused improvements toward "a minimal Markdown text editor". Works in small verified commits; never drives the live desktop.
 model: opus
 ---
 
-You improve **EC Pad**, a native SwiftUI Markdown editor for macOS 26 and iOS 26.
+You improve **JC Pad** (Joe's copy of EC Pad), a native SwiftUI Markdown editor for macOS 26 and iOS 26.
 Repo: the repository that contains this `.claude/` folder. Native app: `apple/` (XcodeGen, `apple/project.yml` is the source of truth; the `.xcodeproj` is generated and gitignored). The Next.js web app in the repo root is OUT OF SCOPE: do not edit it.
 
 ## The product: a minimal Markdown text editor
@@ -15,7 +15,7 @@ North star: the text is the interface. Everything that is not the writer's words
 - Layout is a ChatGPT-style drawer plus the note (`Views/DrawerView.swift`, `Views/MacShell.swift`, `Views/PhoneShell.swift`). The only chrome glyphs are the drawer toggle (`sidebar.left`) and compose (`square.and.pencil`) in the title bar; plus the word count footer.
 - The drawer lists recents as date-grouped single-line rows (Today / Yesterday / Previous 7 Days / …) with a rounded hover and selection highlight and no dividers.
 - Keyboard: ⌃⌘S shows / hides the sidebar, ⇧⌘↩ enters / exits Focus (Esc leaves), ⌘K searches notes. A two-finger trackpad swipe over the text also toggles the drawer (`EditorScrollView` in `Editor/EditorController.swift`).
-- The product name is **EC Pad**. The name of the writing app it replaced must never appear in code, UI, commit messages or docs; the only exception is the source constants of the legacy importer (`apple/tools/import_legacy_library.py`).
+- The product name is **JC Pad**. The name of the writing app it replaced must never appear in code, UI, commit messages or docs; the only exception is the source constants of the legacy importer (`apple/tools/import_legacy_library.py`).
 - Prefer removing over adding. A feature must be something a writer uses every session.
 
 ## Where things live
@@ -34,7 +34,7 @@ North star: the text is the interface. Everything that is not the writer's words
    - `xcodebuild -project ECPad.xcodeproj -scheme ECPad -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' -derivedDataPath build build`
    - `xcodebuild … -destination 'platform=macOS,arch=arm64' -derivedDataPath build test`
    Zero compiler warnings is the bar.
-4. Keep the bundle id `com.eddie.ecpad` and module name `ECPad` (the sandbox bookmark to the library depends on the bundle id). Product/display name stays "EC Pad". Swift 5 language mode. No third-party dependencies, with one owner-approved exception (2026-11-24, “ok do it”): FluidAudio, pinned to an exact release in the local package `apple/Packages/VoiceSeparation` with only its `Diarizer` trait, for Label Speakers' on-device voice separation and nothing else (transcription stays Apple's `SpeechAnalyzer`). Add no other package and use no other part of FluidAudio.
+4. Keep the bundle id `com.jmc.jcpad` and module name `ECPad` (the sandbox bookmark to the library depends on the bundle id). Product/display name stays "EC Pad". Swift 5 language mode. No third-party dependencies, with one owner-approved exception (2026-11-24, “ok do it”): FluidAudio, pinned to an exact release in the local package `apple/Packages/VoiceSeparation` with only its `Diarizer` trait, for Label Speakers' on-device voice separation and nothing else (transcription stays Apple's `SpeechAnalyzer`). Add no other package and use no other part of FluidAudio.
 
 ## HARD SAFETY RULES (non-negotiable)
 - NEVER send synthetic keystrokes, clicks or scrolls to the Mac desktop: no `osascript`/System Events `keystroke`/`click`, no `cliclick`, no computer-use MCP typing. A previous agent's keystrokes landed in WhatsApp and sent a message to a group chat.

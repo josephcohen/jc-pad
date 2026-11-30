@@ -1,0 +1,339 @@
+# Test, then ship the backend and the iPhone and Mac apps together (selfdrive/PLAYBOOK.md).
+# Ported from Panther's workflow (github.com/josephcohen/panther).
+#
+#   push to claude/**   test; if green and shipping is on, build both apps, upload them to
+#                       TestFlight, fast-forward main, deploy the backend, move `shipped`
+#   push to main        the same
+#   Run workflow        the same, always including the app builds
+#
+# Until the repository variable SHIP_ENABLED is "true", a run tests and stops: backend tests,
+# package tests, Mac app tests and an iPhone build, with no archive, upload, merge or deploy.
+# The Mac job (the costly one) runs only when apple/ changed or when asked for.
+name: Ship
+
+on:
+  push:
+    branches: [main, "claude/**"]
+  workflow_dispatch:
+    inputs:
+      apps:
+        description: Build, test and (when shipping is on) upload the iPhone and Mac apps
+        type: boolean
+        default: true
+
+concurrency:
+  group: ship
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  SUPABASE_REF: ${{ vars.SUPABASE_REF }}
+  SUPABASE_CLI_VERSION: 3.4.0
+  SHIPPING: ${{ vars.SHIP_ENABLED == 'true' }}
+  BUNDLE_ID: com.jmc.jcpad
+  TEAM_ID: R85U92Y3T5
+
+jobs:
+  test:
+    name: Backend tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      apps: ${{ steps.scope.outputs.apps }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: What changed
+        id: scope
+        env:
+          BEFORE: ${{ github.event.before }}
+          ASKED: ${{ github.event_name == 'workflow_dispatch' && inputs.apps }}
+        run: |
+          # Compare with the last commit that shipped (the "shipped" tag), not the last push:
+          # after a failed run, the next push must still build the apps and check the
+          # migrations that the failed one carried.
+          if git rev-parse -q --verify refs/tags/shipped >/dev/null && git merge-base --is-ancestor shipped HEAD; then
+            BASE=$(git rev-parse shipped)
+          elif [ "$GITHUB_REF_NAME" = main ] && [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            BASE=$BEFORE
+          elif [ "$GITHUB_REF_NAME" = main ]; then
+            BASE=$(git rev-parse HEAD~1)
+          else
+            BASE=$(git merge-base origin/main HEAD)
+          fi
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
+          # The build number alone (apple/project.yml) is not an app change. The changelog is
+          # bundled in the app, so a changelog edit is.
+          if [ "$ASKED" = true ] || ! git diff --quiet "$BASE" HEAD -- apple selfdrive/Changelog.json ':!apple/project.yml'; then
+            echo "apps=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "apps=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: No migration may remove data
+        run: selfdrive/migration-guard.sh "${{ steps.scope.outputs.base }}"
+      - name: Changelog has an entry for the next build
+        run: selfdrive/check-changelog.sh
+      - uses: supabase/setup-cli@v1
+        with:
+          version: ${{ env.SUPABASE_CLI_VERSION }}
+      - name: Local Supabase stack
+        run: |
+          [ -f supabase/functions/.env.example ] && cp supabase/functions/.env.example supabase/functions/.env
+          supabase start
+      - name: Database tests (pgTAP)
+        run: supabase test db
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Function tests (Read Later, capture and feedback API)
+        working-directory: supabase/functions/pos
+        run: deno test -A
+      - name: Function tests (feedback recordings for the runner)
+        working-directory: supabase/functions/feedback-media
+        run: deno test -A
+
+  apps:
+    name: App tests and TestFlight
+    needs: test
+    if: needs.test.outputs.apps == 'true'
+    runs-on: macos-26
+    timeout-minutes: 90
+    outputs:
+      build: ${{ steps.build.outputs.build }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tools
+        run: |
+          xcodebuild -version
+          which xcodegen || brew install xcodegen
+      - name: SelfDriveKit tests
+        working-directory: apple/Packages/SelfDriveKit
+        run: |
+          set -o pipefail
+          swift test 2>&1 | tail -20
+      - name: Project
+        working-directory: apple
+        run: xcodegen generate -q
+      # Unsigned so the runner needs no certificate for tests. ECPadTests compiles the app's
+      # sources into the test bundle, so no signed host app is needed.
+      - name: App tests (Mac)
+        working-directory: apple
+        run: |
+          set -o pipefail
+          xcodebuild test -project ECPad.xcodeproj -scheme ECPad -destination 'platform=macOS' \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            > "$RUNNER_TEMP/test.log" 2>&1 || { grep -vE 'linkd|Process Instance Registry|synchronousRemoteObjectProxy' "$RUNNER_TEMP/test.log" | grep -E -A 12 'error:|✘|Testing failed|recorded an issue|crashed|Early unexpected exit' | head -150; exit 1; }
+          grep -E 'Test run with|Executed [0-9]+ tests' "$RUNNER_TEMP/test.log" | tail -2
+          # The project rule is zero compiler warnings.
+          if grep -E '^/.*: warning: ' "$RUNNER_TEMP/test.log" | grep -v '/SourcePackages/' | sort -u | head -40 | tee "$RUNNER_TEMP/warnings.txt" | grep -q .; then
+            echo "Compiler warnings (the project allows none):" >&2; cat "$RUNNER_TEMP/warnings.txt" >&2; exit 1
+          fi
+      # The iPhone app has to compile for a device too; the Mac tests above don't prove that.
+      - name: Build (iPhone)
+        if: env.SHIPPING != 'true'
+        working-directory: apple
+        run: |
+          set -o pipefail
+          xcodebuild build -project ECPad.xcodeproj -scheme ECPad -configuration Debug \
+            -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO \
+            > "$RUNNER_TEMP/build-iOS.log" 2>&1 || { grep -E 'error' "$RUNNER_TEMP/build-iOS.log" | head -60; exit 1; }
+      - name: Build number
+        if: env.SHIPPING == 'true'
+        id: build
+        working-directory: apple
+        run: |
+          BUILD=$(( $(sed -n 's/.*CURRENT_PROJECT_VERSION: "\([0-9]*\)".*/\1/p' project.yml) + 1 ))
+          sed -i '' "s/CURRENT_PROJECT_VERSION: \"[0-9]*\"/CURRENT_PROJECT_VERSION: \"$BUILD\"/" project.yml
+          echo "build=$BUILD" >> "$GITHUB_OUTPUT"
+          ../selfdrive/check-changelog.sh --current
+          xcodegen generate -q
+      - name: App Store Connect key
+        if: env.SHIPPING == 'true'
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          [ -n "$ASC_KEY_P8" ] || { echo "The ASC_KEY_P8 secret is not set" >&2; exit 1; }
+          mkdir -p "$RUNNER_TEMP/keys"
+          printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/keys/AuthKey.p8"
+          chmod 600 "$RUNNER_TEMP/keys/AuthKey.p8"
+      # A wrong key, key ID or issuer ID shows up here in plain words, before the archives.
+      - name: Check the App Store Connect key
+        if: env.SHIPPING == 'true'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          python3 -m pip install --quiet --break-system-packages pyjwt cryptography >/dev/null 2>&1 \
+            || python3 -m pip install --quiet pyjwt cryptography >/dev/null
+          python3 - <<'PY'
+          import json, os, sys, time, urllib.request, urllib.error
+          import jwt
+          key_id, issuer, bundle = os.environ.get("ASC_KEY_ID", ""), os.environ.get("ASC_ISSUER_ID", ""), os.environ["BUNDLE_ID"]
+          pem = open(os.path.join(os.environ["RUNNER_TEMP"], "keys", "AuthKey.p8")).read()
+          print(f"key ID: {len(key_id)} characters{' (looks like a file name)' if 'AuthKey' in key_id or '.p8' in key_id else ''}")
+          print(f"issuer ID: {len(issuer)} characters, {issuer.count('-')} dashes (expected 36 and 4)")
+          print(f"key file: {'a private key' if 'BEGIN PRIVATE KEY' in pem else 'NOT a private key'}")
+          try:
+              token = jwt.encode({"iss": issuer, "iat": int(time.time()), "exp": int(time.time()) + 600, "aud": "appstoreconnect-v1"},
+                                 pem, algorithm="ES256", headers={"kid": key_id, "typ": "JWT"})
+          except Exception as e:
+              sys.exit(f"The key file could not sign a token: {e}")
+          url = f"https://api.appstoreconnect.apple.com/v1/apps?filter[bundleId]={bundle}&fields[apps]=bundleId,name"
+          try:
+              with urllib.request.urlopen(urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})) as r:
+                  apps = json.load(r)["data"]
+              print(f"App Store Connect accepted the key; app records for {bundle}: {len(apps)}")
+              if not apps: sys.exit(f"No App Store Connect app record uses {bundle} yet.")
+          except urllib.error.HTTPError as e:
+              sys.exit(f"App Store Connect refused the key ({e.code}). Check that ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_P8 belong to the same key.")
+          PY
+      # iPhone: archived unsigned, then signed ad hoc by codesign with its entitlements (Xcode
+      # refuses ad hoc for iOS, and automatic development signing makes a new certificate on every
+      # fresh runner until the account hits Apple's limit; Panther learned this). The entitlements
+      # file uses $(TeamIdentifierPrefix) and $(AppIdentifierPrefix), which only Xcode expands, so
+      # they are expanded here first. The App Store export below re-signs for distribution with a
+      # certificate Apple manages.
+      - name: Archive (iPhone)
+        if: env.SHIPPING == 'true'
+        working-directory: apple
+        run: |
+          xcodebuild archive -project ECPad.xcodeproj -scheme ECPad -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/JCPad-iOS.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            > "$RUNNER_TEMP/archive-iOS.log" 2>&1 \
+            || { grep -E 'error' "$RUNNER_TEMP/archive-iOS.log" | head -30; tail -5 "$RUNNER_TEMP/archive-iOS.log"; exit 1; }
+          APP=$(ls -d "$RUNNER_TEMP/JCPad-iOS.xcarchive/Products/Applications/"*.app | head -1)
+          sed -e "s/\$(TeamIdentifierPrefix)/$TEAM_ID./g" -e "s/\$(AppIdentifierPrefix)/$TEAM_ID./g" \
+            ECPad/Resources/ECPad-iOS.entitlements > "$RUNNER_TEMP/ECPad-iOS.entitlements"
+          ! grep -q '\$(' "$RUNNER_TEMP/ECPad-iOS.entitlements" || { echo "Unexpanded variable in the iPhone entitlements" >&2; exit 1; }
+          find "$APP" -depth -mindepth 1 \( -name '*.framework' -o -name '*.appex' -o -name '*.dylib' \) -print0 \
+            | xargs -0 -I{} codesign --force --sign - {}
+          codesign --force --sign - --entitlements "$RUNNER_TEMP/ECPad-iOS.entitlements" --generate-entitlement-der "$APP"
+      - name: Archive (Mac)
+        if: env.SHIPPING == 'true'
+        working-directory: apple
+        run: |
+          xcodebuild archive -project ECPad.xcodeproj -scheme ECPad -configuration Release \
+            -destination 'generic/platform=macOS' -archivePath "$RUNNER_TEMP/JCPad-macOS.xcarchive" \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- > "$RUNNER_TEMP/archive-macOS.log" 2>&1 \
+            || { grep -E 'error' "$RUNNER_TEMP/archive-macOS.log" | head -30; tail -5 "$RUNNER_TEMP/archive-macOS.log"; exit 1; }
+      # The library lives in iCloud Drive, so both apps must carry the iCloud container.
+      - name: Entitlements
+        if: env.SHIPPING == 'true'
+        run: |
+          APP=$(ls -d "$RUNNER_TEMP/JCPad-iOS.xcarchive/Products/Applications/"*.app | head -1)
+          codesign -d --entitlements - --xml "$APP" > "$RUNNER_TEMP/ent-iOS.plist" 2>/dev/null || true
+          plutil -p "$RUNNER_TEMP/ent-iOS.plist" || true
+          grep -q "iCloud.$BUNDLE_ID" "$RUNNER_TEMP/ent-iOS.plist" \
+            || { echo "The iPhone archive has no iCloud container entitlement" >&2; exit 1; }
+          MAC=$(ls -d "$RUNNER_TEMP/JCPad-macOS.xcarchive/Products/Applications/"*.app | head -1)
+          codesign -d --entitlements - --xml "$MAC" > "$RUNNER_TEMP/ent-macOS.plist" 2>/dev/null || true
+          grep -q 'com.apple.security.app-sandbox' "$RUNNER_TEMP/ent-macOS.plist" \
+            || { echo "The Mac archive is not sandboxed" >&2; exit 1; }
+          grep -q "iCloud.$BUNDLE_ID" "$RUNNER_TEMP/ent-macOS.plist" \
+            || { echo "The Mac archive has no iCloud container entitlement" >&2; exit 1; }
+      - name: Upload to TestFlight
+        if: env.SHIPPING == 'true'
+        working-directory: apple
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey.p8"
+                -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          # The iPhone app is first exported to a file to check that distribution signing kept
+          # the iCloud entitlement (the App ID needs iCloud with the container), then exported
+          # again straight to App Store Connect.
+          sed 's#<string>upload</string>#<string>export</string>#' ../selfdrive/ci/ExportOptions.plist > "$RUNNER_TEMP/ExportToFile.plist"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/JCPad-iOS.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportToFile.plist" -exportPath "$RUNNER_TEMP/ipa-iOS" "${AUTH[@]}" \
+            > "$RUNNER_TEMP/ipa-iOS.log" 2>&1 \
+            || { grep -vE 'Progress|^$' "$RUNNER_TEMP/ipa-iOS.log" | tail -25; exit 1; }
+          mkdir -p "$RUNNER_TEMP/ipa-check" && unzip -q "$RUNNER_TEMP/ipa-iOS/"*.ipa -d "$RUNNER_TEMP/ipa-check"
+          SIGNED=$(ls -d "$RUNNER_TEMP/ipa-check/Payload/"*.app | head -1)
+          codesign -d --entitlements - --xml "$SIGNED" > "$RUNNER_TEMP/ent-ipa.plist" 2>/dev/null || true
+          grep -q "iCloud.$BUNDLE_ID" "$RUNNER_TEMP/ent-ipa.plist" \
+            || { echo "The signed iPhone app lost its iCloud entitlement; not uploading (enable iCloud with the container on the App ID)" >&2; plutil -p "$RUNNER_TEMP/ent-ipa.plist" || true; exit 1; }
+          codesign -dvv "$SIGNED" 2>&1 | grep -E '^Authority=' | head -1
+          FAILED=""
+          for P in iOS macOS; do
+            xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/JCPad-$P.xcarchive" \
+              -exportOptionsPlist ../selfdrive/ci/ExportOptions.plist -exportPath "$RUNNER_TEMP/export-$P" "${AUTH[@]}" \
+              > "$RUNNER_TEMP/export-$P.log" 2>&1 \
+              || { grep -vE 'Progress|^$' "$RUNNER_TEMP/export-$P.log" | tail -25; FAILED="$FAILED $P"; }
+          done
+          [ -z "$FAILED" ] || { echo "TestFlight upload failed for:$FAILED" >&2; exit 1; }
+      - name: Remove the key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"
+
+  ship:
+    name: Merge and deploy
+    needs: [test, apps]
+    # Only when shipping is on, the tests passed, and the app job passed or was not needed.
+    if: always() && vars.SHIP_ENABLED == 'true' && needs.test.result == 'success' && (needs.apps.result == 'success' || needs.apps.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Record the build number and move main forward
+        env:
+          BUILD: ${{ needs.apps.outputs.build }}
+        run: |
+          if [ -n "$BUILD" ]; then
+            sed -i "s/CURRENT_PROJECT_VERSION: \"[0-9]*\"/CURRENT_PROJECT_VERSION: \"$BUILD\"/" apple/project.yml
+            git config user.name "jcpad-ship"
+            git config user.email "jcpad-ship@users.noreply.github.com"
+            git commit -qam "TestFlight build $BUILD" || true
+          fi
+          # Fast-forward only: a branch that is behind main must merge main first, not force.
+          git push origin "HEAD:main"
+      - uses: supabase/setup-cli@v1
+        with:
+          version: ${{ env.SUPABASE_CLI_VERSION }}
+      - name: Database and functions
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: |
+          [ -n "$SUPABASE_ACCESS_TOKEN" ] || { echo "The SUPABASE_ACCESS_TOKEN secret is not set" >&2; exit 1; }
+          [ -n "$SUPABASE_REF" ] || { echo "The SUPABASE_REF variable is not set" >&2; exit 1; }
+          supabase link --project-ref "$SUPABASE_REF" --yes
+          supabase db push --remote --yes
+          # Both functions check their own secret (the app key, the runner token), not a JWT.
+          supabase functions deploy pos --no-verify-jwt --remote="$SUPABASE_REF" --use-api --yes
+          supabase functions deploy feedback-media --no-verify-jwt --remote="$SUPABASE_REF" --use-api --yes
+      - name: Mark this commit as shipped
+        run: |
+          git tag -f shipped
+          git push -f origin refs/tags/shipped
+
+  # TestFlight's "What to Test" for both platforms, from Changelog.json. On a cheap Linux runner
+  # after the merge, so waiting for App Store Connect to list the builds costs little. It never
+  # fails the run.
+  notes:
+    name: TestFlight notes
+    needs: [apps, ship]
+    if: vars.SHIP_ENABLED == 'true' && needs.apps.result == 'success' && needs.ship.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+      - name: What to Test
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          BUILD: ${{ needs.apps.outputs.build }}
+          CHANGELOG: selfdrive/Changelog.json
+        run: |
+          python3 -m pip install --quiet pyjwt cryptography >/dev/null
+          mkdir -p "$RUNNER_TEMP/keys"
+          printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/keys/AuthKey.p8"
+          ASC_KEY_PATH="$RUNNER_TEMP/keys/AuthKey.p8" python3 selfdrive/ci/testflight_notes.py || true
+          rm -rf "$RUNNER_TEMP/keys"

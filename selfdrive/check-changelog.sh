@@ -1,71 +1,41 @@
 #!/usr/bin/env bash
-# Validates selfdrive/Changelog.json against selfdrive/build-number:
-# - Valid JSON array, newest-first strictly descending build numbers
-# - Top entry matches next build (current_build + 1) unless --allow-current is passed
-# - Non-empty items array; every line within max length (default 140 chars)
+# Changelog gate. selfdrive/Changelog.json must be a JSON array, newest first, with strictly
+# descending build numbers; its top entry must be the build about to ship (CURRENT_PROJECT_VERSION
+# in apple/project.yml plus one); every entry needs at least one item; every item is one plain
+# line of at most 140 characters.
+#
+#   check-changelog.sh            the top entry must be the next build
+#   check-changelog.sh --current  the top entry must be the current build (after a ship)
 set -euo pipefail
-
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-CHANGELOG="${SELFDRIVE_CHANGELOG_PATH:-$ROOT/selfdrive/Changelog.json}"
-BUILD_FILE="${SELFDRIVE_BUILD_FILE:-$ROOT/selfdrive/build-number}"
-MAX_LINE_LEN="${SELFDRIVE_CHANGELOG_MAX_LEN:-140}"
-ALLOW_CURRENT=0
-
-for arg in "$@"; do
-  case "$arg" in
-    --allow-current) ALLOW_CURRENT=1 ;;
-  esac
-done
-
-python3 - "$CHANGELOG" "$BUILD_FILE" "$MAX_LINE_LEN" "$ALLOW_CURRENT" <<'PY'
-import json, os, sys
-
-changelog_path, build_file, max_len_s, allow_current_s = sys.argv[1:5]
-max_len = int(max_len_s)
-allow_current = allow_current_s == "1"
-
-if not os.path.exists(build_file):
-    sys.exit(f"changelog-gate: missing {build_file}")
-current_build = int(open(build_file, "r", encoding="utf-8").read().strip())
-expected_next = current_build + 1
-
-if not os.path.exists(changelog_path):
-    sys.exit(f"changelog-gate: missing {changelog_path}")
-
+python3 - "$ROOT" "${1:-}" <<'PY'
+import json, re, sys, datetime
+root, mode = sys.argv[1], sys.argv[2]
+spec = open(f"{root}/apple/project.yml", encoding="utf-8").read()
+m = re.search(r'CURRENT_PROJECT_VERSION:\s*"(\d+)"', spec)
+if not m: sys.exit("changelog: no CURRENT_PROJECT_VERSION in apple/project.yml")
+current = int(m.group(1))
+want = current if mode == "--current" else current + 1
 try:
-    data = json.load(open(changelog_path, "r", encoding="utf-8"))
-except Exception as exc:
-    sys.exit(f"changelog-gate: invalid JSON in {changelog_path}: {exc}")
-
-if not isinstance(data, list) or len(data) == 0:
-    sys.exit("changelog-gate: Changelog.json must be a non-empty JSON array")
-
-prev_build = None
-for idx, entry in enumerate(data):
-    if not isinstance(entry, dict):
-        sys.exit(f"changelog-gate: entry #{idx} must be an object")
-    b = entry.get("build")
-    if not isinstance(b, int) or isinstance(b, bool) or b < 1:
-        sys.exit(f"changelog-gate: entry #{idx} has invalid integer build: {b!r}")
-    if prev_build is not None and b >= prev_build:
-        sys.exit(f"changelog-gate: entries must be newest-first strictly descending (saw {b} after {prev_build})")
-    prev_build = b
-    items = entry.get("items")
-    if not isinstance(items, list) or len(items) == 0:
-        sys.exit(f"changelog-gate: Build {b} must have a non-empty 'items' array")
+    builds = json.load(open(f"{root}/selfdrive/Changelog.json", encoding="utf-8"))
+except Exception as e:
+    sys.exit(f"changelog: selfdrive/Changelog.json is not valid JSON: {e}")
+if not isinstance(builds, list) or not builds: sys.exit("changelog: empty")
+prev = None
+for b in builds:
+    n = b.get("build")
+    if not isinstance(n, int): sys.exit(f"changelog: entry without an integer build: {b}")
+    if prev is not None and n >= prev: sys.exit(f"changelog: build {n} is not below {prev} (newest first)")
+    prev = n
+    try: datetime.date.fromisoformat(b.get("date", ""))
+    except ValueError: sys.exit(f"changelog: build {n} has no yyyy-MM-dd date")
+    items = b.get("items")
+    if not isinstance(items, list) or not items: sys.exit(f"changelog: build {n} has no items")
     for line in items:
-        if not isinstance(line, str) or not line.strip():
-            sys.exit(f"changelog-gate: Build {b} contains an empty changelog line")
-        if len(line) > max_len:
-            sys.exit(f"changelog-gate: Build {b} line exceeds {max_len} chars ({len(line)}): {line!r}")
-
-top_build = data[0]["build"]
-if allow_current:
-    if top_build not in (current_build, expected_next):
-        sys.exit(f"changelog-gate: top build is {top_build}, expected {current_build} or {expected_next}")
-else:
-    if top_build != expected_next:
-        sys.exit(f"changelog-gate: top build is {top_build}, expected next build {expected_next} (current committed build is {current_build})")
-
-print(f"changelog-gate: passed (top build {top_build}, {len(data[0]['items'])} item(s))")
+        if not isinstance(line, str) or not line.strip(): sys.exit(f"changelog: build {n} has an empty item")
+        if len(line) > 140: sys.exit(f"changelog: build {n} has a line over 140 characters: {line[:60]}…")
+        if "\n" in line: sys.exit(f"changelog: build {n} has a line with a line break")
+if builds[0]["build"] != want:
+    sys.exit(f"changelog: the newest entry is build {builds[0]['build']}; expected {want}")
+print(f"changelog: ok (build {want})")
 PY

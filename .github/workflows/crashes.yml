@@ -1,0 +1,36 @@
+# Prints the newest TestFlight crash reports and their logs (selfdrive/ci/testflight_crashes.py),
+# and what App Store Connect knows about signing (selfdrive/ci/signing_status.py), for a cloud
+# session that can't reach App Store Connect. Approved by the owner 2026-11-27. Read-only.
+# Runs by hand, or on a push that changes this file or the script. Read-only; about a minute.
+name: Crashes
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/crashes.yml", "selfdrive/ci/testflight_crashes.py", "selfdrive/ci/signing_status.py"]
+
+permissions:
+  contents: read
+
+jobs:
+  crashes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Newest TestFlight crash reports
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          BUNDLE_ID: com.jmc.jcpad
+        run: |
+          [ -n "$ASC_KEY_P8" ] || { echo "The ASC_KEY_P8 secret is not set" >&2; exit 1; }
+          python3 -m pip install --quiet --break-system-packages pyjwt cryptography >/dev/null 2>&1 \
+            || python3 -m pip install --quiet pyjwt cryptography >/dev/null
+          mkdir -p "$RUNNER_TEMP/keys"
+          printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/keys/AuthKey.p8"
+          chmod 600 "$RUNNER_TEMP/keys/AuthKey.p8"
+          ASC_KEY_PATH="$RUNNER_TEMP/keys/AuthKey.p8" python3 selfdrive/ci/testflight_crashes.py
+          ASC_KEY_PATH="$RUNNER_TEMP/keys/AuthKey.p8" python3 selfdrive/ci/signing_status.py

@@ -1,4 +1,6 @@
-# EC Pad
+# JC Pad
+
+Joe's copy of Eddie's EC Pad, with its own backend and a self-driving feedback loop (see `NOTES.md`, `docs/backend-api.md` and `selfdrive/PLAYBOOK.md`).
 
 A quiet Markdown writing app. Notes are plain `.md` files in a folder on disk; folders are subfolders. The native app is one drawer (folders + recent notes) and the note; the web app keeps three panes. Two front ends share one library folder: a local web app and a native macOS + iOS app.
 
