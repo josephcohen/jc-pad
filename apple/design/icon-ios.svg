@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <clipPath id="tile"><rect x="0" y="0" width="1024" height="1024"/></clipPath>
+  </defs>
+  <rect x="0" y="0" width="1024" height="1024" fill="#F7F5F0"/>
+  <g clip-path="url(#tile)"><g transform="translate(-124 -124) scale(1.2427)" fill="none" stroke="#141414" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+    <!-- shirt / shoulders -->
+    <path d="M250 1000 C 270 890, 360 850, 440 842 L 584 842 C 664 850, 754 890, 774 1000" fill="#FFFFFF"/>
+    <path d="M458 842 C 470 870, 554 870, 566 842"/>
+    <!-- neck -->
+    <path d="M466 800 L 460 842 M558 800 L 564 842"/>
+    <!-- ears -->
+    <path d="M338 628 C 300 612, 296 690, 344 700" fill="#FFFFFF"/>
+    <path d="M686 628 C 724 612, 728 690, 680 700" fill="#FFFFFF"/>
+    <!-- face -->
+    <path d="M334 580 C 326 720, 404 806, 512 806 C 620 806, 698 720, 690 580 C 686 484, 612 452, 512 452 C 412 452, 338 484, 334 580 Z" fill="#FFFFFF"/>
+    <!-- hair: dark mass with curly fringe -->
+    <path d="M318 612 C 300 520, 330 430, 420 402 C 480 384, 560 382, 620 400 C 700 424, 728 520, 706 612
+             C 700 580, 690 560, 676 548 C 664 572, 640 580, 624 566 C 618 590, 590 600, 572 582
+             C 560 602, 530 604, 520 586 C 504 606, 474 604, 466 584 C 448 600, 420 594, 414 572
+             C 398 588, 372 584, 366 560 C 350 572, 330 590, 318 612 Z" fill="#141414"/>
+    <path d="M456 560 C 440 540, 452 512, 476 520" stroke="#F7F5F0" stroke-width="7"/>
+    <path d="M580 548 C 600 530, 624 546, 612 566" stroke="#F7F5F0" stroke-width="7"/>
+    <!-- party hat, tilted left -->
+    <path d="M338 452 L 384 150 L 618 404 C 540 392, 420 410, 338 452 Z" fill="#FFFFFF"/>
+    <circle cx="392" cy="236" r="26" fill="#141414" stroke="none"/>
+    <circle cx="452" cy="318" r="34"/>
+    <circle cx="370" cy="352" r="28" fill="#141414" stroke="none"/>
+    <circle cx="540" cy="366" r="24" fill="#141414" stroke="none"/>
+    <circle cx="430" cy="410" r="20"/>
+    <path d="M384 150 l -8 -28 M384 150 l 26 -16 M384 150 l 22 12" stroke-width="9"/>
+    <!-- elastic -->
+    <path d="M346 470 C 340 560, 344 640, 356 700" stroke-width="5"/>
+    <!-- eyebrows -->
+    <path d="M416 618 C 436 606, 466 606, 484 614" stroke-width="9"/>
+    <path d="M540 614 C 558 606, 588 606, 608 618" stroke-width="9"/>
+    <!-- eyes: looking to the side -->
+    <path d="M408 664 C 426 636, 474 636, 492 664 C 474 686, 426 688, 408 664 Z" fill="#FFFFFF" stroke-width="9"/>
+    <path d="M532 664 C 550 636, 598 636, 616 664 C 598 688, 550 686, 532 664 Z" fill="#FFFFFF" stroke-width="9"/>
+    <circle cx="472" cy="663" r="17" fill="#141414" stroke="none"/>
+    <circle cx="596" cy="663" r="17" fill="#141414" stroke="none"/>
+    <!-- nose -->
+    <path d="M500 718 C 506 728, 522 728, 528 718" stroke-width="9"/>
+    <!-- pursed lips -->
+    <path d="M484 762 C 484 740, 540 740, 540 762 C 540 786, 484 786, 484 762 Z" fill="#141414" stroke-width="9"/>
+    <path d="M496 758 C 506 752, 518 752, 528 758" stroke="#F7F5F0" stroke-width="5"/>
+    <!-- cheeks -->
+    <path d="M388 732 C 398 742, 412 746, 426 746" stroke-width="6" opacity="0.5"/>
+    <path d="M636 732 C 626 742, 612 746, 598 746" stroke-width="6" opacity="0.5"/>
+  </g></g>
+</svg>

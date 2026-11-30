@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@import "../styles/theme.css";
+
+/*
+ * Tailwind names for the design tokens in src/styles/theme.css.
+ * Use e.g. `bg-library`, `text-list-muted`, `font-serif`, `text-ui-sm`.
+ * Never put raw colors here; edit theme.css instead.
+ */
+@theme inline {
+  --color-app: var(--app-bg);
+  --color-line: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+
+  --color-library: var(--library-bg);
+  --color-library-fg: var(--library-fg);
+  --color-library-muted: var(--library-fg-muted);
+  --color-library-hover: var(--library-hover);
+  --color-library-selected: var(--library-selected-bg);
+  --color-library-selected-fg: var(--library-selected-fg);
+
+  --color-list: var(--list-bg);
+  --color-list-fg: var(--list-fg);
+  --color-list-muted: var(--list-fg-muted);
+  --color-list-row: var(--list-row-border);
+  --color-list-hover: var(--list-hover);
+  --color-list-selected: var(--list-selected-bg);
+  --color-list-selected-fg: var(--list-selected-fg);
+
+  --color-input: var(--input-bg);
+  --color-input-fg: var(--input-fg);
+  --color-input-border: var(--input-border);
+  --color-input-placeholder: var(--input-placeholder);
+
+  --color-menu: var(--menu-bg);
+  --color-menu-fg: var(--menu-fg);
+  --color-menu-hover: var(--menu-hover);
+  --color-menu-danger: var(--menu-danger);
+  --color-overlay: var(--overlay-bg);
+
+  --color-status: var(--statusbar-bg);
+  --color-status-fg: var(--statusbar-fg);
+  --color-status-border: var(--statusbar-border);
+
+  --color-editor: var(--editor-bg);
+  --color-editor-fg: var(--editor-fg);
+
+  --font-sans: var(--font-ui);
+  --font-serif: var(--font-editor);
+  --font-mono: var(--font-code);
+
+  --text-ui: var(--ui-size);
+  --text-ui-sm: var(--ui-size-sm);
+  --text-ui-title: var(--ui-size-title);
+}
+
+/* Base styles live in a layer so Tailwind utilities can override them. */
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--app-bg);
+    color: var(--library-fg);
+    font-family: var(--font-ui);
+    font-size: var(--ui-size);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: var(--editor-selection);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+  }
+
+  /* Text inputs show focus through their own border color. */
+  input:focus-visible {
+    outline: none;
+  }
+
+  input::placeholder {
+    color: var(--input-placeholder);
+  }
+}

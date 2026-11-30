@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "slug": "ec-pad",
+  "stack": "ios+macos",
+  "backend": "hub",
+  "apiBase": "http://im-hq-tv-1:7420",
+  "runnerTokenEnvVar": "EC_PAD_RUNNER_TOKEN",
+  "shipEnabled": true,
+  "agent": {
+    "runner": "claude",
+    "branch": "selfdrive/ec-pad",
+    "overlapHours": 3,
+    "maxFixAttempts": 2
+  },
+  "testCommand": "cd apple && xcodegen generate && xcodebuild -project ECPad.xcodeproj -scheme ECPad -destination 'platform=macOS' -derivedDataPath build-tests PRODUCT_BUNDLE_IDENTIFIER=com.eddie.ecpad.tests CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO test",
+  "backendDeployCommand": "",
+  "deployCommand": "",
+  "apple": {
+    "xcodeProject": "apple/ECPad.xcodeproj",
+    "xcodeWorkspace": "",
+    "scheme": "ECPad",
+    "bundleId": "com.eddie.ecpad",
+    "configuration": "Release",
+    "iosTarget": true,
+    "macosTarget": true,
+    "deviceUdid": "00008160-001544692270000A",
+    "launchAfterInstall": true,
+    "relayLabel": "local.iphone-tailnet"
+  },
+  "changelog": {
+    "path": "selfdrive/Changelog.json",
+    "buildNumberFile": "selfdrive/build-number",
+    "maxLineLength": 140
+  }
+}

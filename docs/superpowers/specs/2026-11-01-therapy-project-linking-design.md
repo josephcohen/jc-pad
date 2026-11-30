@@ -1,0 +1,9 @@
+# Automatic therapy project links
+
+The owner wants imported therapy sessions to appear automatically in the existing Therapy project, including the October 26 session that is already on disk.
+
+After each successful library refresh, reconcile the loaded Granola ledger against live notes. Entries under `Granola/Therapy/` join the unique project named Therapy, case-insensitively, in its Meetings section. Preserve existing links and their chosen sections. Use the existing coordinated project update and `ProjectFile.adding` operations, batching all missing entries into one write. This keeps repeated scans and concurrent device writes idempotent. A Therapy project is not created when absent or ambiguous. Deleted, pending-removal, missing and unrelated notes are excluded. Therapy is an automatically maintained collection: an eligible file missing from the project is linked again on a later scan.
+
+The reconciliation runs after persisted Granola state loads and journal maintenance, so both initial catch-up and future folder sync arrivals are covered. It follows the existing background-work policy: Mac sync continues while locked; iOS maintenance waits for unlock. A narrowly opted-in background project write keeps ordinary project commands locked. It performs no requests and changes only project metadata, never note bytes or import history. Tests use temporary libraries, injected ledgers and fake clients.
+
+For the current session, add only the October 26 link to the owner's iCloud project index through a coordinated, duplicate-safe write. Do not read the therapy note, quit or activate the Mac app, or inspect the live desktop. Verify the project entry from metadata. Build and test the source change before committing; existing authorization for GitHub publication remains in effect.

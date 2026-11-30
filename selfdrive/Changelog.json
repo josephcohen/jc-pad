@@ -1,0 +1,38 @@
+[
+  {
+    "build": 195,
+    "date": "2026-11-30",
+    "items": [
+      "Improved Mac 4-pane UI/UX clarity, compact resizable Claude inspector, untinted glass secondary buttons, unified Project Docs, and inline Claude Code header",
+      "Fixed Print Project hang on folded transcripts and sheet dismissal handoff"
+    ]
+  },
+  {
+    "build": 194,
+    "date": "2026-11-30",
+    "items": [
+      "Added quick Send Feedback button in the sidebar footer"
+    ]
+  },
+  {
+    "build": 193,
+    "date": "2026-11-30",
+    "items": [
+      "Build 193 updates"
+    ]
+  },
+  {
+    "build": 192,
+    "date": "2026-11-30",
+    "items": [
+      "Added PDF search, Apple Pencil PDF highlight extraction, and Project Debate Doc"
+    ]
+  },
+  {
+    "build": 189,
+    "date": "2026-11-29",
+    "items": [
+      "Enabled self-driving feedback, screen recording, and Changelog in Settings"
+    ]
+  }
+]

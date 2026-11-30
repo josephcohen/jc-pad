@@ -1,0 +1,240 @@
+/*
+ * DESIGN TOKENS: the only place visual values live.
+ * Components reference these via var(--…) (or the Tailwind names mapped in
+ * src/app/globals.css). Change a value here and the whole app follows.
+ *
+ * Theme switching: light is the default; dark applies under the OS dark
+ * preference unless <html data-theme="light">, or whenever data-theme="dark".
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Typography ---- */
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-editor: "Iowan Old Style", "Charter", "Palatino Linotype", Georgia, serif;
+  --font-code: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --ui-size: 13px;          /* library + list body text */
+  --ui-size-sm: 11.5px;     /* dates, counts, status bar */
+  --ui-size-title: 13.5px;  /* sheet titles in the list */
+  --ui-weight-strong: 600;
+
+  --editor-size: 17px;
+  --editor-line-height: 1.6;
+  --editor-measure: 680px;  /* max text column width */
+  --editor-pad-top: 88px;
+  --editor-pad-bottom: 40vh;
+  --editor-pad-x: 40px;
+
+  --h1-size: 1.55em;
+  --h2-size: 1.3em;
+  --h3-size: 1.12em;
+  --h4-size: 1em;
+  --heading-weight: 700;
+  --heading-line-height: 1.3;
+
+  /* ---- Spacing & shape ---- */
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 8px;
+  --space-4: 12px;
+  --space-5: 16px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 48px;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  /* ---- Pane geometry (defaults; dragged widths persist in localStorage) ---- */
+  --pane-library-width: 220px;
+  --pane-library-min: 160px;
+  --pane-library-max: 360px;
+  --pane-list-width: 300px;
+  --pane-list-min: 220px;
+  --pane-list-max: 480px;
+  --divider-hit: 6px;
+  --statusbar-height: 28px;
+  --row-height: 28px;
+
+  /* ---- Neutral palette (pure grays, no tint) ---- */
+  --gray-0: #ffffff;
+  --gray-50: #f7f7f7;
+  --gray-100: #efefef;
+  --gray-150: #e6e6e6;
+  --gray-200: #dcdcdc;
+  --gray-300: #c4c4c4;
+  --gray-400: #9e9e9e;
+  --gray-500: #7a7a7a;
+  --gray-600: #5c5c5c;
+  --gray-700: #3d3d3d;
+  --gray-800: #262626;
+  --gray-850: #1e1e1e;
+  --gray-900: #171717;
+  --gray-950: #101010;
+
+  /* ---- The one accent ---- */
+  --accent: #e0a100;
+  --accent-soft: rgb(224 161 0 / 0.22);
+  --accent-fg: #1a1400;
+
+  /* ---- Semantic: app chrome ---- */
+  --app-bg: var(--gray-100);
+  --border: var(--gray-200);
+  --divider: var(--gray-200);
+  --divider-active: var(--accent);
+  --focus-ring: var(--accent);
+
+  --library-bg: var(--gray-100);
+  --library-fg: var(--gray-800);
+  --library-fg-muted: var(--gray-500);
+  --library-hover: var(--gray-150);
+  --library-selected-bg: var(--gray-200);
+  --library-selected-fg: var(--gray-900);
+
+  --list-bg: var(--gray-50);
+  --list-fg: var(--gray-900);
+  --list-fg-muted: var(--gray-500);
+  --list-row-border: var(--gray-150);
+  --list-hover: var(--gray-100);
+  --list-selected-bg: var(--accent-soft);
+  --list-selected-fg: var(--gray-900);
+
+  --input-bg: var(--gray-0);
+  --input-fg: var(--gray-900);
+  --input-border: var(--gray-200);
+  --input-placeholder: var(--gray-400);
+
+  --menu-bg: var(--gray-0);
+  --menu-fg: var(--gray-800);
+  --menu-hover: var(--accent-soft);
+  --menu-danger: #c0392b;
+  --menu-shadow: 0 8px 28px rgb(0 0 0 / 0.14), 0 0 0 1px rgb(0 0 0 / 0.06);
+  --overlay-bg: rgb(0 0 0 / 0.18);
+
+  --statusbar-bg: var(--gray-0);
+  --statusbar-fg: var(--gray-500);
+  --statusbar-border: var(--gray-150);
+
+  /* ---- Semantic: editor surface & markdown ---- */
+  --editor-bg: var(--gray-0);
+  --editor-fg: var(--gray-850);
+  --editor-caret: var(--accent);
+  --editor-selection: var(--accent-soft);
+  --editor-placeholder: var(--gray-300);
+
+  --md-markup: var(--gray-300);        /* #, *, >, `, list marks */
+  --md-heading: var(--gray-900);
+  --md-strong: var(--gray-900);
+  --md-link: #9a6d00;                  /* accent family, darker for text contrast */
+  --md-url: var(--gray-400);
+  --md-code-fg: var(--gray-700);
+  --md-code-bg: var(--gray-100);
+  --md-codeblock-bg: var(--gray-50);
+  --md-quote-fg: var(--gray-600);
+  --md-quote-rule: var(--gray-200);
+  --md-hr: var(--gray-300);
+  --md-search-match: var(--accent-soft);
+}
+
+/* ---- Dark: OS preference (unless forced light) ---- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --accent: #f0b429;
+    --accent-soft: rgb(240 180 41 / 0.2);
+    --accent-fg: #1a1400;
+    --app-bg: var(--gray-900);
+    --border: var(--gray-800);
+    --divider: var(--gray-800);
+    --library-bg: var(--gray-900);
+    --library-fg: var(--gray-200);
+    --library-fg-muted: var(--gray-500);
+    --library-hover: var(--gray-850);
+    --library-selected-bg: var(--gray-800);
+    --library-selected-fg: var(--gray-0);
+    --list-bg: var(--gray-850);
+    --list-fg: var(--gray-100);
+    --list-fg-muted: var(--gray-500);
+    --list-row-border: var(--gray-800);
+    --list-hover: var(--gray-800);
+    --list-selected-fg: var(--gray-0);
+    --input-bg: var(--gray-900);
+    --input-fg: var(--gray-100);
+    --input-border: var(--gray-700);
+    --input-placeholder: var(--gray-600);
+    --menu-bg: var(--gray-850);
+    --menu-fg: var(--gray-150);
+    --menu-danger: #ff6b5b;
+    --menu-shadow: 0 8px 28px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.08);
+    --overlay-bg: rgb(0 0 0 / 0.45);
+    --statusbar-bg: var(--gray-950);
+    --statusbar-fg: var(--gray-500);
+    --statusbar-border: var(--gray-850);
+    --editor-bg: var(--gray-950);
+    --editor-fg: var(--gray-150);
+    --editor-placeholder: var(--gray-700);
+    --md-markup: var(--gray-700);
+    --md-heading: var(--gray-0);
+    --md-strong: var(--gray-0);
+    --md-link: #f0b429;
+    --md-url: var(--gray-600);
+    --md-code-fg: var(--gray-200);
+    --md-code-bg: var(--gray-850);
+    --md-codeblock-bg: var(--gray-900);
+    --md-quote-fg: var(--gray-400);
+    --md-quote-rule: var(--gray-700);
+    --md-hr: var(--gray-700);
+  }
+}
+
+/* ---- Dark: forced via the toggle ---- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --accent: #f0b429;
+  --accent-soft: rgb(240 180 41 / 0.2);
+  --accent-fg: #1a1400;
+  --app-bg: var(--gray-900);
+  --border: var(--gray-800);
+  --divider: var(--gray-800);
+  --library-bg: var(--gray-900);
+  --library-fg: var(--gray-200);
+  --library-fg-muted: var(--gray-500);
+  --library-hover: var(--gray-850);
+  --library-selected-bg: var(--gray-800);
+  --library-selected-fg: var(--gray-0);
+  --list-bg: var(--gray-850);
+  --list-fg: var(--gray-100);
+  --list-fg-muted: var(--gray-500);
+  --list-row-border: var(--gray-800);
+  --list-hover: var(--gray-800);
+  --list-selected-fg: var(--gray-0);
+  --input-bg: var(--gray-900);
+  --input-fg: var(--gray-100);
+  --input-border: var(--gray-700);
+  --input-placeholder: var(--gray-600);
+  --menu-bg: var(--gray-850);
+  --menu-fg: var(--gray-150);
+  --menu-danger: #ff6b5b;
+  --menu-shadow: 0 8px 28px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.08);
+  --overlay-bg: rgb(0 0 0 / 0.45);
+  --statusbar-bg: var(--gray-950);
+  --statusbar-fg: var(--gray-500);
+  --statusbar-border: var(--gray-850);
+  --editor-bg: var(--gray-950);
+  --editor-fg: var(--gray-150);
+  --editor-placeholder: var(--gray-700);
+  --md-markup: var(--gray-700);
+  --md-heading: var(--gray-0);
+  --md-strong: var(--gray-0);
+  --md-link: #f0b429;
+  --md-url: var(--gray-600);
+  --md-code-fg: var(--gray-200);
+  --md-code-bg: var(--gray-850);
+  --md-codeblock-bg: var(--gray-900);
+  --md-quote-fg: var(--gray-400);
+  --md-quote-rule: var(--gray-700);
+  --md-hr: var(--gray-700);
+}

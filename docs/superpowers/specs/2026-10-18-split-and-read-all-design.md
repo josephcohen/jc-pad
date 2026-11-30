@@ -1,0 +1,35 @@
+# Split Notes and Read All by Date
+
+## Scope
+
+Add two native Apple-app capabilities without changing note Markdown conventions: split one note into dated notes, and read every textual note in a project as one virtual, date-ordered document. Both work on macOS and iOS. The web app remains unchanged.
+
+## Split model
+
+`NoteSplitPlan` is a pure parser over a valid UTF-8 byte snapshot captured after flushing the open editor. It scans line boundaries without normalizing whitespace or newlines and returns byte ranges, so selected entry text is copied exactly, including CRLF, Unicode, trailing whitespace, and a missing final newline. It tests heading levels 1, 2, then 3 and uses the first level with at least two headings, ignoring headings inside fenced or indented code through `NoteOutline`. Only when no heading level qualifies does it recognize date-at-line-start boundaries with `NoteOutline.dateHeading/dateKey`, using a frozen preview date and the local Gregorian calendar. Text before the first boundary is a nonselectable “Before the first entry” preview row and never becomes a separate note; the original master remains recoverable in Trash.
+
+Each proposed entry carries a stable id, exact source byte range, parsed date, display title, first visible line, and word count. Its title is the heading text with Markdown stripped; without a heading it is the normalized date followed by the first visible words, capped by the app's ordinary title rules. The note ellipsis and note-card context menus expose “Split into Notes…” on macOS and iOS only for live, locally available notes whose cached text yields at least two entries; Trash and unavailable/read-only cards never offer it. The preview sheet owns checkbox state, shows date, title, first line and word count per selectable entry, and uses “Split into N Notes” plus Cancel. Opening and changing the preview performs no file or project mutation.
+
+## Split transaction
+
+The model performs blocking coordination/readback away from the main actor and serializes the commit through `LibraryStore`. Immediately before its first write and again before Trash it compares the source bytes with the preview snapshot; a changed source aborts. For each selected entry it creates a normally slugged, de-duplicated file in the source note's folder, sets creation and modification dates to local noon on the parsed calendar day (avoiding time-zone day drift), then reads the bytes and attributes back and verifies both (allowing only filesystem timestamp precision). After all note writes verify, it replaces the source entry in every containing `project.md` with generated note entries at the same position and section, preserving explicit detail/tag overrides on each replacement and removing the obsolete source target. Original project bytes are retained for rollback.
+
+Only after a second source-byte check does the normal model Trash transition move the master, its associated images, connections and ledgers consistently. Pins, journal designation, Claude/voice state, history, threads/drafts and own-write tracking either follow the existing move behavior or are explicitly restored on failure/undo; a connected master cannot be silently recreated by sync.
+
+On any error it first restores original project bytes and source state conflict-safely, then removes only unchanged files created by the transaction; the source stays live. Filename collisions are resolved before writes and recorded in the transaction. The model refreshes only after success. One window undo action restores the source to its original folder and original bookkeeping/project bytes, then removes a generated note only when its bytes and attributes still match the transaction; edited generated notes are retained and the partial undo is reported. Any rollback/undo conflict preserves all recoverable copies and reports the error.
+
+## Read All model
+
+`ProjectReadAllDocument` is pure and built from the current cached `LibrarySnapshot`, parsed project, and the same resolved `ProjectItem` side-table inputs used by the project page. It includes live project items with cached note text (ordinary notes, meetings and voice notes), excludes links, attachments, missing/trashed items, passage fragments and generated documents, and de-duplicates targets. Every included kind uses exactly `WrittenDate.noteDay(text:title:created:modified:)`: a date in its first nonblank line/title wins, then filesystem creation date, then modification date. It sorts that normalized day newest first, then title and path for deterministic ties; `ProjectItem.date` does not override the note's own semantic date. The oldest-first toggle reverses that ordering and is stored per stable library identity plus project folder.
+
+The result contains lightweight section values referencing cached text, plus month jump groups. It is never written, indexed, searched, or sent to Claude. Recomputing from observable model state makes edits appear live.
+
+## Read All UI
+
+A third compact card follows My Doc and AI Doc: `All Notes · N, by date`. It opens a dedicated read-only project detail. The top bar contains the project name, newest/oldest toggle, and horizontally wrapping month jumps; activating a month scrolls to its first section. A `LazyVStack` creates note sections on demand. Each section has a date-and-title link, a thin divider, and the existing read-only Markdown presentation. Tapping/clicking a heading selects that source note in the current detail; Command-click on Mac opens it beside the collection, and long-press on iOS offers “Open Note.”
+
+Views remain split into small concrete structs to keep iPad Debug stacks shallow. All colors, fonts, spacing, dividers, and card surfaces use `Theme` tokens.
+
+## Validation
+
+Temporary-library-only tests cover heading precedence, every accepted `NoteOutline.dateKey` form (including unwritable numeric forms, abbreviated months/periods, ordinals, weekday prefixes, yearless dates and every trailing-title separator), frozen yearless dates, fenced/indented-code exclusions, preamble handling, preview purity, stale previews, exact bytes, verified dates, project-entry replacement, bookkeeping-compatible Trash, rollback conflicts, and safe undo. Read All tests cover note-only filtering, deterministic newest/oldest order, library-scoped persisted preference, live rebuilds, virtuality, month jumps/interactions, and a 100 × 2,000-word construction/open bound below 500 ms on Mac. Offscreen macOS snapshots and Simulator iPhone snapshots cover both surfaces in light and dark with realistic therapy fixtures; every PNG is inspected. Before coding, `tasks/todo.md` gets the required dated checklist. Final gates are `xcodegen generate`, the required macOS and named iPhone 17 Pro Max Simulator builds, focused tests, and the full macOS suite with zero Swift compiler warnings. `DESIGN.md` stays at or below 180 lines, `tasks/todo.md` records the review, the improvement is committed once with the required co-author trailer, and nothing is pushed.
