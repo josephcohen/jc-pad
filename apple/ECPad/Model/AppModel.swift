@@ -9586,7 +9586,7 @@ final class AppModel {
         flushSave()
         guard !dirty, !besideDirty else { return }
         let current = scope
-        let resolvedExplicit = explicitProject.flatMap { project($0) != nil ? $0 : nil }
+        let resolvedExplicit = explicitProject.flatMap { self.project($0) != nil ? $0 : nil }
         let project = resolvedExplicit ?? (group == nil ? newNoteProject : nil)
         let target = project != nil ? projectNoteFolder : newSheetGroup(in: group)
         do {
