@@ -100,3 +100,57 @@ Edge Function `feedback-media` (`verify_jwt = false`): `POST {"token": "<runner 
 `Info.plist` key `JCPadAPIBase` (from the build setting `JCPAD_API_BASE` in
 `apple/ECPad/Config/Release.xcconfig`) is the default Personal OS origin, so on a fresh install the owner
 only pastes the app key in Settings. A saved origin in Settings overrides it.
+
+## Deviations (backend)
+
+Where the implementation (`supabase/`) goes beyond, or settles, what the contract above says:
+
+- **Error replies.** Besides 401, the API uses: 400 for bad input (fixed phrases such as
+  `bad url`, `bad text`, `bad limit`, `bad cursor`, `bad json`, `bad status`, `bad platform`,
+  `bad path`), 404 `not found` (also for an id that is not a UUID), 405 `method not allowed`,
+  409 `not waiting for input` (an answer whose `replyTo` item is not `needs_input`, or does not
+  exist), 413 `too large` (a body over 12 MB or `html` over 5,000,000 characters), 429
+  `too much feedback today` (the 51st item in 24 hours), 500 `server error`. The key is
+  checked before routing, so an unknown path without a valid key is 401, not 404.
+- **Read Later URLs** are stored in the WHATWG parser's normal form without the `#fragment`
+  (`https://Example.com/a#b` is saved as `https://example.com/a`), so the same page is saved
+  once. URLs with a user name or password are refused.
+- **Saving an archived URL again** clears `archived_at`, so the item comes back to the list
+  (still 200 with the existing item).
+- **Title** on save: the client's `title` when given, else Readability's title, else the page's
+  `<title>`, else the URL.
+- **A fetch that is refused or fails** (private or loopback address, a redirect to one, more
+  than 5 redirects, timeout, not HTML, over 5 MB, an HTTP error) is treated as an extraction
+  failure: the link is saved with empty Markdown (201), never an error. The server never
+  requests such an address. Hosts named `localhost`, `*.local`, `*.internal` or without a dot
+  are refused before any lookup. Remaining gap: `fetch()` resolves the name again after the
+  check, so a host whose DNS answer changes between the two lookups (DNS rebinding) is not
+  fully covered; the Edge Runtime offers no way to pin the checked address.
+- **Markdown links** are made absolute against the page URL; only http(s) and mailto links and
+  http(s) images are kept (no `javascript:` or `data:` URLs).
+- **Bodies**: every POST accepts JSON, `application/x-www-form-urlencoded` and
+  `multipart/form-data` (string fields only). A body starting with `{` is read as JSON whatever
+  its content type says (curl's `-d` sends a form type by default).
+- **Capture**: `source` defaults to `app`; `url`, when given and not empty, must be http(s).
+  `POST /api/captures/<id>/filed` keeps the first filing's time and path on repeated calls.
+- **Feedback**: `appVersion` may be omitted (stored as null); `platform` is required.
+  `mediaPath` must be exactly a lowercase `<uuid>.mp4`. The answered item goes back to
+  `planned` in the insert trigger, so it is one statement and one transaction.
+- **runner_queue** items carry, besides the listed fields: `id`, `text`, `platform`,
+  `app_version`, `status`, `resolution`, `created_at`, `updated_at`, `reply_to` (uuid or null)
+  and `question` (null when the item is not an answer). Tasks carry `id`, `title`, `status`,
+  `detail`, `commit_ref`, `created_at`, `updated_at` (the last for the playbook's 3-hour
+  overlap guard).
+- **runner_add_task** has the four parameters listed (Panther's also took detail and commit);
+  it refuses a blank title or one over 200 characters, and an unknown item, with a message.
+  `runner_update_feedback` and `runner_update_task` raise `no such feedback` / `no such task`
+  for an unknown id.
+- **runner_media_path** is executable by `anon` as the contract says (Panther kept it to the
+  service role). The path alone opens nothing: the bucket is private with no storage policies.
+- **feedback-media** replies `{"url", "expires_in"}` on success and `{"error", "message"}` on a
+  4xx, as Panther's does.
+- **CORS**: the function answers `OPTIONS` without a key and sends
+  `Access-Control-Allow-Origin: *` (the key is a bearer header, never a cookie).
+- **Revoking a secret** by removing its row works in the dashboard's SQL editor; the migration
+  guard refuses `delete from` in migrations, so a revoking migration overwrites the hash
+  instead (`supabase/README.md`).
