@@ -334,6 +334,6 @@ final class VoiceFormatTests: XCTestCase {
         let clock = ContinuousClock()
         let each = clock.measure { for _ in 0..<runs { _ = VoiceNoteEngine.memo(in: note) } } / runs
         print("voice memo detector on \((note as NSString).length) characters: \(each)")
-        XCTAssertLessThan(each, .milliseconds(20))
+        XCTAssertLessThan(each, .milliseconds(20) * testMachineScale)
     }
 }

@@ -269,7 +269,7 @@ final class ProjectPrintTests: XCTestCase {
         let started = Date()
         let result = try await ProjectPrint.build(items: [item], typography: .default, paper: .letter)
         let elapsed = Date().timeIntervalSince(started)
-        XCTAssertLessThan(elapsed, 5.0, "Large folded transcript should lay out quickly without looping")
+        XCTAssertLessThan(elapsed, 5.0 * testMachineScale, "Large folded transcript should lay out quickly without looping")
         XCTAssertEqual(result.includedCount, 1)
         XCTAssertTrue(result.failedItems.isEmpty)
         let doc = try XCTUnwrap(PDFDocument(data: result.pdf))

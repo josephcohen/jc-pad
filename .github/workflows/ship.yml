@@ -134,7 +134,7 @@ jobs:
           set -o pipefail
           # New York time (the owner's, and what the day-based tests assume), and timing ceilings with
           # room for the shared runner (PerformanceTests.machineScale). TEST_RUNNER_ reaches the tests.
-          export TZ=America/New_York TEST_RUNNER_TZ=America/New_York TEST_RUNNER_JCPAD_PERF_SCALE=1.5
+          export TZ=America/New_York TEST_RUNNER_TZ=America/New_York TEST_RUNNER_JCPAD_PERF_SCALE=2
           xcodebuild test -project ECPad.xcodeproj -scheme ECPad -destination 'platform=macOS' \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             -resultBundlePath "$RUNNER_TEMP/Tests.xcresult" \

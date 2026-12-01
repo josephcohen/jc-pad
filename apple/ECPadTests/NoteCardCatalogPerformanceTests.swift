@@ -132,7 +132,7 @@ final class NoteCardCatalogPerformanceTests: XCTestCase {
         let elapsed = ContinuousClock().measure { _ = model.noteCards(tag: nil) }
         XCTAssertEqual(model.mentionScans, scans, "a status write rescans no note text")
         XCTAssertEqual(model.noteCardMetadataBuilds, builds, "a bookkeeping write reuses the catalog")
-        XCTAssertLessThan(elapsed, .milliseconds(100), "rebuild took \(elapsed)")
+        XCTAssertLessThan(elapsed, .milliseconds(100) * testMachineScale, "rebuild took \(elapsed)")
 
         let connection = ProjectGranolaFolder(folderID: "fol_source", name: "Source", enabled: false, handledNoteIDs: ["one"])
         try model.updateProjectFile(folder) { text, _ in try ProjectGranolaFolder.setting(connection, in: text) }

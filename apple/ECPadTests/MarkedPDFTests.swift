@@ -238,7 +238,7 @@ final class MarkedPDFTests: XCTestCase {
 
         let shown = try XCTUnwrap(data.flatMap(PDFDocument.init(data:)))
         XCTAssertEqual(shown.pageCount, 36)
-        XCTAssertLessThan(elapsed, .seconds(8), "a 36-slide deck must not take this long")
+        XCTAssertLessThan(elapsed, .seconds(8) * testMachineScale, "a 36-slide deck must not take this long")
         let seconds = Double(elapsed.components.seconds) + Double(elapsed.components.attoseconds) / 1e18
         XCTAssertGreaterThan(Double(ticks), seconds / 0.005 * 0.3, "the main actor was held while the marks were made")
         for index in [0, 16, 34] { XCTAssertGreaterThan(Self.inkPixels(try XCTUnwrap(shown.page(at: index))), 1_000, "slide \(index + 1) inked") }

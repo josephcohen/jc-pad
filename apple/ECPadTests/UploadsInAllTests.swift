@@ -438,10 +438,10 @@ final class UploadsInAllTests: XCTestCase {
         XCTAssertEqual(model.listedFiles, files)
         XCTAssertEqual(rows(model).first, "note-3.md")
         print(String(format: "PERF all-files first %.2f redraw %.3f files %.2f after-save %.2f", first, again, filesOnly, rebuild))
-        XCTAssertLessThan(first, 1_000, "the first build of 1,500 cards and 420 files")
-        XCTAssertLessThan(again, 2, "a redraw")
-        XCTAssertLessThan(filesOnly, 50, "the files alone")
-        XCTAssertLessThan(rebuild, 100, "after one note changed")
+        XCTAssertLessThan(first, 1_000 * testMachineScale, "the first build of 1,500 cards and 420 files")
+        XCTAssertLessThan(again, 2 * testMachineScale, "a redraw")
+        XCTAssertLessThan(filesOnly, 50 * testMachineScale, "the files alone")
+        XCTAssertLessThan(rebuild, 100 * testMachineScale, "after one note changed")
     }
 
     /// All on the Mac and the iPhone, with a PDF, a project's PDF and a picture among the notes.

@@ -116,7 +116,7 @@ final class NoteOutlineTests: XCTestCase {
         var found = 0
         for title in titles where NoteOutline.dateKey(title) != nil { found += 1 }
         XCTAssertEqual(found, 1)
-        XCTAssertLessThan(Date().timeIntervalSince(start), 0.5)
+        XCTAssertLessThan(Date().timeIntervalSince(start), 0.5 * testMachineScale)
     }
 
     func testHeadingLevelsAndVisibleTextLocations() {

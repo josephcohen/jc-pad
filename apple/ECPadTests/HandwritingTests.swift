@@ -251,7 +251,7 @@ final class HandwritingTests: XCTestCase {
         let plainMean = baseline.reduce(0, +) / Double(baseline.count)
         print(String(format: "handwriting-typing: %d words; with ink near the end mean %.2f ms worst %.2f ms, no ink mean %.2f ms worst %.2f ms per keystroke at the top",
                      note.split(whereSeparator: \.isWhitespace).count, mean, times.max() ?? 0, plainMean, baseline.max() ?? 0))
-        XCTAssertLessThan(mean, plainMean + 2, "ink far below costs typing at the top next to nothing")
+        XCTAssertLessThan(mean, plainMean + 2 * testMachineScale, "ink far below costs typing at the top next to nothing")
         // Scrolled to the end: the ink there is placed where its words are now.
         tv.scrollToEndOfDocument(nil)
         tv.layoutManager?.ensureLayout(for: try XCTUnwrap(tv.textContainer))

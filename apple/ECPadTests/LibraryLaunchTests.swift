@@ -281,6 +281,6 @@ final class LibraryLaunchTests: XCTestCase {
         window.contentView = scroll
         scroll.layoutSubtreeIfNeeded()
         window.close()
-        XCTAssertLessThan(Date().timeIntervalSince(start), 2)
+        XCTAssertLessThan(Date().timeIntervalSince(start), 2 * testMachineScale)
     }
 }

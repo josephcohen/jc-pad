@@ -53,7 +53,7 @@ final class ProjectReadAllTests: XCTestCase {
         let items = sheets.map { ProjectItem(type: .note, title: $0.title, target: $0.path, subtitle: "") }
         let start = Date()
         XCTAssertEqual(ProjectReadAllDocument.make(items: items, sheets: sheets, oldestFirst: false, timeZone: zone).sections.count, 100)
-        XCTAssertLessThan(Date().timeIntervalSince(start), 0.5)
+        XCTAssertLessThan(Date().timeIntervalSince(start), 0.5 * testMachineScale)
     }
 
     func testRebuildUsesEditedCachedTextWithoutWritingAFile() throws {

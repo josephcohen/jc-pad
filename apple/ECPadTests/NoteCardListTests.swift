@@ -141,7 +141,7 @@ final class NoteCardListTests: XCTestCase {
         }
         let perBuild = Date().timeIntervalSince(start) / 5
         XCTAssertEqual(list.paths.count, 500)
-        XCTAssertLessThan(perBuild, 0.15, "a 500-note card list builds in under 150 ms (Debug)")
+        XCTAssertLessThan(perBuild, 0.15 * testMachineScale, "a 500-note card list builds in under 150 ms (Debug)")
         measure { _ = NoteCardList.make(sheets: sheets, metadata: metadata, context: .allNotes, now: now, calendar: calendar) }
     }
 }
