@@ -77,8 +77,10 @@ agent reads this file at the start of every wake.
 - The iPhone test targets (`ECPadPhoneTests`, scheme `ECPadPhoneUITests`) are not run in CI.
   Their markup bar tests are behind `SDK27` too.
 
-## Not verified yet
+## Verified
 
-- Nothing has been compiled yet: the container this was set up in has no Swift toolchain.
-  The first Ship run with `SHIP_ENABLED` off is the first compile and test of the app, the
-  new SelfDriveKit package and the backend.
+- 2026-12-01, Ship run 46561497280 (test-only, `SHIP_ENABLED` off): backend tests (pgTAP and
+  both functions), SelfDriveKit (54 tests), the Mac app tests (2355 run, 11 skipped, 0 failures,
+  no compiler warnings) and the iPhone build, all with Xcode 26.6 on macos-26.
+- Not yet: archive, signing and TestFlight upload (they need the owner setup above), the iCloud
+  entitlement surviving distribution signing, and the hosted backend.
