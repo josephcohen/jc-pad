@@ -147,8 +147,8 @@ final class PerformanceTests: XCTestCase {
         spin(0.5)   // the rescans the new notes asked for
         let switching = (0..<3).map { _ in openCost(e, BenchmarkLibrary.smallNote) }
         report("open-5k", switching.min()!)
-        XCTAssertLessThan(runs.min()!, 60)
-        XCTAssertLessThan(switching.min()!, 30)
+        XCTAssertLessThan(runs.min()!, 60 * testMachineScale)
+        XCTAssertLessThan(switching.min()!, 30 * testMachineScale)
         // From disk, not the snapshot: a rescan slower than the spin above must not leave the
         // new notes in the shared benchmark library for the next tests' note counts.
         for name in (try? FileManager.default.contentsOfDirectory(atPath: root.path)) ?? [] where name.hasPrefix("untitled") {
@@ -234,7 +234,7 @@ final class PerformanceTests: XCTestCase {
             }
             e.model.editor.setTypography(.default)
             report(name, cost)
-            XCTAssertLessThan(cost, ceiling, name)
+            XCTAssertLessThan(cost, ceiling * testMachineScale, name)
         }
     }
 

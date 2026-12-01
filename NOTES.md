@@ -69,6 +69,11 @@ agent reads this file at the start of every wake.
   layout skip below 27 (sidebar glass pixels, footer vs scroller width, PDF swap position,
   the project rail beside a wide table (two tests), system sidebar row sizes). On a macOS 26
   Mac those layouts are unverified; report anything off through feedback.
+- CI's Mac is shared and virtualized: the same suite took 14 to 20 minutes on different runs,
+  and tests that wait on timing failed on slow runs only. CI runs tests with
+  `-retry-tests-on-failure -test-iterations 3` (a test passes if one of three tries passes; a
+  real bug fails all three) and `JCPAD_PERF_SCALE=2`, which doubles every absolute timing
+  ceiling in the tests. On a Mac on a desk neither applies.
 - The iPhone test targets (`ECPadPhoneTests`, scheme `ECPadPhoneUITests`) are not run in CI.
   Their markup bar tests are behind `SDK27` too.
 
