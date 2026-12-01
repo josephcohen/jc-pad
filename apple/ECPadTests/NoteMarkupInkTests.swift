@@ -271,7 +271,7 @@ final class NoteMarkupInkTests: XCTestCase {
         // What it costs is handwriting's with ink (`HandwritingTests`): the layer lays out one
         // screen more than the display does (`visibleLimit`), about 2 ms on this 10,000-word note
         // in a Debug build; never the note's whole layout for the marks far below.
-        XCTAssertLessThan(mean, plainMean + 3, "markup far below costs typing at the top next to nothing")
+        XCTAssertLessThan(mean, plainMean + 3 * PerformanceTests.machineScale, "markup far below costs typing at the top next to nothing")
     }
 
     // MARK: Highlights of saved ink
