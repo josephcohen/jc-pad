@@ -23,116 +23,11 @@ struct ContentView: View {
     @Environment(\.undoManager) private var undoManager
     @State private var promptText = ""
 
+    // The body is split in three (shell, presentations, more presentations): one modifier chain this
+    // long is more than Xcode 26's type checker finishes in time for iOS.
     var body: some View {
         @Bindable var model = model
-        Group {
-            if model.lock.isLocked {
-                LockView()
-            } else if !model.hasLibrary {
-                if model.isResolvingLibrary {
-                    theme.mainBg.color.ignoresSafeArea()   // asking iCloud for the library
-                } else {
-                    ChooseLibraryView()
-                }
-            } else if isCompact {
-                #if os(iOS)
-                PhoneShell()
-                #endif
-            } else {
-                #if os(macOS)
-                MacShell()
-                #else
-                split
-                #endif
-            }
-        }
-        .tint(theme.accent.color)
-        #if os(iOS)
-        // An iPhone Duo folding or unfolding (or a resized iPad window) crosses the size class
-        // mid-session: the writer's place moves to the other shell, without an animated push.
-        .onChange(of: isCompact) { _, compact in
-            var transaction = Transaction()
-            transaction.disablesAnimations = true
-            withTransaction(transaction) {
-                if compact { model.layoutBecameCompact() } else { model.layoutBecameRegular() }
-            }
-        }
-        #endif
-        .alert(model.prompt?.title ?? "", isPresented: Binding(get: { model.prompt != nil }, set: { if !$0 { model.prompt = nil } }), presenting: model.prompt) { request in
-            TextField(request.placeholder, text: $promptText)
-            Button(request.confirm) { request.action(promptText.trimmingCharacters(in: .whitespacesAndNewlines)) }
-            Button("Cancel", role: .cancel) { request.cancel() }
-        }
-        .onChange(of: model.prompt?.id) { promptText = model.prompt?.initial ?? "" }
-        .onAppear { model.undoManager = undoManager }
-        .onChange(of: undoManager) { model.undoManager = undoManager }
-        .alert(AppCopy.emptyTrashTitle, isPresented: $model.confirmEmptyTrash) {
-            Button(AppCopy.emptyTrashConfirm) { model.emptyTrash() }
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text(AppCopy.emptyTrashMessage)
-        }
-        #if os(iOS)
-        .modifier(OnDeviceLibraryAlerts())
-        #endif
-        // A background job's error waits for unlock: an alert must not show over the lock screen.
-        .alert(model.errorTitle, isPresented: Binding(get: { model.errorMessage != nil && !model.lock.isLocked },
-                                                      set: { if !$0 && !model.lock.isLocked { model.errorMessage = nil } })) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text(model.errorMessage ?? "")
-        }
-        .sheet(isPresented: $model.showGlobalSearch) {
-            SearchPanel()
-        }
-        .sheet(item: $model.noteSplitPreview) { _ in
-            NoteSplitView()
-        }
-        .sheet(isPresented: $model.showNoteSettings) {
-            NoteSettingsView()
-        }
-        #if os(iOS)
-        .sheet(item: $model.exportShare) { share in ShareSheet(url: share.url) }
-        .sheet(isPresented: $model.showHistorySheet) {
-            NavigationStack(path: $model.phonePath) {
-                NoteHistoryListView()
-                    .navigationDestination(for: AppModel.PhoneRoute.self) { route in
-                        if case .historyVersion(_) = route { NoteHistoryVersionView() }
-                    }
-            }
-        }
-        #endif
-        .sheet(isPresented: $model.showNotionSend) {
-            if let draft = model.notionDraft { NotionSendSheet(draft: draft, ledger: model.notionSent) }
-        }
-        .sheet(isPresented: Binding(get: { model.markup.showInbox }, set: { model.markup.showInbox = $0 }),
-               onDismiss: { model.markupInboxDismissed() }) {
-            MarkupInboxView()
-        }
-        #if os(macOS)
-        // The Mac's markup mode (2026-11-18): a document opened from Mark Up, the inbox or a highlight.
-        .sheet(item: Binding(get: { MacMarkUpButton.isAvailable ? model.markup.selected.flatMap { $0.isDocument ? $0 : nil } : nil },
-                             set: { if $0 == nil { model.markup.selected = nil } })) { package in
-            MacMarkupSheet(package: package)
-        }
-        #endif
-        #if os(iOS)
-        .sheet(isPresented: Binding(get: { reviewIsSheet && model.markup.reviewPackage != nil }, set: { if !$0 && reviewIsSheet { model.closeMarkupReview() } })) {
-            MarkupReviewView()
-        }
-        .fullScreenCover(item: Binding(get: { model.markup.selected }, set: { model.markup.selected = $0 })) { package in
-            MarkupAnnotatorView(package: package)
-        }
-        .modifier(MarkupOverlayPresentations())
-        .sheet(isPresented: Binding(get: { model.markup.showScanner }, set: { model.markup.showScanner = $0 })) {
-            MarkupScannerView()
-                .ignoresSafeArea()
-        }
-        .sheet(isPresented: $model.showAnnotateImport, onDismiss: { model.annotateImportDismissed() }) {
-            AnnotateImportSheet()
-        }
-        #endif
-        .modifier(BookReaderPresentation())
+        presentations
         .sheet(isPresented: $model.showGranolaPicker) {
             GranolaPicker()
         }
@@ -210,6 +105,122 @@ struct ContentView: View {
         // Bold Text: everything above, sheets included, draws its chrome one weight heavier.
         .modifier(LegibilityWeightTheme())
         #endif
+    }
+
+    private var shell: some View {
+        Group {
+            if model.lock.isLocked {
+                LockView()
+            } else if !model.hasLibrary {
+                if model.isResolvingLibrary {
+                    theme.mainBg.color.ignoresSafeArea()   // asking iCloud for the library
+                } else {
+                    ChooseLibraryView()
+                }
+            } else if isCompact {
+                #if os(iOS)
+                PhoneShell()
+                #endif
+            } else {
+                #if os(macOS)
+                MacShell()
+                #else
+                split
+                #endif
+            }
+        }
+        .tint(theme.accent.color)
+        #if os(iOS)
+        // An iPhone Duo folding or unfolding (or a resized iPad window) crosses the size class
+        // mid-session: the writer's place moves to the other shell, without an animated push.
+        .onChange(of: isCompact) { _, compact in
+            var transaction = Transaction()
+            transaction.disablesAnimations = true
+            withTransaction(transaction) {
+                if compact { model.layoutBecameCompact() } else { model.layoutBecameRegular() }
+            }
+        }
+        #endif
+        .alert(model.prompt?.title ?? "", isPresented: Binding(get: { model.prompt != nil }, set: { if !$0 { model.prompt = nil } }), presenting: model.prompt) { request in
+            TextField(request.placeholder, text: $promptText)
+            Button(request.confirm) { request.action(promptText.trimmingCharacters(in: .whitespacesAndNewlines)) }
+            Button("Cancel", role: .cancel) { request.cancel() }
+        }
+        .onChange(of: model.prompt?.id) { promptText = model.prompt?.initial ?? "" }
+        .onAppear { model.undoManager = undoManager }
+        .onChange(of: undoManager) { model.undoManager = undoManager }
+    }
+
+    private var presentations: some View {
+        @Bindable var model = model
+        return shell
+        .alert(AppCopy.emptyTrashTitle, isPresented: $model.confirmEmptyTrash) {
+            Button(AppCopy.emptyTrashConfirm) { model.emptyTrash() }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text(AppCopy.emptyTrashMessage)
+        }
+        #if os(iOS)
+        .modifier(OnDeviceLibraryAlerts())
+        #endif
+        // A background job's error waits for unlock: an alert must not show over the lock screen.
+        .alert(model.errorTitle, isPresented: Binding(get: { model.errorMessage != nil && !model.lock.isLocked },
+                                                      set: { if !$0 && !model.lock.isLocked { model.errorMessage = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(model.errorMessage ?? "")
+        }
+        .sheet(isPresented: $model.showGlobalSearch) {
+            SearchPanel()
+        }
+        .sheet(item: $model.noteSplitPreview) { _ in
+            NoteSplitView()
+        }
+        .sheet(isPresented: $model.showNoteSettings) {
+            NoteSettingsView()
+        }
+        #if os(iOS)
+        .sheet(item: $model.exportShare) { share in ShareSheet(url: share.url) }
+        .sheet(isPresented: $model.showHistorySheet) {
+            NavigationStack(path: $model.phonePath) {
+                NoteHistoryListView()
+                    .navigationDestination(for: AppModel.PhoneRoute.self) { route in
+                        if case .historyVersion(_) = route { NoteHistoryVersionView() }
+                    }
+            }
+        }
+        #endif
+        .sheet(isPresented: $model.showNotionSend) {
+            if let draft = model.notionDraft { NotionSendSheet(draft: draft, ledger: model.notionSent) }
+        }
+        .sheet(isPresented: Binding(get: { model.markup.showInbox }, set: { model.markup.showInbox = $0 }),
+               onDismiss: { model.markupInboxDismissed() }) {
+            MarkupInboxView()
+        }
+        #if os(macOS)
+        // The Mac's markup mode (2026-11-18): a document opened from Mark Up, the inbox or a highlight.
+        .sheet(item: Binding(get: { MacMarkUpButton.isAvailable ? model.markup.selected.flatMap { $0.isDocument ? $0 : nil } : nil },
+                             set: { if $0 == nil { model.markup.selected = nil } })) { package in
+            MacMarkupSheet(package: package)
+        }
+        #endif
+        #if os(iOS)
+        .sheet(isPresented: Binding(get: { reviewIsSheet && model.markup.reviewPackage != nil }, set: { if !$0 && reviewIsSheet { model.closeMarkupReview() } })) {
+            MarkupReviewView()
+        }
+        .fullScreenCover(item: Binding(get: { model.markup.selected }, set: { model.markup.selected = $0 })) { package in
+            MarkupAnnotatorView(package: package)
+        }
+        .modifier(MarkupOverlayPresentations())
+        .sheet(isPresented: Binding(get: { model.markup.showScanner }, set: { model.markup.showScanner = $0 })) {
+            MarkupScannerView()
+                .ignoresSafeArea()
+        }
+        .sheet(isPresented: $model.showAnnotateImport, onDismiss: { model.annotateImportDismissed() }) {
+            AnnotateImportSheet()
+        }
+        #endif
+        .modifier(BookReaderPresentation())
     }
 
     private var isCompact: Bool {
